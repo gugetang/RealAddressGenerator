@@ -365,7 +365,7 @@ async function loadCountries(){
     if (i > 0) html += '<option disabled>' + "─".repeat(48) + '</option>'; // 洲之间的分隔线
     const regionEn = groups[region][0].regionEn || "";
     html += '<optgroup label="' + esc(bi(region, regionEn)) + '">';
-    groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(c.nameCn) + ' · ' + esc(c.nameEn) + (c.source === "template" ? '（模板）' : '') + '</option>'; });
+    groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(c.nameCn) + ' · ' + esc(c.nameEn) + '</option>'; });
     html += '</optgroup>';
   });
   countrySel.innerHTML = html;
