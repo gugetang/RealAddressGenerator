@@ -47,6 +47,9 @@ button.ghost{padding:7px 12px;font-size:13px;background:#fff;color:var(--muted);
 .field .k{flex:none;width:74px;color:var(--muted);font-size:13px;padding-top:2px}
 .field .v{flex:1;word-break:break-all}
 .field .v.full{font-weight:600}
+.field .copy{flex:none;align-self:center;padding:3px 8px;font-size:12px;line-height:1.5;color:var(--muted);background:transparent;border:1px solid var(--border);border-radius:6px;cursor:pointer}
+.field .copy:active{color:var(--accent);border-color:var(--accent)}
+.field.nocopy{cursor:default}
 .copy-hint{font-size:12px;color:var(--muted);margin-top:4px}
 .actions{display:flex;gap:8px;margin-top:12px}
 .actions button{flex:1;padding:9px 0;font-size:14px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text);cursor:pointer}
@@ -242,8 +245,9 @@ function copyTextOf(a){
 }
 
 // ---------- rendering ----------
-function fieldRow(k, v, full){
-  return '<div class="field" data-copy="' + esc(v) + '"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span></div>';
+function fieldRow(k, v, full, noCopy){
+  if (noCopy) return '<div class="field nocopy"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span></div>';
+  return '<div class="field" data-copy="' + esc(v) + '"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span><button type="button" class="copy" aria-label="复制' + esc(k) + '">复制</button></div>';
 }
 function esc(s){
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -262,7 +266,7 @@ function cardHTML(a, opts){
     '<span class="src' + (a.source === "real" ? " real" : "") + '">' + (a.source === "real" ? "真实数据" : "模板生成") + '</span>' +
     '<div class="fields">' +
       fieldRow("姓名", a.name) +
-      fieldRow("性别", a.gender) +
+      fieldRow("性别", a.gender, false, true) +
       fieldRow("年龄", ex.age + " 岁") +
       fieldRow("出生日期", ex.birthday) +
       fieldRow("电话", a.phone) +
@@ -298,8 +302,10 @@ function renderSaved(){
 
 // click-to-copy (event delegation)
 document.addEventListener("click", e => {
+  const copyFieldBtn = e.target.closest(".copy");
+  if (copyFieldBtn) { const f = copyFieldBtn.closest(".field"); if (f && f.dataset.copy != null) copyText(f.dataset.copy); return; }
   const f = e.target.closest(".field");
-  if (f) { copyText(f.dataset.copy); return; }
+  if (f) { if (!f.classList.contains("nocopy")) copyText(f.dataset.copy); return; }
   const copyBtn = e.target.closest(".copy-btn");
   if (copyBtn) {
     const card = copyBtn.closest(".result");
