@@ -41,7 +41,7 @@ docker run -d --name realaddressgenerator --restart unless-stopped \
 ```
 
 镜像由 `.github/workflows/docker.yml` 自动构建并推送到 GHCR（多架构 linux/amd64, linux/arm64）：
-push 到 main 推 SHA tag；`v*` tag 推 latest + 版本号 tag。
+每次 push 到 main 推 SHA tag 和 latest；`v*` tag 额外推版本号 tag。
 
 ### 方法三：源码编译运行
 
@@ -111,10 +111,13 @@ server {
 | GET | `/` | 前端页面（no-store） |
 | GET | `/api/countries` | 40 国列表（供下拉） |
 | GET | `/api/cities?country=XX&state=YY` | 该州/省城市列表（state 为空返回全部） |
-| GET | `/api/generate?country=XX&state=&city=&count=1..5&requireNumber=0\|1` | 生成地址 |
+| GET | `/api/generate?country=XX&state=&city=&count=1..5&requireNumber=0\|1&gender=any\|male\|female&ageMin=18&ageMax=65` | 生成地址 |
 | GET | `/api/health` | `{"ok":true}` |
 
 `count` 限 1–5，非法参数返回 400；某国数据文件缺失时返回 503 并写明缺失文件。
+`gender` 默认 `any`（随机男女），`male` 只生成男性名字、`female` 只生成女性名字。
+`ageMin`/`ageMax` 默认 18/65，范围 0–120，`ageMin` 大于 `ageMax` 时返回 400。
+每条返回结果除姓名、性别、电话、地址外，还带 `age`（整数，区间内均匀随机）和 `dob`（出生日期，`YYYY-MM-DD`，与 `age` 一致）。
 
 ## 数据
 

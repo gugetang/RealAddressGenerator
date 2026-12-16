@@ -19,7 +19,7 @@ main{max-width:720px;margin:0 auto;padding:16px 14px 40px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
 label:first-child{margin-top:0}
-select,input[type=text]{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);appearance:none;-webkit-appearance:none}
+select,input[type=text],input[type=number]{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);appearance:none;-webkit-appearance:none}
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 select:disabled{color:#9ca3af;background-color:#f3f4f6}
 .row{display:flex;gap:12px;align-items:flex-end}
@@ -67,7 +67,7 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-color-scheme:dark){
   :root{--bg:#111417;--card:#1c2024;--text:#e5e7eb;--muted:#9ca3af;--border:#2e3339;--accent:#3b82f6;--accent-soft:#1e3a5f}
-  select,input[type=text]{background:#262b31}
+  select,input[type=text],input[type=number]{background:#262b31}
   select:disabled{background-color:#23272c}
   .src{background:#262b31}
   .src.real{background:#12261a}
@@ -114,6 +114,25 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
           <span style="font-size:14px">必须包含门牌号</span>
           <label class="switch"><input type="checkbox" id="requireNumber" checked><span class="slider"></span></label>
         </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="gender">性别</label>
+        <select id="gender">
+          <option value="any">随机</option>
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+      <div>
+        <label for="ageMin">最小年龄</label>
+        <input type="number" id="ageMin" value="18" min="0" max="120">
+      </div>
+      <div>
+        <label for="ageMax">最大年龄</label>
+        <input type="number" id="ageMax" value="65" min="0" max="120">
       </div>
     </div>
 
@@ -196,10 +215,30 @@ function makeEmail(name){
 }
 function attachExtra(a){
   if (!a._extra) {
-    const b = randomBirthday();
+    let b;
+    if (a.dob && a.age != null) {
+      b = { date: a.dob, age: a.age }; // 后端按年龄筛选生成的年龄/出生日期
+    } else {
+      b = randomBirthday(); // 旧的本地记录（无 age/dob 字段）沿用本地合成
+    }
     a._extra = { email: makeEmail(a.name), birthday: b.date, age: b.age };
   }
   return a._extra;
+}
+function copyTextOf(a){
+  const ex = attachExtra(a);
+  return [
+    "姓名：" + a.name,
+    "性别：" + a.gender,
+    "年龄：" + ex.age + " 岁",
+    "出生日期：" + ex.birthday,
+    "电话：" + a.phone,
+    "街道：" + (a.number ? a.number + " " : "") + a.street,
+    "城市：" + a.city,
+    "州/省：" + (a.stateName || a.state),
+    "邮编：" + (a.zip || "—"),
+    "完整地址：" + a.fullAddress
+  ].join("\n");
 }
 
 // ---------- rendering ----------
@@ -220,6 +259,8 @@ function cardHTML(a, opts){
     '<div class="fields">' +
       fieldRow("姓名", a.name) +
       fieldRow("性别", a.gender) +
+      fieldRow("年龄", ex.age + " 岁") +
+      fieldRow("出生日期", ex.birthday) +
       fieldRow("电话", a.phone) +
       fieldRow("街道", (a.number ? a.number + " " : "") + a.street) +
       fieldRow("城市", a.city) +
@@ -235,6 +276,7 @@ function cardHTML(a, opts){
     '<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer" src="' + esc(mapsUrl) + '" title="地图预览"></iframe>' +
     '<a class="map-link" href="' + esc(openUrl) + '" target="_blank" rel="noopener">在 Google 地图打开 ↗</a></div>' +
     '<div class="actions">' +
+      '<button class="copy-btn">复制文本</button>' +
       (opts.savedView
         ? '<button class="del-saved">删除</button>'
         : '<button class="save-btn' + (saved ? " saved" : "") + '">' + (saved ? "已保存 ✓" : "保存") + '</button>') +
@@ -254,6 +296,17 @@ function renderSaved(){
 document.addEventListener("click", e => {
   const f = e.target.closest(".field");
   if (f) { copyText(f.dataset.copy); return; }
+  const copyBtn = e.target.closest(".copy-btn");
+  if (copyBtn) {
+    const card = copyBtn.closest(".result");
+    const full = card.querySelector(".field .v.full").textContent;
+    const name = card.querySelectorAll(".field .v")[0].textContent;
+    const a = currentResults.find(x => x.fullAddress === full && x.name === name) ||
+              lsGet(LS_RECENT).find(x => x.fullAddress === full && x.name === name) ||
+              lsGet(LS_SAVED).find(x => x.fullAddress === full && x.name === name);
+    if (a) copyText(copyTextOf(a));
+    return;
+  }
   const saveBtn = e.target.closest(".save-btn");
   if (saveBtn) {
     const card = saveBtn.closest(".result");
@@ -356,12 +409,18 @@ genBtn.addEventListener("click", async () => {
   const city = citySel.value;
   const count = $("count").value;
   const requireNumber = $("requireNumber").checked ? "1" : "0";
+  const gender = $("gender").value;
+  const ageMin = $("ageMin").value;
+  const ageMax = $("ageMax").value;
+  if (ageMin !== "" && ageMax !== "" && +ageMin > +ageMax) { toast("最小年龄不能大于最大年龄"); return; }
   genBtn.disabled = true;
   genBtn.textContent = "生成中…";
   try {
     const url = "/api/generate?country=" + encodeURIComponent(code) +
       "&state=" + encodeURIComponent(state) + "&city=" + encodeURIComponent(city) +
-      "&count=" + count + "&requireNumber=" + requireNumber;
+      "&count=" + count + "&requireNumber=" + requireNumber +
+      "&gender=" + encodeURIComponent(gender) +
+      "&ageMin=" + encodeURIComponent(ageMin) + "&ageMax=" + encodeURIComponent(ageMax);
     const r = await fetch(url);
     const data = await r.json();
     if (!r.ok) { toast(data.error || ("生成失败（" + r.status + "）")); return; }

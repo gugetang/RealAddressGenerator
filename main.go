@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 )
 
 //go:embed index.html
@@ -238,21 +239,41 @@ func genPhone(code, pattern string) string {
 	return code + " " + strings.Join(groups, "-")
 }
 
-// genName: random gender, first name matching gender, last name.
-func genName(group string) (name, gender string) {
+// genName: first name from the pool matching genderSel ("male"/"female"/"any"),
+// last name; returns name and gender ("男"/"女").
+func genName(group, genderSel string) (name, gender string) {
 	ns, ok := namesByGroup[group]
 	if !ok || len(ns.Last) == 0 {
 		ns = namesByGroup["other"]
 	}
-	rngMu.Lock()
-	female := rand.Intn(2) == 0
-	rngMu.Unlock()
+	var female bool
+	switch genderSel {
+	case "male":
+		female = false
+	case "female":
+		female = true
+	default: // "any": keep the previous behaviour (random gender).
+		rngMu.Lock()
+		female = rand.Intn(2) == 0
+		rngMu.Unlock()
+	}
+	pool := ns.M
+	if female {
+		pool = ns.F
+	}
+	if len(pool) == 0 { // defensive: fall back to the other pool.
+		if female {
+			pool = ns.M
+		} else {
+			pool = ns.F
+		}
+	}
 	var first string
 	if female {
-		first = pick(ns.F)
+		first = pick(pool)
 		gender = "女"
 	} else {
-		first = pick(ns.M)
+		first = pick(pool)
 		gender = "男"
 	}
 	// Chinese / Japanese / Korean names: surname first.
@@ -262,6 +283,36 @@ func genName(group string) (name, gender string) {
 		name = first + " " + pick(ns.Last)
 	}
 	return name, gender
+}
+
+// ageOn returns the age of someone born on `born` as of `now`.
+func ageOn(born, now time.Time) int {
+	age := now.Year() - born.Year()
+	if now.Month() < born.Month() || (now.Month() == born.Month() && now.Day() < born.Day()) {
+		age--
+	}
+	return age
+}
+
+// genAgeDOB picks a uniform random age in [ageMin, ageMax] and a random date
+// of birth (YYYY-MM-DD) such that the age as of today equals the picked age.
+func genAgeDOB(ageMin, ageMax int) (int, string) {
+	rngMu.Lock()
+	age := ageMin
+	if ageMax > ageMin {
+		age = ageMin + rand.Intn(ageMax-ageMin+1)
+	}
+	off := rand.Intn(365)
+	rngMu.Unlock()
+	now := time.Now()
+	// Latest DOB that is still exactly `age` today.
+	latest := time.Date(now.Year()-age, now.Month(), now.Day(), 0, 0, 0, 0, time.Local)
+	dob := latest.AddDate(0, 0, -off)
+	// Guard the Feb-29 normalisation edge: nudge until DOB really is `age`.
+	for i := 0; i < 3 && ageOn(dob, now) != age; i++ {
+		dob = dob.AddDate(0, 0, -1)
+	}
+	return age, dob.Format("2006-01-02")
 }
 
 // ---- handlers ----
@@ -344,6 +395,8 @@ func handleCities(w http.ResponseWriter, r *http.Request) {
 type addressOut struct {
 	Name        string  `json:"name"`
 	Gender      string  `json:"gender"`
+	Age         int     `json:"age"`
+	Dob         string  `json:"dob"`
 	Phone       string  `json:"phone"`
 	Street      string  `json:"street"`
 	Number      string  `json:"number"`
@@ -376,6 +429,35 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 		count = n
 	}
 	requireNumber := q.Get("requireNumber") == "1"
+	genderSel := strings.ToLower(strings.TrimSpace(q.Get("gender")))
+	if genderSel == "" {
+		genderSel = "any"
+	}
+	if genderSel != "any" && genderSel != "male" && genderSel != "female" {
+		writeErr(w, http.StatusBadRequest, "gender must be any, male or female")
+		return
+	}
+	ageMin, ageMax := 18, 65
+	if s := q.Get("ageMin"); s != "" {
+		n, err := strconv.Atoi(s)
+		if err != nil || n < 0 || n > 120 {
+			writeErr(w, http.StatusBadRequest, "ageMin must be 0..120")
+			return
+		}
+		ageMin = n
+	}
+	if s := q.Get("ageMax"); s != "" {
+		n, err := strconv.Atoi(s)
+		if err != nil || n < 0 || n > 120 {
+			writeErr(w, http.StatusBadRequest, "ageMax must be 0..120")
+			return
+		}
+		ageMax = n
+	}
+	if ageMin > ageMax {
+		writeErr(w, http.StatusBadRequest, "ageMin must not exceed ageMax")
+		return
+	}
 	c, ok := countryBy[code]
 	if !ok {
 		writeErr(w, http.StatusBadRequest, "unknown country: "+code)
@@ -407,7 +489,8 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 		}
 		for i := 0; i < count; i++ {
 			rec := pick(pool)
-			name, gender := genName(c.Names)
+			name, gender := genName(c.Names, genderSel)
+			age, dob := genAgeDOB(ageMin, ageMax)
 			stateZip := rec.StateName
 			if rec.Zip != "" {
 				stateZip += " " + rec.Zip
@@ -419,7 +502,7 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 				full = rec.Number + " " + full
 			}
 			out = append(out, addressOut{
-				Name: name, Gender: gender, Phone: genPhone(c.PhoneCode, c.PhonePattern),
+				Name: name, Gender: gender, Age: age, Dob: dob, Phone: genPhone(c.PhoneCode, c.PhonePattern),
 				Street: rec.Street, Number: rec.Number, City: rec.City,
 				State: rec.State, StateName: rec.StateName, Zip: rec.Zip,
 				FullAddress: full, Lat: rec.Lat, Lng: rec.Lng, Source: "real",
@@ -446,7 +529,8 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 			street := pick(ct.Streets)
 			number := strconv.Itoa(1 + rand.Intn(9999))
 			zip := genZip(t.ZipFormat, ct.Zip)
-			name, gender := genName(c.Names)
+			name, gender := genName(c.Names, genderSel)
+			age, dob := genAgeDOB(ageMin, ageMax)
 			stateZip := ct.State
 			if zip != "" {
 				stateZip += " " + zip
@@ -454,7 +538,7 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 			full := number + " " + street + ", " + ct.Name + ", " + stateZip + ", " + c.NameEn
 			full = strings.ReplaceAll(full, "  ", " ")
 			out = append(out, addressOut{
-				Name: name, Gender: gender, Phone: genPhone(c.PhoneCode, c.PhonePattern),
+				Name: name, Gender: gender, Age: age, Dob: dob, Phone: genPhone(c.PhoneCode, c.PhonePattern),
 				Street: street, Number: number, City: ct.Name,
 				State: ct.State, StateName: ct.State, Zip: zip,
 				FullAddress: strings.TrimSpace(full), Lat: 0, Lng: 0, Source: "template",
