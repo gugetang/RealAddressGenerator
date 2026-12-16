@@ -2,9 +2,9 @@
 
 生成日期：2026-12-16。所有地址数据均来自公开数据源加工，**没有复制** addrgen.vip /
 zhenshidizhi.com / dizhi.alicloud.ru 的数据文件或接口返回的地址记录。
-真实数据共 20 国、**11,475 条**记录；`data/` 总计 **1,948,008 字节（1.86 MB）**，
-其中 `addresses/` 1,828,042 字节、`templates/` 53,289 字节、`countries.json` 21,577 字节、
-`names.json` 34,745 字节。
+真实数据共 20 国、**11,475 条**记录；`data/` 总计 **2,232,859 字节（2.13 MB）**，
+其中 `addresses/` 2,057,465 字节、`templates/` 53,289 字节、`countries.json` 21,577 字节、
+`names.json` 34,745 字节、`i18n.json` 38,576 字节、`postal.json` 15,854 字节。
 
 国家元数据（`countries.json`）的州/省列表与电话区号/格式主要参考
 `https://www.zhenshidizhi.com/api/countries/public` 公开接口（仅取国家元数据，
@@ -51,30 +51,56 @@ GeoNames / Nominatim 补齐时只补城市与邮编两项，且最近点距离�
 明确标注 **template**：无可用的公开真实地址源（或仅有街道无邮编且无可靠补齐源），
 先用模板生成。格式：`{"cities":[{"name","state","zip","streets":[...]}],"zipFormat":"..."}`，
 每国 8–10 个城市，每城 6–8 条街道；街道为该城市真实存在的主要街道/大道名，
-`zip` 为示例邮编（按该国格式），`zipFormat` 为邮编格式串。
+`zip` 为示例邮编（该市真实存在过的邮编），`zipFormat` 为邮编格式串（仅作最后一级兜底）。
 
-| 国家 | 原因（拿不到真实数据） |
-|---|---|
-| CA 加拿大 | OpenAddresses 加拿大源（抽查 Banff、Toronto、Montreal、Ottawa、Edmonton、BC 省源）均无 POSTCODE 字段；GeoNames CA 邮编文件仅有 3 位 FSA 前缀（如 T0A），无完整 6 位邮编。 |
-| UK 英国 | OpenAddresses 无英国源；英国无免费公开的街道级地址库（Ordnance Survey 地址数据不开放）。 |
-| TR 土耳其 | OpenAddresses 无土耳其源。 |
-| IN 印度 | OpenAddresses 无印度源。 |
-| ID 印度尼西亚 | OpenAddresses 无印度尼西亚源。 |
-| TH 泰国 | OpenAddresses 无泰国源。 |
-| VN 越南 | OpenAddresses 无越南源。 |
-| MY 马来西亚 | OpenAddresses 无马来西亚源。 |
-| PH 菲律宾 | OpenAddresses 无菲律宾源。 |
-| MM 缅甸 | OpenAddresses 无缅甸源。 |
-| MN 蒙古国 | OpenAddresses 无蒙古国源。 |
-| KG 吉尔吉斯斯坦 | OpenAddresses 无吉尔吉斯斯坦源。 |
-| TJ 塔吉克斯坦 | OpenAddresses 无塔吉克斯坦源。 |
-| LK 斯里兰卡 | OpenAddresses 无斯里兰卡源。 |
-| BT 不丹 | OpenAddresses 无不丹源。 |
-| EG 埃及 | OpenAddresses 无埃及源。 |
-| NG 尼日利亚 | OpenAddresses 无尼日利亚源。 |
-| GH 加纳 | OpenAddresses 无加纳源；加纳使用 GhanaPost GPS 数字地址（`GA-123-4567` 式），模板按此格式给示例码。 |
-| HK 香港 | OpenAddresses 无香港源；香港无邮编制度，模板 `zip` 为空。 |
-| MO 澳门 | OpenAddresses 无澳门源；澳门无邮编制度，模板 `zip` 为空。 |
+## 模板国家邮编三级优先级（2026-12-16 起，不再按格式随机编）
+
+生成时邮编按以下优先级取，规则写在 `main.go` 模板分支：
+
+1. **GeoNames 该城市真实邮编**（`data/postal.json`，每市最多 20 个，随机取一个）；
+2. **模板里该城市的示例邮编**（`zip` 字段，该市真实存在过的邮编）；
+3. **按该国 `zipFormat` 随机生成**（`genZip`，最后兜底；现有数据里没有城市走到这一级）。
+
+`postal.json` 来源：GeoNames 免费邮编库（`https://download.geonames.org/export/zip/`，
+2026-12-16 下载）。13 个模板国家有文件；7 国（BT、EG、GH、KG、MM、NG、TJ）无文件，
+直接走第 2 级。匹配方法：地名归一化（去重音、大小写、Đ/Ð→D、去空格标点）后按
+地名/州/区三级匹配（`Manila CPO - Ermita` 这类去掉邮局后缀后匹配；`Malacca City`→`Melaka`、
+`George Town`→`Pulau Pinang`、`Pattaya`→`Bang Lamung` 三个别名手工指定），
+邮编须符合该国完整格式才收（加拿大 3 位 FSA 前缀、英国 outward 码因不完整全部作废）；
+土耳其、泰国的 GeoNames 邮编取到省一级（省与市同名），其余取到市一级。
+
+覆盖（193 个模板城市）：第 1 级 83 城（ID、IN、LK、MY、PH、TH、TR 各 10 城，
+VN 9 城，MN 4 城）；第 2 级 110 城（含 CA、UK 各 10 城——GeoNames 文件无完整邮编，
+及无文件的 7 国 65 城、MN 6 城、VN Quy Nhon 1 城）；第 3 级 0 城；香港、澳门
+18 城邮编为空（两地无邮编制度，GeoNames 文件里的 999077/999078 是占位码，不用）。
+
+`zipFormat` 修正（2026-12-16，配合第 3 级兜底能出格式正确的码）：CA 的
+`A1A 1A1`（`1` 是字面量，`A` 会被随机化，格式串本身是错的）改为 `A#A #A#`；
+GH 的 `GA-123-4567`（`A` 会被随机化）改为 `AA-###-####`；UK 的 `SW1A 1AA`
+作格式串恰好能出格式正确的码，未动。
+
+| 国家 | 原因（拿不到真实数据） | GeoNames 邮编 |
+|---|---|---|
+| CA 加拿大 | OpenAddresses 加拿大源（抽查 Banff、Toronto、Montreal、Ottawa、Edmonton、BC 省源）均无 POSTCODE 字段。 | 有文件，仅 3 位 FSA 前缀（如 T0A），无完整 6 位邮编 → 10 城全退回示例邮编。 |
+| UK 英国 | OpenAddresses 无英国源；英国无免费公开的街道级地址库（Ordnance Survey 地址数据不开放）。 | 有文件，仅 outward 码（如 EC1A、M9），无完整邮编 → 10 城全退回示例邮编。 |
+| TR 土耳其 | OpenAddresses 无土耳其源。 | 有文件，省一级（省与市同名），10 城全取到。 |
+| IN 印度 | OpenAddresses 无印度源。 | 有文件，区/县一级，10 城全取到。 |
+| ID 印度尼西亚 | OpenAddresses 无印度尼西亚源。 | 有文件，市一级，10 城全取到。 |
+| TH 泰国 | OpenAddresses 无泰国源。 | 有文件，省一级为主 + 市一级，10 城全取到（Pattaya 取 Bang Lamung 区码 20150）。 |
+| VN 越南 | OpenAddresses 无越南源。 | 有文件，仅 14 行，9 城取到，Quy Nhon 退回示例邮编。 |
+| MY 马来西亚 | OpenAddresses 无马来西亚源。 | 有文件，市一级，10 城全取到（George Town 取槟城岛码，Malacca 取 Melaka）。 |
+| PH 菲律宾 | OpenAddresses 无菲律宾源。 | 有文件，市一级，10 城全取到。 |
+| MM 缅甸 | OpenAddresses 无缅甸源。 | 无文件 → 10 城全用示例邮编。 |
+| MN 蒙古国 | OpenAddresses 无蒙古国源。 | 有文件，仅 354 行，4 城取到（Erdenet、Khovd、Ulaangom、Tsetserleg），6 城退回示例邮编。 |
+| KG 吉尔吉斯斯坦 | OpenAddresses 无吉尔吉斯斯坦源。 | 无文件 → 8 城全用示例邮编。 |
+| TJ 塔吉克斯坦 | OpenAddresses 无塔吉克斯坦源。 | 无文件 → 9 城全用示例邮编。 |
+| LK 斯里兰卡 | OpenAddresses 无斯里兰卡源。 | 有文件，市/区一级，10 城全取到。 |
+| BT 不丹 | OpenAddresses 无不丹源。 | 无文件 → 8 城全用示例邮编。 |
+| EG 埃及 | OpenAddresses 无埃及源。 | 无文件 → 10 城全用示例邮编。 |
+| NG 尼日利亚 | OpenAddresses 无尼日利亚源。 | 无文件 → 10 城全用示例邮编。 |
+| GH 加纳 | OpenAddresses 无加纳源；加纳使用 GhanaPost GPS 数字地址（`GA-123-4567` 式），模板按此格式给示例码。 | 无文件 → 10 城全用示例邮编。 |
+| HK 香港 | OpenAddresses 无香港源；香港无邮编制度，模板 `zip` 为空。 | 有文件，仅 1 行占位码 999077，不用；邮编为空。 |
+| MO 澳门 | OpenAddresses 无澳门源；澳门无邮编制度，模板 `zip` 为空。 | 有文件，仅 1 行占位码 999078，不用；邮编为空。 |
 
 ## 姓名池（`data/names.json`）
 

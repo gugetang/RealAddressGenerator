@@ -90,6 +90,7 @@ var (
 	namesByGroup map[string]Names
 	realAddrs    map[string][]AddressRecord // code -> records
 	templates    map[string]*Template       // code -> template
+	postal       map[string]map[string][]string // code -> city -> GeoNames real postcodes (cap 20/city)
 	missing      map[string]string          // code -> missing data file description
 	regionEn     map[string]string          // 洲中文 -> 英文
 	stateCn      map[string]map[string]string
@@ -130,6 +131,16 @@ func loadData() error {
 		return fmt.Errorf("names.json: %w", err)
 	}
 	namesByGroup = names
+
+	// GeoNames real postcodes per template city (data/postal.json).
+	// Missing file is not fatal: generation falls back to the template
+	// example postcode, then to zipFormat generation.
+	postal = map[string]map[string][]string{}
+	if b, err := dataFS.ReadFile("data/postal.json"); err != nil {
+		log.Printf("WARN: postal data missing: %v", err)
+	} else if err := json.Unmarshal(b, &postal); err != nil {
+		return fmt.Errorf("postal.json: %w", err)
+	}
 
 	realAddrs = map[string][]AddressRecord{}
 	templates = map[string]*Template{}
@@ -596,7 +607,18 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 			ct := pick(pool)
 			street := pick(ct.Streets)
 			number := strconv.Itoa(1 + rand.Intn(9999))
-			zip := genZip(t.ZipFormat, ct.Zip)
+			// Postcode priority: 1. GeoNames real postcodes for this city;
+			// 2. the template's example postcode for this city (a real
+			// postcode that city has used); 3. generate from the country's
+			// zipFormat — last resort only, never the first choice.
+			zip := ""
+			if zips, ok := postal[code][ct.Name]; ok && len(zips) > 0 {
+				zip = pick(zips)
+			} else if ct.Zip != "" {
+				zip = ct.Zip
+			} else {
+				zip = genZip(t.ZipFormat, ct.Zip)
+			}
 			name, gender := genName(c.Names, genderSel)
 			age, dob := genAgeDOB(ageMin, ageMax)
 			stateZip := ct.State
@@ -628,8 +650,8 @@ func main() {
 	if err := loadData(); err != nil {
 		log.Fatalf("load data: %v", err)
 	}
-	log.Printf("loaded %d countries (%d real, %d template), %d missing",
-		len(countries), len(realAddrs), len(templates), len(missing))
+	log.Printf("loaded %d countries (%d real, %d template), %d missing, GeoNames postcodes for %d template countries",
+		len(countries), len(realAddrs), len(templates), len(missing), len(postal))
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", handleIndex)
