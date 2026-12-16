@@ -4,18 +4,104 @@
 真实国家从文件里的真实地址记录随机抽取（街道/城市/州/邮编/经纬度原样取自记录）；
 暂无真实数据的国家按模板生成（城市/街道/邮编格式 + 姓名/电话按国家模板），结果卡片上明确标注来源。
 
-## 运行
+## 部署方式
 
-```bash
-go run .            # 默认端口 6700
-PORT=6700 go run .
+服务是 Go 单二进制 + 内嵌前端，默认端口 6700（环境变量 `PORT` 可改），数据文件编译时内嵌，
+运行时不需要额外文件。下面五种方式任选其一。
+
+### 方法一：Docker Compose（推荐）
+
+新建 `docker-compose.yml`：
+
+```yaml
+services:
+  realaddressgenerator:
+    image: ghcr.io/gugetang/realaddressgenerator:latest
+    container_name: realaddressgenerator
+    restart: unless-stopped
+    ports:
+      - "6700:6700"
+    environment:
+      - PORT=6700
 ```
 
-或编译后运行：
+```bash
+docker compose up -d
+curl http://127.0.0.1:6700/api/health   # {"ok":true}
+```
+
+更新：`docker compose pull && docker compose up -d`。
+
+### 方法二：Docker run
 
 ```bash
-go build -o app .
-PORT=6700 ./app
+docker run -d --name realaddressgenerator --restart unless-stopped \
+  -p 6700:6700 -e PORT=6700 \
+  ghcr.io/gugetang/realaddressgenerator:latest
+```
+
+镜像由 `.github/workflows/docker.yml` 自动构建并推送到 GHCR（多架构 linux/amd64, linux/arm64）：
+push 到 main 推 SHA tag；`v*` tag 推 latest + 版本号 tag。
+
+### 方法三：源码编译运行
+
+```bash
+git clone https://github.com/gugetang/RealAddressGenerator.git
+cd RealAddressGenerator
+go build -o realaddressgenerator .
+PORT=6700 ./realaddressgenerator
+```
+
+开发调试直接 `go run .` 即可。需要 Go 1.23+。
+
+### 方法四：systemd 服务
+
+把方法三编译出的二进制放到 `/opt/realaddressgenerator/realaddressgenerator`，
+新建 `/etc/systemd/system/realaddressgenerator.service`：
+
+```ini
+[Unit]
+Description=Real Address Generator
+After=network.target
+
+[Service]
+ExecStart=/opt/realaddressgenerator/realaddressgenerator
+Environment=PORT=6700
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+systemctl daemon-reload
+systemctl enable --now realaddressgenerator
+systemctl status realaddressgenerator
+```
+
+### 方法五：1Panel
+
+1Panel → 容器 → 编排 → 创建编排项目，粘贴方法一的 `docker-compose.yml` 内容，
+创建后启动即可；日志、重启、更新都在 1Panel 里操作。
+
+### 反向代理（可选，配域名时用）
+
+服务本身只监听本地端口，对外用反代，例如 OpenResty / Nginx：
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name dz.alicloud.ru;
+    # ssl_certificate / ssl_certificate_key 略（用已有通配符证书 *.alicloud.ru）
+    location / {
+        proxy_pass http://127.0.0.1:6700;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
 ```
 
 ## 接口
@@ -39,24 +125,7 @@ PORT=6700 ./app
 
 数据文件编译时由 `go:embed` 内嵌进二进制；启动时读进内存。替换数据后重新构建即可。
 
-当前数据状态：仅美国（US）为真实数据（12 条样本记录），其余 39 国为模板样本数据，
-真实数据到位后直接替换 `data/` 下对应文件即可，无需改代码。
-
-## Docker
-
-```bash
-docker build -t ghcr.io/gugetang/realaddressgenerator:latest .
-docker run -d --name realaddressgenerator -p 6700:6700 \
-  -e PORT=6700 ghcr.io/gugetang/realaddressgenerator:latest
-```
-
-镜像由 `.github/workflows/docker.yml` 自动构建并推送到 GHCR（多架构 linux/amd64, linux/arm64）：
-push 到 main 推 SHA tag；`v*` tag 推 latest + 版本号 tag。
-
-## 部署（LosAngeles，端口 6700，域名 dz.alicloud.ru）
-
-部署方式同 VPS-ValueCalculator：SSH pull loop 等新镜像（校验 Created 时间戳防中间镜像），
-`docker compose up -d`，curl 验证。反代域名 dz.alicloud.ru 需确认反代位置后另行配置（不在本仓库内）。
+当前数据状态：20 国真实数据（共 11,475 条记录：美国、法国、澳大利亚、墨西哥、荷兰、瑞典、日本、阿根廷、巴西、德国、意大利、西班牙、俄罗斯、韩国、新加坡、沙特、南非、中国、哈萨克斯坦、台湾），20 国模板数据（193 个城市：加拿大、英国、土耳其、印度、印度尼西亚、泰国、越南、马来西亚、菲律宾、缅甸、蒙古国、吉尔吉斯斯坦、塔吉克斯坦、斯里兰卡、不丹、埃及、尼日利亚、加纳、香港、澳门）。真实数据到位后直接替换 `data/` 下对应文件即可，无需改代码。数据来源与加工方式见 `data/DATA_SOURCES.md`。
 
 ## 合规
 
