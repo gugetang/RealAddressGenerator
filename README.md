@@ -109,19 +109,22 @@ server {
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/` | 前端页面（no-store） |
-| GET | `/api/countries` | 40 国列表（供下拉） |
-| GET | `/api/cities?country=XX&state=YY` | 该州/省城市列表（state 为空返回全部） |
-| GET | `/api/generate?country=XX&state=&city=&count=1..5&requireNumber=0\|1&gender=any\|male\|female&ageMin=18&ageMax=65` | 生成地址 |
+| GET | `/api/countries` | 40 国列表（供下拉）：每国含 `regionEn`（洲英文名）、`states` 为 `{name, nameCn}` 数组（`nameCn` 为空表示无通用中文名） |
+| GET | `/api/cities?country=XX&state=YY` | 该州/省城市列表（state 为空返回全部）：每城含 `name`、`nameCn`、`state`、`stateCn`、`zip` |
+| GET | `/api/generate?country=XX&state=&city=&count=1..5&requireNumber=0\|1&gender=any\|male\|female&ageMin=18&ageMax=65` | 生成地址：每条结果除姓名、性别、电话、地址外，还带 `age`、`dob`，以及城市/州的中文名 `cityCn`、`stateCn`（无通用中文名时为空） |
 | GET | `/api/health` | `{"ok":true}` |
 
 `count` 限 1–5，非法参数返回 400；某国数据文件缺失时返回 503 并写明缺失文件。
 `gender` 默认 `any`（随机男女），`male` 只生成男性名字、`female` 只生成女性名字。
 `ageMin`/`ageMax` 默认 18/65，范围 0–120，`ageMin` 大于 `ageMax` 时返回 400。
 每条返回结果除姓名、性别、电话、地址外，还带 `age`（整数，区间内均匀随机）和 `dob`（出生日期，`YYYY-MM-DD`，与 `age` 一致）。
+中英双语显示：国家、洲、州/省、城市在前端都显示“中文 · 原文”（无通用中文名时只显示原文；中文本就是中文的只显示一次）。
+完整地址（`fullAddress`）保持英文原样。翻译数据在 `data/i18n.json`（洲 5 个、州 676 个、城市 476 个；只收有把握的标准译名，拿不准的一律留英文）。
 
 ## 数据
 
 - `data/countries.json`：40 国（code、中文名、英文名、地区、电话区号、电话分组、州列表、来源 real/template、姓名分组）
+- `data/i18n.json`：中英译名（洲英文名、州/城市中文名，按国家区分；只收有把握的标准译名）
 - `data/addresses/<CC>.json`：真实国家地址记录（street、number、city、state、stateName、zip、lat、lng）
 - `data/templates/<CC>.json`：模板国家（城市、所属州/省、邮编示例、街道列表、邮编格式）
 - `data/names.json`：按语言分组的姓名池（男名/女名/姓氏）

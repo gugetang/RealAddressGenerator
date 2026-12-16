@@ -23,6 +23,9 @@ var countriesJSON []byte
 //go:embed data/names.json
 var namesJSON []byte
 
+//go:embed data/i18n.json
+var i18nJSON []byte
+
 //go:embed data
 var dataFS embed.FS
 
@@ -33,12 +36,21 @@ type Country struct {
 	NameCn       string   `json:"nameCn"`
 	NameEn       string   `json:"nameEn"`
 	Region       string   `json:"region"`
+	RegionEn     string   `json:"regionEn"`
 	PhoneCode    string   `json:"phoneCode"`
 	PhonePattern string   `json:"phonePattern"`
 	HasStates    bool     `json:"hasStates"`
 	States       []string `json:"states"`
 	Source       string   `json:"source"` // "real" | "template"
 	Names        string   `json:"names"`  // names.json group key
+}
+
+// i18n.json: 洲/州/城市的中文译名（只收有把握的标准译名，没有的留空）。
+// key 是原文（洲中文 / 州全名 / 城市名），按国家区分，避免同名异地撞车。
+type i18nData struct {
+	Regions map[string]string            `json:"regions"`
+	States  map[string]map[string]string `json:"states"`
+	Cities  map[string]map[string]string `json:"cities"`
 }
 
 type AddressRecord struct {
@@ -79,7 +91,18 @@ var (
 	realAddrs    map[string][]AddressRecord // code -> records
 	templates    map[string]*Template       // code -> template
 	missing      map[string]string          // code -> missing data file description
+	regionEn     map[string]string          // 洲中文 -> 英文
+	stateCn      map[string]map[string]string
+	cityCn       map[string]map[string]string
 )
+
+// cnOf: 取某国某州/城市的中文译名，没有返回 ""。
+func cnOf(m map[string]map[string]string, code, name string) string {
+	if sub, ok := m[code]; ok {
+		return sub[name]
+	}
+	return ""
+}
 
 // squashSpace collapses runs of whitespace to a single space and trims.
 func squashSpace(s string) string {
@@ -89,6 +112,14 @@ func squashSpace(s string) string {
 func loadData() error {
 	if err := json.Unmarshal(countriesJSON, &countries); err != nil {
 		return fmt.Errorf("countries.json: %w", err)
+	}
+	var i18n i18nData
+	if err := json.Unmarshal(i18nJSON, &i18n); err != nil {
+		return fmt.Errorf("i18n.json: %w", err)
+	}
+	regionEn, stateCn, cityCn = i18n.Regions, i18n.States, i18n.Cities
+	for i := range countries {
+		countries[i].RegionEn = regionEn[countries[i].Region]
 	}
 	countryBy = make(map[string]*Country, len(countries))
 	for i := range countries {
@@ -327,18 +358,53 @@ func handleIndex(w http.ResponseWriter, r *http.Request) {
 	w.Write(indexHTML)
 }
 
+type stateOut struct {
+	Name   string `json:"name"`
+	NameCn string `json:"nameCn,omitempty"`
+}
+
+type countryOut struct {
+	Code         string     `json:"code"`
+	NameCn       string     `json:"nameCn"`
+	NameEn       string     `json:"nameEn"`
+	Region       string     `json:"region"`
+	RegionEn     string     `json:"regionEn"`
+	PhoneCode    string     `json:"phoneCode"`
+	PhonePattern string     `json:"phonePattern"`
+	HasStates    bool       `json:"hasStates"`
+	States       []stateOut `json:"states"`
+	Source       string     `json:"source"`
+	Names        string     `json:"names"`
+}
+
 func handleCountries(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
 		return
 	}
-	writeJSON(w, http.StatusOK, countries)
+	out := make([]countryOut, 0, len(countries))
+	for _, c := range countries {
+		states := make([]stateOut, 0, len(c.States))
+		for _, s := range c.States {
+			states = append(states, stateOut{Name: s, NameCn: cnOf(stateCn, c.Code, s)})
+		}
+		out = append(out, countryOut{
+			Code: c.Code, NameCn: c.NameCn, NameEn: c.NameEn,
+			Region: c.Region, RegionEn: c.RegionEn,
+			PhoneCode: c.PhoneCode, PhonePattern: c.PhonePattern,
+			HasStates: c.HasStates, States: states,
+			Source: c.Source, Names: c.Names,
+		})
+	}
+	writeJSON(w, http.StatusOK, out)
 }
 
 type cityOut struct {
-	Name  string `json:"name"`
-	State string `json:"state"`
-	Zip   string `json:"zip"`
+	Name    string `json:"name"`
+	NameCn  string `json:"nameCn,omitempty"`
+	State   string `json:"state"`
+	StateCn string `json:"stateCn,omitempty"`
+	Zip     string `json:"zip"`
 }
 
 func handleCities(w http.ResponseWriter, r *http.Request) {
@@ -375,7 +441,7 @@ func handleCities(w http.ResponseWriter, r *http.Request) {
 				continue
 			}
 			seen[key] = true
-			out = append(out, cityOut{Name: rec.City, State: rec.StateName, Zip: rec.Zip})
+			out = append(out, cityOut{Name: rec.City, NameCn: cnOf(cityCn, code, rec.City), State: rec.StateName, StateCn: cnOf(stateCn, code, rec.StateName), Zip: rec.Zip})
 		}
 	} else {
 		t := templates[code]
@@ -383,7 +449,7 @@ func handleCities(w http.ResponseWriter, r *http.Request) {
 			if !matchState(city.State, city.State) {
 				continue
 			}
-			out = append(out, cityOut{Name: city.Name, State: city.State, Zip: city.Zip})
+			out = append(out, cityOut{Name: city.Name, NameCn: cnOf(cityCn, code, city.Name), State: city.State, StateCn: cnOf(stateCn, code, city.State), Zip: city.Zip})
 		}
 	}
 	if out == nil {
@@ -401,8 +467,10 @@ type addressOut struct {
 	Street      string  `json:"street"`
 	Number      string  `json:"number"`
 	City        string  `json:"city"`
+	CityCn      string  `json:"cityCn,omitempty"`
 	State       string  `json:"state"`
 	StateName   string  `json:"stateName"`
+	StateCn     string  `json:"stateCn,omitempty"`
 	Zip         string  `json:"zip"`
 	FullAddress string  `json:"fullAddress"`
 	Lat         float64 `json:"lat"`
@@ -503,8 +571,8 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 			}
 			out = append(out, addressOut{
 				Name: name, Gender: gender, Age: age, Dob: dob, Phone: genPhone(c.PhoneCode, c.PhonePattern),
-				Street: rec.Street, Number: rec.Number, City: rec.City,
-				State: rec.State, StateName: rec.StateName, Zip: rec.Zip,
+				Street: rec.Street, Number: rec.Number, City: rec.City, CityCn: cnOf(cityCn, code, rec.City),
+				State: rec.State, StateName: rec.StateName, StateCn: cnOf(stateCn, code, rec.StateName), Zip: rec.Zip,
 				FullAddress: full, Lat: rec.Lat, Lng: rec.Lng, Source: "real",
 			})
 		}
@@ -539,8 +607,8 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 			full = strings.ReplaceAll(full, "  ", " ")
 			out = append(out, addressOut{
 				Name: name, Gender: gender, Age: age, Dob: dob, Phone: genPhone(c.PhoneCode, c.PhonePattern),
-				Street: street, Number: number, City: ct.Name,
-				State: ct.State, StateName: ct.State, Zip: zip,
+				Street: street, Number: number, City: ct.Name, CityCn: cnOf(cityCn, code, ct.Name),
+				State: ct.State, StateName: ct.State, StateCn: cnOf(stateCn, code, ct.State), Zip: zip,
 				FullAddress: strings.TrimSpace(full), Lat: 0, Lng: 0, Source: "template",
 			})
 		}

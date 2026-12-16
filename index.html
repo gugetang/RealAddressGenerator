@@ -234,8 +234,8 @@ function copyTextOf(a){
     "出生日期：" + ex.birthday,
     "电话：" + a.phone,
     "街道：" + (a.number ? a.number + " " : "") + a.street,
-    "城市：" + a.city,
-    "州/省：" + (a.stateName || a.state),
+    "城市：" + bi(a.cityCn, a.city),
+    "州/省：" + bi(a.stateCn, a.stateName || a.state),
     "邮编：" + (a.zip || "—"),
     "完整地址：" + a.fullAddress
   ].join("\n");
@@ -247,6 +247,10 @@ function fieldRow(k, v, full){
 }
 function esc(s){
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+// 中英双语显示：中英文都有且不同时显示“中文 · 原文”，否则只显示有的那一个。
+function bi(cn, en){
+  return (cn && en && cn !== en) ? cn + " · " + en : (cn || en);
 }
 function cardHTML(a, opts){
   opts = opts || {};
@@ -263,8 +267,8 @@ function cardHTML(a, opts){
       fieldRow("出生日期", ex.birthday) +
       fieldRow("电话", a.phone) +
       fieldRow("街道", (a.number ? a.number + " " : "") + a.street) +
-      fieldRow("城市", a.city) +
-      fieldRow("州/省", a.stateName || a.state) +
+      fieldRow("城市", bi(a.cityCn, a.city)) +
+      fieldRow("州/省", bi(a.stateCn, a.stateName || a.state)) +
       fieldRow("邮编", a.zip || "—") +
       fieldRow("完整地址", a.fullAddress, true) +
     '</div>' +
@@ -356,8 +360,11 @@ async function loadCountries(){
   const groups = {};
   countries.forEach(c => { byCode[c.code] = c; (groups[c.region] = groups[c.region] || []).push(c); });
   let html = '<option value="">请选择国家 / 地区</option>';
-  Object.keys(groups).forEach(region => {
-    html += '<optgroup label="' + esc(region) + '">';
+  const regions = Object.keys(groups);
+  regions.forEach((region, i) => {
+    if (i > 0) html += '<option disabled>' + "─".repeat(48) + '</option>'; // 洲之间的分隔线
+    const regionEn = groups[region][0].regionEn || "";
+    html += '<optgroup label="' + esc(bi(region, regionEn)) + '">';
     groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(c.nameCn) + ' · ' + esc(c.nameEn) + (c.source === "template" ? '（模板）' : '') + '</option>'; });
     html += '</optgroup>';
   });
@@ -374,7 +381,7 @@ async function onCountryChange(){
   if (!c) { stateWrap.style.display = "none"; citySel.innerHTML = '<option value="">请先选择国家</option>'; return; }
   if (c.hasStates && c.states && c.states.length) {
     stateWrap.style.display = "";
-    stateSel.innerHTML = '<option value="">全部</option>' + c.states.map(s => '<option>' + esc(s) + '</option>').join("");
+    stateSel.innerHTML = '<option value="">全部</option>' + c.states.map(s => '<option value="' + esc(s.name) + '">' + esc(bi(s.nameCn, s.name)) + '</option>').join("");
   } else {
     stateWrap.style.display = "none";
     stateSel.innerHTML = '<option value="">全部</option>';
@@ -390,7 +397,7 @@ async function loadCities(){
     if (!r.ok) throw new Error(await r.text());
     const data = await r.json();
     const cities = data.cities || [];
-    citySel.innerHTML = '<option value="">全部</option>' + cities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(ct.name) + (ct.zip ? "（" + esc(ct.zip) + "）" : "") + '</option>').join("");
+    citySel.innerHTML = '<option value="">全部</option>' + cities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(bi(ct.nameCn, ct.name)) + (ct.zip ? "（" + esc(ct.zip) + "）" : "") + '</option>').join("");
     citySel.disabled = false;
   } catch(e) {
     citySel.innerHTML = '<option value="">城市加载失败</option>';
