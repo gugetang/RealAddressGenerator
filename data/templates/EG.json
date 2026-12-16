@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Cairo",
+   "state": "Cairo",
+   "zip": "11511",
+   "streets": [
+    "Tahrir Street",
+    "Ramses Street",
+    "Kasr El Nil Street",
+    "Mohamed Mahmoud Street",
+    "Falaki Street",
+    "Talaat Harb Street",
+    "26th July Street",
+    "El Nozha Street"
+   ]
+  },
+  {
+   "name": "Giza",
+   "state": "Giza",
+   "zip": "12511",
+   "streets": [
+    "Faisal Street",
+    "Haram Street",
+    "El Batal Ahmed Abdel Aziz Street",
+    "Gameat El Dowal Street",
+    "Sudan Street",
+    "El Mesaha Street",
+    "El Saraya Street",
+    "Tahrir Street"
+   ]
+  },
+  {
+   "name": "Alexandria",
+   "state": "Alexandria",
+   "zip": "21500",
+   "streets": [
+    "Corniche Road",
+    "Fouad Street",
+    "Saad Zaghloul Street",
+    "El Geish Road",
+    "Safia Zaghloul Street",
+    "Nabi Daniel Street",
+    "Sultan Hussein Street",
+    "El Attarine Street"
+   ]
+  },
+  {
+   "name": "Luxor",
+   "state": "Luxor",
+   "zip": "85111",
+   "streets": [
+    "Corniche El Nil Street",
+    "Luxor Temple Street",
+    "TV Street",
+    "Khaled Ibn El Walid Street",
+    "El Madina El Monawara Street",
+    "Youssef Hassan Street",
+    "El Manshiya Street",
+    "Karnak Street"
+   ]
+  },
+  {
+   "name": "Aswan",
+   "state": "Aswan",
+   "zip": "81511",
+   "streets": [
+    "Corniche El Nil Street",
+    "Saad Zaghloul Street",
+    "Abtal El Tahrir Street",
+    "El Sadat Road",
+    "Airport Road",
+    "El Souk Street",
+    "Abbas Farid Street",
+    "Sharia El Mahatta"
+   ]
+  },
+  {
+   "name": "Port Said",
+   "state": "Port Said",
+   "zip": "42511",
+   "streets": [
+    "El Gomhouria Street",
+    "El Thalathiny Street",
+    "Palestine Street",
+    "El Guish Street",
+    "Mohamed Ali Street",
+    "El Nahda Street",
+    "23rd July Street",
+    "El Montazah Street"
+   ]
+  },
+  {
+   "name": "Suez",
+   "state": "Suez",
+   "zip": "43511",
+   "streets": [
+    "El Geish Street",
+    "El Thawra Street",
+    "El Nasr Street",
+    "Port Tawfik Road",
+    "El Salam Street",
+    "El Arbaeen Street",
+    "El Montazah Street",
+    "El Shohada Street"
+   ]
+  },
+  {
+   "name": "Mansoura",
+   "state": "Dakahlia",
+   "zip": "35511",
+   "streets": [
+    "El Gomhouria Street",
+    "El Mashaya Street",
+    "El Thawra Street",
+    "El Geish Street",
+    "Suez Canal Street",
+    "El Azhar Street",
+    "El Bahr Street",
+    "Ahmed Maher Street"
+   ]
+  },
+  {
+   "name": "Tanta",
+   "state": "Gharbia",
+   "zip": "31511",
+   "streets": [
+    "El Geish Street",
+    "El Bahr Street",
+    "El Gomhouria Street",
+    "Saad Zaghloul Street",
+    "El Mahatta Street",
+    "El Nasr Street",
+    "El Thawra Street",
+    "Ali Mubarak Street"
+   ]
+  },
+  {
+   "name": "Hurghada",
+   "state": "Red Sea",
+   "zip": "84511",
+   "streets": [
+    "El Sheraton Road",
+    "El Mamsha Road",
+    "El Nasr Street",
+    "El Corniche Street",
+    "El Dahar Street",
+    "Sakala Road",
+    "El Kawther Street",
+    "Airport Road"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

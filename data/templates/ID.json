@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Jakarta",
+   "state": "DKI Jakarta",
+   "zip": "10110",
+   "streets": [
+    "Jalan Sudirman",
+    "Jalan Thamrin",
+    "Jalan Gatot Subroto",
+    "Jalan Rasuna Said",
+    "Jalan Kuningan",
+    "Jalan Kemang Raya",
+    "Jalan Pluit Raya",
+    "Jalan Kelapa Gading"
+   ]
+  },
+  {
+   "name": "Surabaya",
+   "state": "Jawa Timur",
+   "zip": "60111",
+   "streets": [
+    "Jalan Tunjungan",
+    "Jalan Basuki Rahmat",
+    "Jalan Pemuda",
+    "Jalan Gubeng",
+    "Jalan Darmo",
+    "Jalan Raya Nginden",
+    "Jalan Mayjen Sungkono",
+    "Jalan Ahmad Yani"
+   ]
+  },
+  {
+   "name": "Bandung",
+   "state": "Jawa Barat",
+   "zip": "40111",
+   "streets": [
+    "Jalan Asia Afrika",
+    "Jalan Braga",
+    "Jalan Dago",
+    "Jalan Riau",
+    "Jalan Merdeka",
+    "Jalan Pasteur",
+    "Jalan Setiabudi",
+    "Jalan Cihampelas"
+   ]
+  },
+  {
+   "name": "Medan",
+   "state": "Sumatera Utara",
+   "zip": "20111",
+   "streets": [
+    "Jalan Merdeka",
+    "Jalan Sudirman",
+    "Jalan Gatot Subroto",
+    "Jalan Diponegoro",
+    "Jalan Sisingamangaraja",
+    "Jalan MT Haryono",
+    "Jalan Juanda",
+    "Jalan Pemuda"
+   ]
+  },
+  {
+   "name": "Semarang",
+   "state": "Jawa Tengah",
+   "zip": "50111",
+   "streets": [
+    "Jalan Pemuda",
+    "Jalan Pandanaran",
+    "Jalan Gajah Mada",
+    "Jalan Simpang Lima",
+    "Jalan MT Haryono",
+    "Jalan Pahlawan",
+    "Jalan Majapahit",
+    "Jalan Setiabudi"
+   ]
+  },
+  {
+   "name": "Makassar",
+   "state": "Sulawesi Selatan",
+   "zip": "90111",
+   "streets": [
+    "Jalan Sudirman",
+    "Jalan Pettarani",
+    "Jalan Urip Sumoharjo",
+    "Jalan Veteran",
+    "Jalan Ahmad Yani",
+    "Jalan Perintis Kemerdekaan",
+    "Jalan Sultan Alauddin",
+    "Jalan Landak"
+   ]
+  },
+  {
+   "name": "Yogyakarta",
+   "state": "DI Yogyakarta",
+   "zip": "55111",
+   "streets": [
+    "Jalan Malioboro",
+    "Jalan Solo",
+    "Jalan Kaliurang",
+    "Jalan Magelang",
+    "Jalan Parangtritis",
+    "Jalan Godean",
+    "Jalan Affandi",
+    "Jalan AM Sangaji"
+   ]
+  },
+  {
+   "name": "Denpasar",
+   "state": "Bali",
+   "zip": "80111",
+   "streets": [
+    "Jalan Gajah Mada",
+    "Jalan Diponegoro",
+    "Jalan Sudirman",
+    "Jalan Teuku Umar",
+    "Jalan Hayam Wuruk",
+    "Jalan Raya Puputan",
+    "Jalan Nusa Kambangan",
+    "Jalan Imam Bonjol"
+   ]
+  },
+  {
+   "name": "Palembang",
+   "state": "Sumatera Selatan",
+   "zip": "30111",
+   "streets": [
+    "Jalan Sudirman",
+    "Jalan Merdeka",
+    "Jalan Kapten Rivai",
+    "Jalan Radial",
+    "Jalan Demang Lebar Daun",
+    "Jalan Basuki Rahmat",
+    "Jalan Veteran",
+    "Jalan MP Mangkunegara"
+   ]
+  },
+  {
+   "name": "Balikpapan",
+   "state": "Kalimantan Timur",
+   "zip": "76111",
+   "streets": [
+    "Jalan Sudirman",
+    "Jalan MT Haryono",
+    "Jalan Ahmad Yani",
+    "Jalan Ruhui Rahayu",
+    "Jalan Damai",
+    "Jalan Sepinggan",
+    "Jalan Mulawarman",
+    "Jalan Letjen Suprapto"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

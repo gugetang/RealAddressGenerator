@@ -1,0 +1,2342 @@
+[
+ {
+  "street": "11А",
+  "number": "11",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100005",
+  "lat": 49.892863,
+  "lng": 73.204649
+ },
+ {
+  "street": "189 Сулейманова",
+  "number": "189",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.923555,
+  "lng": 71.343826
+ },
+ {
+  "street": "13 Островского",
+  "number": "13",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.199347,
+  "lng": 71.36606
+ },
+ {
+  "street": "15 Джандосова",
+  "number": "15",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.870056,
+  "lng": 71.343501
+ },
+ {
+  "street": "12 Гастело",
+  "number": "12",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.253917,
+  "lng": 57.241056
+ },
+ {
+  "street": "31 С. Разина",
+  "number": "31",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070002",
+  "lat": 49.969063,
+  "lng": 82.622038
+ },
+ {
+  "street": "12 Комратова",
+  "number": "12",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.890513,
+  "lng": 71.362853
+ },
+ {
+  "street": "62 Подстепное Ленина",
+  "number": "62",
+  "city": "Подстепновский сельский округ",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "091115",
+  "lat": 51.139882,
+  "lng": 51.483679
+ },
+ {
+  "street": "100 Блюхера",
+  "number": "100",
+  "city": "Талдыкорган",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "488000",
+  "lat": 45.009339,
+  "lng": 78.364449
+ },
+ {
+  "street": "44 Громовой Ульяны",
+  "number": "44",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090003",
+  "lat": 51.24467,
+  "lng": 51.40746
+ },
+ {
+  "street": "42А Айтеке-Би",
+  "number": "42А",
+  "city": "Томарлы",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060024",
+  "lat": 47.165552,
+  "lng": 51.952898
+ },
+ {
+  "street": "31 Нижняя",
+  "number": "31",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090007",
+  "lat": 51.225023,
+  "lng": 51.388009
+ },
+ {
+  "street": "21 Курмангазы",
+  "number": "21",
+  "city": "Урджар",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "071700",
+  "lat": 47.096974,
+  "lng": 81.655971
+ },
+ {
+  "street": "44 Декабристов",
+  "number": "44",
+  "city": "Район Астана",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030012",
+  "lat": 50.304168,
+  "lng": 57.141719
+ },
+ {
+  "street": "13 Казахская",
+  "number": "13",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080016",
+  "lat": 42.856556,
+  "lng": 71.395779
+ },
+ {
+  "street": "1 Кабанбай батыра",
+  "number": "1",
+  "city": "Улкен Нарын",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070900",
+  "lat": 49.20965,
+  "lng": 84.542587
+ },
+ {
+  "street": "173 Капал",
+  "number": "173",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.916711,
+  "lng": 71.392596
+ },
+ {
+  "street": "24/1 Массив геологов",
+  "number": "24/1",
+  "city": "Курык",
+  "state": "Mangystau",
+  "stateName": "Mangystau",
+  "zip": "130300",
+  "lat": 43.17077,
+  "lng": 51.682413
+ },
+ {
+  "street": "1 Құрылысшы",
+  "number": "1",
+  "city": "Каскелен",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040901",
+  "lat": 43.187191,
+  "lng": 76.638141
+ },
+ {
+  "street": "99 Е. Хан",
+  "number": "99",
+  "city": "Кызылорда",
+  "state": "Kyzylorda",
+  "stateName": "Kyzylorda",
+  "zip": "120000",
+  "lat": 44.81481,
+  "lng": 65.511977
+ },
+ {
+  "street": "58 Сенкибая",
+  "number": "58",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.924476,
+  "lng": 71.400163
+ },
+ {
+  "street": "18 Джангельдина",
+  "number": "18",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.121955,
+  "lng": 51.926108
+ },
+ {
+  "street": "32 Барнаульская",
+  "number": "32",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070010",
+  "lat": 49.971193,
+  "lng": 82.566057
+ },
+ {
+  "street": "55 Абая",
+  "number": "55",
+  "city": "Ушарал",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040200",
+  "lat": 46.177239,
+  "lng": 80.943886
+ },
+ {
+  "street": "44 Арычная",
+  "number": "44",
+  "city": "Есик",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040400",
+  "lat": 43.341714,
+  "lng": 77.48667
+ },
+ {
+  "street": "11 Гоголя",
+  "number": "11",
+  "city": "Жезказган",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100600",
+  "lat": 47.790458,
+  "lng": 67.686667
+ },
+ {
+  "street": "148 Восточный",
+  "number": "148",
+  "city": "Талдыкорган",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "488000",
+  "lat": 45.006572,
+  "lng": 78.374375
+ },
+ {
+  "street": "48/3 Абылай Хана",
+  "number": "48/3",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.147837,
+  "lng": 71.499697
+ },
+ {
+  "street": "15 Бабушкина",
+  "number": "15",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080007",
+  "lat": 42.877442,
+  "lng": 71.376998
+ },
+ {
+  "street": "103 Бәрібаев",
+  "number": "103",
+  "city": "Каскелен",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040901",
+  "lat": 43.195565,
+  "lng": 76.625475
+ },
+ {
+  "street": "54 Челябинская",
+  "number": "54",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140008",
+  "lat": 52.245399,
+  "lng": 76.988806
+ },
+ {
+  "street": "30 Радищева",
+  "number": "30",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100009",
+  "lat": 49.789013,
+  "lng": 73.053397
+ },
+ {
+  "street": "36 Муткенова",
+  "number": "36",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140011",
+  "lat": 52.295109,
+  "lng": 76.997482
+ },
+ {
+  "street": "3 Бекбосынова",
+  "number": "3",
+  "city": "Посёлок Касыма Кайсенова",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "071600",
+  "lat": 49.876071,
+  "lng": 82.493766
+ },
+ {
+  "street": "34/1 Игилик",
+  "number": "34/1",
+  "city": "Ахмирово",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070010",
+  "lat": 49.951209,
+  "lng": 82.522615
+ },
+ {
+  "street": "17 Партизанская",
+  "number": "17",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090000",
+  "lat": 51.233112,
+  "lng": 51.379605
+ },
+ {
+  "street": "12 Сагырбаева",
+  "number": "12",
+  "city": "Жымпитынский сельский округ",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090900",
+  "lat": 50.250482,
+  "lng": 52.581236
+ },
+ {
+  "street": "36 Станционный Пер",
+  "number": "36",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080007",
+  "lat": 42.878657,
+  "lng": 71.36878
+ },
+ {
+  "street": "152 Ворошилова",
+  "number": "152",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070002",
+  "lat": 49.971086,
+  "lng": 82.600442
+ },
+ {
+  "street": "13а пер. Тенистый",
+  "number": "13а",
+  "city": "Рудный",
+  "state": "Kostanay",
+  "stateName": "Kostanay",
+  "zip": "111502",
+  "lat": 52.974318,
+  "lng": 63.140284
+ },
+ {
+  "street": "3 Есет Батыра",
+  "number": "3",
+  "city": "Район Астана",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.321245,
+  "lng": 57.145111
+ },
+ {
+  "street": "306 Жетысу",
+  "number": "306",
+  "city": "Талдыкорган",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "488000",
+  "lat": 45.011161,
+  "lng": 78.384192
+ },
+ {
+  "street": "уч.№888 Пятый",
+  "number": "уч.№888",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.09175,
+  "lng": 51.849404
+ },
+ {
+  "street": "119 1 Мая",
+  "number": "119",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140003",
+  "lat": 52.283059,
+  "lng": 76.95252
+ },
+ {
+  "street": "121 Краснознаменная",
+  "number": "121",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070018",
+  "lat": 49.976132,
+  "lng": 82.599831
+ },
+ {
+  "street": "61 Кемеровская",
+  "number": "61",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100020",
+  "lat": 49.90265,
+  "lng": 73.054915
+ },
+ {
+  "street": "5а Кокарна Мереке",
+  "number": "5а",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.092197,
+  "lng": 51.930171
+ },
+ {
+  "street": "110 Джангильдина",
+  "number": "110",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.296523,
+  "lng": 57.209598
+ },
+ {
+  "street": "125 Фурманова",
+  "number": "125",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.915592,
+  "lng": 71.399573
+ },
+ {
+  "street": "45 Мостовая",
+  "number": "45",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070010",
+  "lat": 49.972894,
+  "lng": 82.567106
+ },
+ {
+  "street": "11 Төлеген Тоқтаров",
+  "number": "11",
+  "city": "Жезказган",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100600",
+  "lat": 47.790112,
+  "lng": 67.710962
+ },
+ {
+  "street": "14 Зеленская",
+  "number": "14",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.119446,
+  "lng": 51.956683
+ },
+ {
+  "street": "13 Вербная",
+  "number": "13",
+  "city": "Рудный",
+  "state": "Kostanay",
+  "stateName": "Kostanay",
+  "zip": "111500",
+  "lat": 52.979571,
+  "lng": 63.107518
+ },
+ {
+  "street": "23 Лиманная",
+  "number": "23",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.316118,
+  "lng": 57.236557
+ },
+ {
+  "street": "2-А Садоводов",
+  "number": "2-А",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100009",
+  "lat": 49.784749,
+  "lng": 73.073581
+ },
+ {
+  "street": "18 Иле",
+  "number": "18",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.143909,
+  "lng": 71.523864
+ },
+ {
+  "street": "37 Читинская",
+  "number": "37",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140001",
+  "lat": 52.246096,
+  "lng": 76.993264
+ },
+ {
+  "street": "23 пер. Панфилова",
+  "number": "23",
+  "city": "Рудный",
+  "state": "Kostanay",
+  "stateName": "Kostanay",
+  "zip": "111502",
+  "lat": 52.966728,
+  "lng": 63.121185
+ },
+ {
+  "street": "3 Александр Кравцов",
+  "number": "3",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.157444,
+  "lng": 71.451202
+ },
+ {
+  "street": "32 Кажимукана",
+  "number": "32",
+  "city": "Аягоз",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "070201",
+  "lat": 47.970138,
+  "lng": 80.450684
+ },
+ {
+  "street": "37 Ачисайский",
+  "number": "37",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.146881,
+  "lng": 51.966099
+ },
+ {
+  "street": "20 Белинского",
+  "number": "20",
+  "city": "Урджар",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "071703",
+  "lat": 47.102063,
+  "lng": 81.615665
+ },
+ {
+  "street": "9 Жамбыла",
+  "number": "9",
+  "city": "Балхаш",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100300",
+  "lat": 46.842954,
+  "lng": 74.990838
+ },
+ {
+  "street": "123 Снайперская",
+  "number": "123",
+  "city": "Район Астана",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030012",
+  "lat": 50.308029,
+  "lng": 57.136613
+ },
+ {
+  "street": "268 Абай",
+  "number": "268",
+  "city": "Жаркент",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041302",
+  "lat": 44.163157,
+  "lng": 80.014246
+ },
+ {
+  "street": "75 Донецкая",
+  "number": "75",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100020",
+  "lat": 49.907135,
+  "lng": 73.053523
+ },
+ {
+  "street": "52 Карасай Батыра",
+  "number": "52",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.286383,
+  "lng": 57.220413
+ },
+ {
+  "street": "67 Пушкина",
+  "number": "67",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.910744,
+  "lng": 71.379466
+ },
+ {
+  "street": "5 Сейфулина П. Тасбугет",
+  "number": "5",
+  "city": "Кызылорда",
+  "state": "Kyzylorda",
+  "stateName": "Kyzylorda",
+  "zip": "120000",
+  "lat": 44.84175,
+  "lng": 65.478186
+ },
+ {
+  "street": "30 Наурыз",
+  "number": "30",
+  "city": "Сатпаев",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "101302",
+  "lat": 47.896254,
+  "lng": 67.55
+ },
+ {
+  "street": "3-2 Проезд 31-Й Южный",
+  "number": "3-2",
+  "city": "Экибастуз",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "141207",
+  "lat": 51.717715,
+  "lng": 75.310496
+ },
+ {
+  "street": "87 Алматинская",
+  "number": "87",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090003",
+  "lat": 51.232009,
+  "lng": 51.417892
+ },
+ {
+  "street": "10-А Металлистов",
+  "number": "10-А",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100020",
+  "lat": 49.899175,
+  "lng": 73.093085
+ },
+ {
+  "street": "88 Прогресса",
+  "number": "88",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100009",
+  "lat": 49.790074,
+  "lng": 73.044159
+ },
+ {
+  "street": "28 Элеваторный 2 Переулок",
+  "number": "28",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.871156,
+  "lng": 71.35745
+ },
+ {
+  "street": "75 Ауэзова",
+  "number": "75",
+  "city": "Карабулак",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040500",
+  "lat": 44.915962,
+  "lng": 78.48631
+ },
+ {
+  "street": "163 Пичугина",
+  "number": "163",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100027",
+  "lat": 49.807377,
+  "lng": 73.109797
+ },
+ {
+  "street": "8 Чкалова",
+  "number": "8",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080016",
+  "lat": 42.871998,
+  "lng": 71.402265
+ },
+ {
+  "street": "13 Дружбы",
+  "number": "13",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070011",
+  "lat": 49.979176,
+  "lng": 82.569775
+ },
+ {
+  "street": "7 Курмангали Халид",
+  "number": "7",
+  "city": "Аягоз",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "070201",
+  "lat": 47.958038,
+  "lng": 80.425567
+ },
+ {
+  "street": "55-1 Академика Сатпаева",
+  "number": "55-1",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140005",
+  "lat": 52.28374,
+  "lng": 76.942341
+ },
+ {
+  "street": "10 Логвина",
+  "number": "10",
+  "city": "Меновное",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070010",
+  "lat": 49.925102,
+  "lng": 82.572714
+ },
+ {
+  "street": "17 Жансугурова Пер.",
+  "number": "17",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.115338,
+  "lng": 51.927799
+ },
+ {
+  "street": "99 Спивакова",
+  "number": "99",
+  "city": "Узунагач",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040600",
+  "lat": 43.212149,
+  "lng": 76.314113
+ },
+ {
+  "street": "52 Толе Би",
+  "number": "52",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.901377,
+  "lng": 71.370483
+ },
+ {
+  "street": "51 Меховой Комбинат",
+  "number": "51",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090005",
+  "lat": 51.230626,
+  "lng": 51.428967
+ },
+ {
+  "street": "3 Муканова",
+  "number": "3",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080016",
+  "lat": 42.86752,
+  "lng": 71.40454
+ },
+ {
+  "street": "13 Карасу 1АЯ",
+  "number": "13",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080007",
+  "lat": 42.86285,
+  "lng": 71.371125
+ },
+ {
+  "street": "4 Кавказкая",
+  "number": "4",
+  "city": "Есик",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040400",
+  "lat": 43.366254,
+  "lng": 77.442995
+ },
+ {
+  "street": "39 Арганаты",
+  "number": "39",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.133571,
+  "lng": 71.473524
+ },
+ {
+  "street": "18 М. Мәнекеев көшесі",
+  "number": "18",
+  "city": "Кеген",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "041400",
+  "lat": 43.015298,
+  "lng": 79.235538
+ },
+ {
+  "street": "42 Акименко",
+  "number": "42",
+  "city": "Карабулак",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040500",
+  "lat": 44.907919,
+  "lng": 78.482061
+ },
+ {
+  "street": "6 Карагандинская",
+  "number": "6",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090005",
+  "lat": 51.234528,
+  "lng": 51.438949
+ },
+ {
+  "street": "61 Желтоксан",
+  "number": "61",
+  "city": "Талдыкорган",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "488000",
+  "lat": 45.041232,
+  "lng": 78.375793
+ },
+ {
+  "street": "5 Сулейманова 4 Пер",
+  "number": "5",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.912417,
+  "lng": 71.356953
+ },
+ {
+  "street": "52 Бекболат",
+  "number": "52",
+  "city": "Узунагач",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040600",
+  "lat": 43.229891,
+  "lng": 76.309463
+ },
+ {
+  "street": "2-1 Ул. Восточная",
+  "number": "2-1",
+  "city": "Экибастуз",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "141200",
+  "lat": 51.746037,
+  "lng": 75.321435
+ },
+ {
+  "street": "31 Оркен",
+  "number": "31",
+  "city": "Каскелен",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040901",
+  "lat": 43.201232,
+  "lng": 76.604545
+ },
+ {
+  "street": "9А Ташкентская",
+  "number": "9А",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.194695,
+  "lng": 71.425868
+ },
+ {
+  "street": "193 Помидорная",
+  "number": "193",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070010",
+  "lat": 49.947977,
+  "lng": 82.560349
+ },
+ {
+  "street": "388 Койкельды Батыра",
+  "number": "388",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.876694,
+  "lng": 71.374875
+ },
+ {
+  "street": "69 Манапова",
+  "number": "69",
+  "city": "Зайсан",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070700",
+  "lat": 47.474622,
+  "lng": 84.893833
+ },
+ {
+  "street": "46 8 марта",
+  "number": "46",
+  "city": "Балхаш",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100300",
+  "lat": 46.838922,
+  "lng": 74.983789
+ },
+ {
+  "street": "16 Чокана Валиханова",
+  "number": "16",
+  "city": "Аягоз",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "070201",
+  "lat": 47.972984,
+  "lng": 80.44411
+ },
+ {
+  "street": "78 Ақ мешіт",
+  "number": "78",
+  "city": "Каскелен",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040901",
+  "lat": 43.19827,
+  "lng": 76.612504
+ },
+ {
+  "street": "31 Махамбета Переулок",
+  "number": "31",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080019",
+  "lat": 42.90866,
+  "lng": 71.327116
+ },
+ {
+  "street": "59 С. Зульяров",
+  "number": "59",
+  "city": "Жаркент",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041300",
+  "lat": 44.18512,
+  "lng": 80.007931
+ },
+ {
+  "street": "7 Нурпеисовой",
+  "number": "7",
+  "city": "Аягоз",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "070201",
+  "lat": 47.950655,
+  "lng": 80.431623
+ },
+ {
+  "street": "12 Жумабек Ташенов",
+  "number": "12",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.151788,
+  "lng": 71.436502
+ },
+ {
+  "street": "30 Бозбиик",
+  "number": "30",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.17856,
+  "lng": 71.374582
+ },
+ {
+  "street": "18 Мусрепова",
+  "number": "18",
+  "city": "Екпинский сельский округ",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "071500",
+  "lat": 47.760127,
+  "lng": 82.813435
+ },
+ {
+  "street": "16 Стеблякова",
+  "number": "16",
+  "city": "Ушарал",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040200",
+  "lat": 46.164274,
+  "lng": 80.933504
+ },
+ {
+  "street": "4 Тюленина",
+  "number": "4",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070002",
+  "lat": 49.974691,
+  "lng": 82.604927
+ },
+ {
+  "street": "1-1 Ул. Дуйсембаева",
+  "number": "1-1",
+  "city": "Экибастуз",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "141200",
+  "lat": 51.737434,
+  "lng": 75.315661
+ },
+ {
+  "street": "17 Ул. Гридина",
+  "number": "17",
+  "city": "Экибастуз",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "141207",
+  "lat": 51.734287,
+  "lng": 75.309405
+ },
+ {
+  "street": "4 Кошевого",
+  "number": "4",
+  "city": "Район Астана",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030007",
+  "lat": 50.324116,
+  "lng": 57.145458
+ },
+ {
+  "street": "46 Сенкибая",
+  "number": "46",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.923594,
+  "lng": 71.400129
+ },
+ {
+  "street": "20 Каратау Массив",
+  "number": "20",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080019",
+  "lat": 42.89671,
+  "lng": 71.340861
+ },
+ {
+  "street": "51 Кольцевая",
+  "number": "51",
+  "city": "Кызылорда",
+  "state": "Kyzylorda",
+  "stateName": "Kyzylorda",
+  "zip": "120000",
+  "lat": 44.857948,
+  "lng": 65.511104
+ },
+ {
+  "street": "3 Мануфактурная",
+  "number": "3",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100020",
+  "lat": 49.905442,
+  "lng": 73.0937
+ },
+ {
+  "street": "5 Туркестанская",
+  "number": "5",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090005",
+  "lat": 51.230701,
+  "lng": 51.454054
+ },
+ {
+  "street": "9 Наурыз",
+  "number": "9",
+  "city": "Курчум",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "071200",
+  "lat": 48.557505,
+  "lng": 83.665245
+ },
+ {
+  "street": "80-А Кулымбетова",
+  "number": "80-А",
+  "city": "Актобе",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.29443,
+  "lng": 57.212336
+ },
+ {
+  "street": "34 пер. Кружный",
+  "number": "34",
+  "city": "Рудный",
+  "state": "Kostanay",
+  "stateName": "Kostanay",
+  "zip": "111503",
+  "lat": 52.976807,
+  "lng": 63.105897
+ },
+ {
+  "street": "67 Актюбинская",
+  "number": "67",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140008",
+  "lat": 52.255726,
+  "lng": 76.972933
+ },
+ {
+  "street": "41 2-я инженерная",
+  "number": "41",
+  "city": "Жезказган",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100600",
+  "lat": 47.818441,
+  "lng": 67.673403
+ },
+ {
+  "street": "189 Балкантау",
+  "number": "189",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.133323,
+  "lng": 71.475484
+ },
+ {
+  "street": "4 Грушовая",
+  "number": "4",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.123714,
+  "lng": 51.925673
+ },
+ {
+  "street": "29 Фадеева",
+  "number": "29",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.902514,
+  "lng": 71.443123
+ },
+ {
+  "street": "2 Путейцев Пер. М-Он Жана",
+  "number": "2",
+  "city": "Кызылорда",
+  "state": "Kyzylorda",
+  "stateName": "Kyzylorda",
+  "zip": "120000",
+  "lat": 44.847496,
+  "lng": 65.500208
+ },
+ {
+  "street": "49 Лихачева",
+  "number": "49",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100005",
+  "lat": 49.883884,
+  "lng": 73.192712
+ },
+ {
+  "street": "61 Юнус Раджибаев",
+  "number": "61",
+  "city": "Чунджа",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "041804",
+  "lat": 43.537538,
+  "lng": 79.467324
+ },
+ {
+  "street": "5 Подхозная",
+  "number": "5",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.0862,
+  "lng": 51.858531
+ },
+ {
+  "street": "27 Сайдалы Сары-Тока",
+  "number": "27",
+  "city": "Жанаарка",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100500",
+  "lat": 48.682236,
+  "lng": 71.628683
+ },
+ {
+  "street": "51 Беспалова",
+  "number": "51",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070010",
+  "lat": 49.97065,
+  "lng": 82.579402
+ },
+ {
+  "street": "98 Элеваторная",
+  "number": "98",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.117529,
+  "lng": 51.890168
+ },
+ {
+  "street": "7 Майская Лесозавод",
+  "number": "7",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140005",
+  "lat": 52.309815,
+  "lng": 76.91604
+ },
+ {
+  "street": "10 Абыралы",
+  "number": "10",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.178543,
+  "lng": 71.448673
+ },
+ {
+  "street": "95 Ургенова",
+  "number": "95",
+  "city": "Кызылорда",
+  "state": "Kyzylorda",
+  "stateName": "Kyzylorda",
+  "zip": "120000",
+  "lat": 44.813269,
+  "lng": 65.539703
+ },
+ {
+  "street": "53 Найманбаева",
+  "number": "53",
+  "city": "Урджар",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "071700",
+  "lat": 47.093511,
+  "lng": 81.649155
+ },
+ {
+  "street": "146 ул. А. Байғазиев",
+  "number": "146",
+  "city": "Каскелен",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040901",
+  "lat": 43.192228,
+  "lng": 76.62101
+ },
+ {
+  "street": "15 Патоличева",
+  "number": "15",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.279022,
+  "lng": 57.229542
+ },
+ {
+  "street": "18 Төлеген Тоқтаров",
+  "number": "18",
+  "city": "Жезказган",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100600",
+  "lat": 47.790629,
+  "lng": 67.710509
+ },
+ {
+  "street": "1А Наурызбай",
+  "number": "1А",
+  "city": "Каскелен",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040901",
+  "lat": 43.212656,
+  "lng": 76.642358
+ },
+ {
+  "street": "9 Песочная",
+  "number": "9",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080016",
+  "lat": 42.866213,
+  "lng": 71.396887
+ },
+ {
+  "street": "8А Ул. Мира",
+  "number": "8А",
+  "city": "Экибастуз",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "141207",
+  "lat": 51.70388,
+  "lng": 75.310911
+ },
+ {
+  "street": "9 Водников Первомайская",
+  "number": "9",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.124411,
+  "lng": 51.947342
+ },
+ {
+  "street": "31 Ташкентская",
+  "number": "31",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.269593,
+  "lng": 57.230406
+ },
+ {
+  "street": "12 Ақдала",
+  "number": "12",
+  "city": "Каскелен",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040901",
+  "lat": 43.207026,
+  "lng": 76.654348
+ },
+ {
+  "street": "6 ул Ескелди би",
+  "number": "6",
+  "city": "Карабулак",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040500",
+  "lat": 44.914105,
+  "lng": 78.475486
+ },
+ {
+  "street": "179 К. Талгарова",
+  "number": "179",
+  "city": "Жаркент",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041302",
+  "lat": 44.151468,
+  "lng": 80.015608
+ },
+ {
+  "street": "83 Пичугина",
+  "number": "83",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100027",
+  "lat": 49.81199,
+  "lng": 73.115709
+ },
+ {
+  "street": "95 Казыбек бия",
+  "number": "95",
+  "city": "Жанаарка",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100500",
+  "lat": 48.690897,
+  "lng": 71.650035
+ },
+ {
+  "street": "101 Аканаева",
+  "number": "101",
+  "city": "Аягоз",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "070201",
+  "lat": 47.972437,
+  "lng": 80.441665
+ },
+ {
+  "street": "44 Шөкеев",
+  "number": "44",
+  "city": "Каскелен",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040901",
+  "lat": 43.185751,
+  "lng": 76.617469
+ },
+ {
+  "street": "70 Завод",
+  "number": "70",
+  "city": "Жаркент",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041302",
+  "lat": 44.172925,
+  "lng": 79.985402
+ },
+ {
+  "street": "76 Ул. Павлова",
+  "number": "76",
+  "city": "Экибастуз",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "141207",
+  "lat": 51.729271,
+  "lng": 75.307414
+ },
+ {
+  "street": "47 Аэродромная",
+  "number": "47",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070009",
+  "lat": 50.026343,
+  "lng": 82.498516
+ },
+ {
+  "street": "4 Гурьевская",
+  "number": "4",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.12494,
+  "lng": 51.92936
+ },
+ {
+  "street": "40 Пушкина А.",
+  "number": "40",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.180435,
+  "lng": 71.490686
+ },
+ {
+  "street": "278 Ленина",
+  "number": "278",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140008",
+  "lat": 52.266557,
+  "lng": 76.940279
+ },
+ {
+  "street": "170 Махамбета Утемисова",
+  "number": "170",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.298184,
+  "lng": 57.221617
+ },
+ {
+  "street": "7 Кабанбай батыра",
+  "number": "7",
+  "city": "Ушарал",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040200",
+  "lat": 46.180815,
+  "lng": 80.92135
+ },
+ {
+  "street": "21 М.Оспанова",
+  "number": "21",
+  "city": "Район Астана",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.291776,
+  "lng": 57.177196
+ },
+ {
+  "street": "22 Ул.Сарайшык",
+  "number": "22",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.134242,
+  "lng": 71.424742
+ },
+ {
+  "street": "6 Столетова",
+  "number": "6",
+  "city": "Караганда",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100017",
+  "lat": 49.829853,
+  "lng": 73.106293
+ },
+ {
+  "street": "1280 Круглоозерное Советская",
+  "number": "1280",
+  "city": "Круглоозерное",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090011",
+  "lat": 51.074944,
+  "lng": 51.2884
+ },
+ {
+  "street": "40 Сариева",
+  "number": "40",
+  "city": "Узунагач",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040600",
+  "lat": 43.222359,
+  "lng": 76.293175
+ },
+ {
+  "street": "44 Чкалова",
+  "number": "44",
+  "city": "Карабулак",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040500",
+  "lat": 44.891656,
+  "lng": 78.492636
+ },
+ {
+  "street": "73 Унчибаева",
+  "number": "73",
+  "city": "Сатпаев",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "101300",
+  "lat": 47.9117,
+  "lng": 67.509687
+ },
+ {
+  "street": "8А Караой",
+  "number": "8А",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.190648,
+  "lng": 71.376778
+ },
+ {
+  "street": "4 Пирогова 4 Переулок",
+  "number": "4",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.900813,
+  "lng": 71.398375
+ },
+ {
+  "street": "15 Памирская",
+  "number": "15",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070013",
+  "lat": 49.952597,
+  "lng": 82.659161
+ },
+ {
+  "street": "4 Коммунальников",
+  "number": "4",
+  "city": "Актобе",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.293875,
+  "lng": 57.175386
+ },
+ {
+  "street": "26 Джангильдина",
+  "number": "26",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.88009,
+  "lng": 71.412252
+ },
+ {
+  "street": "69 пер. Больничный городок",
+  "number": "69",
+  "city": "Балхаш",
+  "state": "Karaganda",
+  "stateName": "Karaganda",
+  "zip": "100300",
+  "lat": 46.853583,
+  "lng": 74.96839
+ },
+ {
+  "street": "26 Н.Аппазова",
+  "number": "26",
+  "city": "Чунджа",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "041804",
+  "lat": 43.545041,
+  "lng": 79.473844
+ },
+ {
+  "street": "6 Сухамбаева 2 Переулок",
+  "number": "6",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080003",
+  "lat": 42.918157,
+  "lng": 71.382373
+ },
+ {
+  "street": "1в Зазулина",
+  "number": "1в",
+  "city": "Есик",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040400",
+  "lat": 43.359158,
+  "lng": 77.429609
+ },
+ {
+  "street": "64 Абдирова",
+  "number": "64",
+  "city": "Жезказган",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100600",
+  "lat": 47.796316,
+  "lng": 67.693823
+ },
+ {
+  "street": "8 Кооперативный Пер.",
+  "number": "8",
+  "city": "Кызылорда",
+  "state": "Kyzylorda",
+  "stateName": "Kyzylorda",
+  "zip": "120000",
+  "lat": 44.846009,
+  "lng": 65.486961
+ },
+ {
+  "street": "37 Бейбитшилик",
+  "number": "37",
+  "city": "Курчум",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "071200",
+  "lat": 48.55768,
+  "lng": 83.657305
+ },
+ {
+  "street": "117 Кунаева",
+  "number": "117",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.293844,
+  "lng": 57.209974
+ },
+ {
+  "street": "61 Проезд 11-Й Северный",
+  "number": "61",
+  "city": "Экибастуз",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "141207",
+  "lat": 51.725761,
+  "lng": 75.303705
+ },
+ {
+  "street": "32/1 Акан Серi",
+  "number": "32/1",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.186763,
+  "lng": 71.379412
+ },
+ {
+  "street": "40а Д.Қонаев",
+  "number": "40а",
+  "city": "Жаркент",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041300",
+  "lat": 44.184782,
+  "lng": 80.000976
+ },
+ {
+  "street": "7-1 Суворова",
+  "number": "7-1",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140011",
+  "lat": 52.286946,
+  "lng": 76.980497
+ },
+ {
+  "street": "10 Исмаилова",
+  "number": "10",
+  "city": "Талдыкорган",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "488000",
+  "lat": 45.033649,
+  "lng": 78.372131
+ },
+ {
+  "street": "53 Головченко",
+  "number": "53",
+  "city": "Зайсан",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070700",
+  "lat": 47.472391,
+  "lng": 84.866693
+ },
+ {
+  "street": "13 Циолковского",
+  "number": "13",
+  "city": "Талгар",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040406",
+  "lat": 43.337503,
+  "lng": 77.251478
+ },
+ {
+  "street": "11 Дальневосточная",
+  "number": "11",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070009",
+  "lat": 50.014324,
+  "lng": 82.534806
+ },
+ {
+  "street": "17 Вишневского",
+  "number": "17",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.176335,
+  "lng": 71.473681
+ },
+ {
+  "street": "44 Бектурганова",
+  "number": "44",
+  "city": "Кызылорда",
+  "state": "Kyzylorda",
+  "stateName": "Kyzylorda",
+  "zip": "120000",
+  "lat": 44.846425,
+  "lng": 65.503145
+ },
+ {
+  "street": "130 Рыскулова",
+  "number": "130",
+  "city": "Баканас",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040300",
+  "lat": 44.804079,
+  "lng": 76.279775
+ },
+ {
+  "street": "55 Ы. Алибаева",
+  "number": "55",
+  "city": "Ушарал",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040200",
+  "lat": 46.180717,
+  "lng": 80.940564
+ },
+ {
+  "street": "94 Шымбай",
+  "number": "94",
+  "city": "Кызылорда",
+  "state": "Kyzylorda",
+  "stateName": "Kyzylorda",
+  "zip": "120000",
+  "lat": 44.846964,
+  "lng": 65.517538
+ },
+ {
+  "street": "77 Джамбула",
+  "number": "77",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.291427,
+  "lng": 57.216416
+ },
+ {
+  "street": "4 Опытная",
+  "number": "4",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.885636,
+  "lng": 71.357438
+ },
+ {
+  "street": "23 Рубежинская",
+  "number": "23",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090001",
+  "lat": 51.21706,
+  "lng": 51.390554
+ },
+ {
+  "street": "1 неименованный проезд",
+  "number": "1",
+  "city": "Жаркент",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041300",
+  "lat": 44.194779,
+  "lng": 80.01787
+ },
+ {
+  "street": "32А Коктерек",
+  "number": "32А",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.192814,
+  "lng": 71.371093
+ },
+ {
+  "street": "73 Пушкина",
+  "number": "73",
+  "city": "Жаркент",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041302",
+  "lat": 44.17187,
+  "lng": 80.004447
+ },
+ {
+  "street": "24 Леваневского",
+  "number": "24",
+  "city": "Усть-Каменогорск",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070013",
+  "lat": 49.951515,
+  "lng": 82.660643
+ },
+ {
+  "street": "21 Щорса",
+  "number": "21",
+  "city": "Актобе",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030005",
+  "lat": 50.263544,
+  "lng": 57.210392
+ },
+ {
+  "street": "4 10 лет Независимости",
+  "number": "4",
+  "city": "Утеген Батыра",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040700",
+  "lat": 43.415881,
+  "lng": 77.022185
+ },
+ {
+  "street": "32 Кордай",
+  "number": "32",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.136242,
+  "lng": 71.502688
+ },
+ {
+  "street": "24 Гагарина",
+  "number": "24",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.123435,
+  "lng": 51.918801
+ },
+ {
+  "street": "64 Акмолда Батыр Басы",
+  "number": "64",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080007",
+  "lat": 42.874487,
+  "lng": 71.3684
+ },
+ {
+  "street": "14/1 Абай",
+  "number": "14/1",
+  "city": "Курык",
+  "state": "Mangystau",
+  "stateName": "Mangystau",
+  "zip": "130300",
+  "lat": 43.179944,
+  "lng": 51.676533
+ },
+ {
+  "street": "31 Айманова",
+  "number": "31",
+  "city": "Жезказган",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100600",
+  "lat": 47.805348,
+  "lng": 67.680281
+ },
+ {
+  "street": "33 Пушкина",
+  "number": "33",
+  "city": "Текели",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041700",
+  "lat": 44.86611,
+  "lng": 78.739468
+ },
+ {
+  "street": "27 Жангельдина",
+  "number": "27",
+  "city": "Зайсан",
+  "state": "East Kazakhstan",
+  "stateName": "East Kazakhstan",
+  "zip": "070700",
+  "lat": 47.466085,
+  "lng": 84.8707
+ },
+ {
+  "street": "2 Абая",
+  "number": "2",
+  "city": "Район Алматы",
+  "state": "Aktobe",
+  "stateName": "Aktobe",
+  "zip": "030000",
+  "lat": 50.255258,
+  "lng": 57.240313
+ },
+ {
+  "street": "1 Хамид",
+  "number": "1",
+  "city": "Карабулак",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "040500",
+  "lat": 44.919502,
+  "lng": 78.4982
+ },
+ {
+  "street": "48 Агыбая батыра",
+  "number": "48",
+  "city": "Жанаарка",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100500",
+  "lat": 48.68051,
+  "lng": 71.650591
+ },
+ {
+  "street": "58 Абая",
+  "number": "58",
+  "city": "Жанаарка",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100500",
+  "lat": 48.681083,
+  "lng": 71.655403
+ },
+ {
+  "street": "22 Трутько",
+  "number": "22",
+  "city": "Жанаарка",
+  "state": "Ulytau",
+  "stateName": "Ulytau",
+  "zip": "100500",
+  "lat": 48.69731,
+  "lng": 71.650127
+ },
+ {
+  "street": "203а Вильямса",
+  "number": "203а",
+  "city": "Атырау",
+  "state": "Atyrau",
+  "stateName": "Atyrau",
+  "zip": "060000",
+  "lat": 47.13486,
+  "lng": 51.929809
+ },
+ {
+  "street": "95 Сенкибая 2",
+  "number": "95",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.931889,
+  "lng": 71.397902
+ },
+ {
+  "street": "43 Партизанская",
+  "number": "43",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090000",
+  "lat": 51.236187,
+  "lng": 51.379145
+ },
+ {
+  "street": "39 Щелина",
+  "number": "39",
+  "city": "Урджар",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "071700",
+  "lat": 47.091061,
+  "lng": 81.632894
+ },
+ {
+  "street": "3 Халел Досмухамедулы",
+  "number": "3",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.144639,
+  "lng": 71.425659
+ },
+ {
+  "street": "99 Жаугаш батыр",
+  "number": "99",
+  "city": "Утеген Батыра",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040700",
+  "lat": 43.408702,
+  "lng": 77.019342
+ },
+ {
+  "street": "24 Домалак ене",
+  "number": "24",
+  "city": "Узунагач",
+  "state": "Almaty",
+  "stateName": "Almaty",
+  "zip": "040600",
+  "lat": 43.226553,
+  "lng": 76.320226
+ },
+ {
+  "street": "1-2 Теректинская",
+  "number": "1-2",
+  "city": "Уральск",
+  "state": "West Kazakhstan",
+  "stateName": "West Kazakhstan",
+  "zip": "090003",
+  "lat": 51.229937,
+  "lng": 51.414971
+ },
+ {
+  "street": "110 Кирова",
+  "number": "110",
+  "city": "Текели",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041700",
+  "lat": 44.872919,
+  "lng": 78.712737
+ },
+ {
+  "street": "165 Кабанбая",
+  "number": "165",
+  "city": "Урджар",
+  "state": "Abai",
+  "stateName": "Abai",
+  "zip": "071700",
+  "lat": 47.097673,
+  "lng": 81.646381
+ },
+ {
+  "street": "21 Кирпичная",
+  "number": "21",
+  "city": "Павлодар",
+  "state": "Pavlodar",
+  "stateName": "Pavlodar",
+  "zip": "140008",
+  "lat": 52.25438,
+  "lng": 76.953202
+ },
+ {
+  "street": "93 Абай",
+  "number": "93",
+  "city": "Жаркент",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041300",
+  "lat": 44.174366,
+  "lng": 80.015759
+ },
+ {
+  "street": "87 Ахмет БАЙТЎРСЫНОВ",
+  "number": "87",
+  "city": "Текели",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "041700",
+  "lat": 44.873746,
+  "lng": 78.727108
+ },
+ {
+  "street": "89 Красина",
+  "number": "89",
+  "city": "Талдыкорган",
+  "state": "Zhetysu",
+  "stateName": "Zhetysu",
+  "zip": "488000",
+  "lat": 45.029964,
+  "lng": 78.381731
+ },
+ {
+  "street": "12 Жылыбулак",
+  "number": "12",
+  "city": "Астана",
+  "state": "Nur-Sultan",
+  "stateName": "Nur-Sultan",
+  "zip": "010000",
+  "lat": 51.120692,
+  "lng": 71.575518
+ },
+ {
+  "street": "96 Азербаева",
+  "number": "96",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080000",
+  "lat": 42.924902,
+  "lng": 71.389703
+ },
+ {
+  "street": "29 2-Сыздыкова",
+  "number": "29",
+  "city": "Тараз",
+  "state": "Jambyl",
+  "stateName": "Jambyl",
+  "zip": "080016",
+  "lat": 42.86192,
+  "lng": 71.40021
+ }
+]

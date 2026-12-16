@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Toronto",
+   "state": "Ontario",
+   "zip": "M5V 3A8",
+   "streets": [
+    "Yonge Street",
+    "Queen Street West",
+    "King Street East",
+    "Bloor Street West",
+    "Dundas Street West",
+    "Bay Street",
+    "Eglinton Avenue East",
+    "Danforth Avenue"
+   ]
+  },
+  {
+   "name": "Vancouver",
+   "state": "British Columbia",
+   "zip": "V6B 1A1",
+   "streets": [
+    "Robson Street",
+    "Granville Street",
+    "Burrard Street",
+    "Davie Street",
+    "Denman Street",
+    "Broadway",
+    "Main Street",
+    "Kingsway"
+   ]
+  },
+  {
+   "name": "Montreal",
+   "state": "Quebec",
+   "zip": "H3A 1B1",
+   "streets": [
+    "Rue Sainte-Catherine",
+    "Boulevard René-Lévesque",
+    "Rue Sherbrooke",
+    "Avenue du Mont-Royal",
+    "Rue Saint-Denis",
+    "Boulevard Saint-Laurent",
+    "Rue Notre-Dame",
+    "Avenue des Pins"
+   ]
+  },
+  {
+   "name": "Calgary",
+   "state": "Alberta",
+   "zip": "T2P 1J9",
+   "streets": [
+    "Stephen Avenue",
+    "17th Avenue SW",
+    "Macleod Trail",
+    "Centre Street",
+    "8th Avenue SW",
+    "Memorial Drive",
+    "Edmonton Trail",
+    "4th Street SW"
+   ]
+  },
+  {
+   "name": "Ottawa",
+   "state": "Ontario",
+   "zip": "K1P 1J9",
+   "streets": [
+    "Sparks Street",
+    "Elgin Street",
+    "Bank Street",
+    "Rideau Street",
+    "Wellington Street",
+    "Laurier Avenue",
+    "Bronson Avenue",
+    "Carling Avenue"
+   ]
+  },
+  {
+   "name": "Edmonton",
+   "state": "Alberta",
+   "zip": "T5J 2R7",
+   "streets": [
+    "Jasper Avenue",
+    "Whyte Avenue",
+    "109th Street",
+    "124th Street",
+    "Kingsway",
+    "97th Street",
+    "Calgary Trail",
+    "82nd Avenue"
+   ]
+  },
+  {
+   "name": "Winnipeg",
+   "state": "Manitoba",
+   "zip": "R3B 1B9",
+   "streets": [
+    "Portage Avenue",
+    "Main Street",
+    "Broadway",
+    "Osborne Street",
+    "Corydon Avenue",
+    "Pembina Highway",
+    "Henderson Highway",
+    "St. Mary's Road"
+   ]
+  },
+  {
+   "name": "Quebec City",
+   "state": "Quebec",
+   "zip": "G1R 4P5",
+   "streets": [
+    "Rue Saint-Jean",
+    "Grande Allée",
+    "Rue Saint-Louis",
+    "Boulevard René-Lévesque",
+    "Rue du Petit-Champlain",
+    "Avenue Cartier",
+    "Rue Saint-Joseph",
+    "Boulevard Charest"
+   ]
+  },
+  {
+   "name": "Halifax",
+   "state": "Nova Scotia",
+   "zip": "B3J 2X1",
+   "streets": [
+    "Barrington Street",
+    "Spring Garden Road",
+    "Quinpool Road",
+    "Hollis Street",
+    "Argyle Street",
+    "Gottingen Street",
+    "Robie Street",
+    "Agricola Street"
+   ]
+  },
+  {
+   "name": "Victoria",
+   "state": "British Columbia",
+   "zip": "V8W 1A1",
+   "streets": [
+    "Government Street",
+    "Douglas Street",
+    "Fort Street",
+    "Yates Street",
+    "Pandora Avenue",
+    "Johnson Street",
+    "Blanshard Street",
+    "Cook Street"
+   ]
+  }
+ ],
+ "zipFormat": "A1A 1A1"
+}

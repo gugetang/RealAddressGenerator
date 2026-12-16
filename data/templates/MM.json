@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Yangon",
+   "state": "Yangon",
+   "zip": "11181",
+   "streets": [
+    "Anawrahta Road",
+    "Bogyoke Aung San Road",
+    "Merchant Street",
+    "Strand Road",
+    "Sule Pagoda Road",
+    "Bo Aung Kyaw Street",
+    "Pansodan Street",
+    "Maha Bandula Road"
+   ]
+  },
+  {
+   "name": "Mandalay",
+   "state": "Mandalay",
+   "zip": "05000",
+   "streets": [
+    "26th Street",
+    "27th Street",
+    "78th Street",
+    "80th Street",
+    "35th Street",
+    "62nd Street",
+    "73rd Street",
+    "84th Street"
+   ]
+  },
+  {
+   "name": "Naypyidaw",
+   "state": "Naypyidaw",
+   "zip": "15011",
+   "streets": [
+    "Yaza Thingaha Road",
+    "Thabyay Road",
+    "Razathingaha Road",
+    "Zabuthiri Road",
+    "Pyinmana Road",
+    "Taungnyo Road",
+    "Shwe Nant Thar Road",
+    "Myoma Road"
+   ]
+  },
+  {
+   "name": "Mawlamyine",
+   "state": "Mon",
+   "zip": "12000",
+   "streets": [
+    "Strand Road",
+    "Baho Road",
+    "Myoma Road",
+    "Dawei Road",
+    "Lower Main Road",
+    "Upper Main Road",
+    "Kyaikthalan Road",
+    "Bogyoke Road"
+   ]
+  },
+  {
+   "name": "Bago",
+   "state": "Bago",
+   "zip": "08000",
+   "streets": [
+    "Main Road",
+    "Shwe Maw Daw Road",
+    "Kanbawza Road",
+    "Yangon-Mandalay Road",
+    "Pagoda Road",
+    "Hinthada Road",
+    "Myoma Road",
+    "Zigon Road"
+   ]
+  },
+  {
+   "name": "Pathein",
+   "state": "Ayeyarwady",
+   "zip": "10000",
+   "streets": [
+    "Merchant Street",
+    "Strand Road",
+    "Shwe Moke Htaw Road",
+    "Anawrahta Road",
+    "Myoma Road",
+    "Ngwe Hsaung Road",
+    "Bogyoke Road",
+    "Kantharyar Road"
+   ]
+  },
+  {
+   "name": "Taunggyi",
+   "state": "Shan",
+   "zip": "06000",
+   "streets": [
+    "Myoma Road",
+    "Bogyoke Road",
+    "West Circular Road",
+    "East Circular Road",
+    "Yay Aye Kwin Road",
+    "Nyaung Shwe Road",
+    "Mingalar Road",
+    "Aung San Road"
+   ]
+  },
+  {
+   "name": "Myitkyina",
+   "state": "Kachin",
+   "zip": "01000",
+   "streets": [
+    "Myoma Road",
+    "Bogyoke Road",
+    "Strand Road",
+    "Aung San Road",
+    "Shwe Nyaung Pin Road",
+    "Taze Road",
+    "Manau Road",
+    "Yuzana Road"
+   ]
+  },
+  {
+   "name": "Sittwe",
+   "state": "Rakhine",
+   "zip": "07000",
+   "streets": [
+    "Strand Road",
+    "Main Road",
+    "Myoma Road",
+    "Bogyoke Road",
+    "U Ottama Road",
+    "Aung San Road",
+    "Ngwe Hsaung Road",
+    "Pyi Taw Thar Road"
+   ]
+  },
+  {
+   "name": "Dawei",
+   "state": "Tanintharyi",
+   "zip": "14000",
+   "streets": [
+    "Myoma Road",
+    "Bogyoke Road",
+    "Strand Road",
+    "Aung San Road",
+    "Arzarni Road",
+    "Kyauk Myaung Road",
+    "Shwe Taung Road",
+    "Kanbawza Road"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

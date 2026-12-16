@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Bangkok",
+   "state": "Bangkok",
+   "zip": "10110",
+   "streets": [
+    "Sukhumvit Road",
+    "Silom Road",
+    "Yaowarat Road",
+    "Ratchadamri Road",
+    "Phahonyothin Road",
+    "Charoen Krung Road",
+    "Rama IV Road",
+    "Sathorn Road"
+   ]
+  },
+  {
+   "name": "Chiang Mai",
+   "state": "Chiang Mai",
+   "zip": "50200",
+   "streets": [
+    "Nimmanhaemin Road",
+    "Chang Klan Road",
+    "Tha Phae Road",
+    "Ratchadamnoen Road",
+    "Huay Kaew Road",
+    "Suthep Road",
+    "Loi Kroh Road",
+    "Moon Muang Road"
+   ]
+  },
+  {
+   "name": "Phuket",
+   "state": "Phuket",
+   "zip": "83000",
+   "streets": [
+    "Thalang Road",
+    "Rat-U-Thit Road",
+    "Patong Beach Road",
+    "Chao Fah Road",
+    "Phuket Road",
+    "Yaowarat Road",
+    "Dibuk Road",
+    "Krabi Road"
+   ]
+  },
+  {
+   "name": "Pattaya",
+   "state": "Chon Buri",
+   "zip": "20150",
+   "streets": [
+    "Beach Road",
+    "Second Road",
+    "Walking Street",
+    "Pattaya Klang Road",
+    "Sukhumvit Road",
+    "Thepprasit Road",
+    "Jomtien Beach Road",
+    "Naklua Road"
+   ]
+  },
+  {
+   "name": "Khon Kaen",
+   "state": "Khon Kaen",
+   "zip": "40000",
+   "streets": [
+    "Mittraphap Road",
+    "Si Chan Road",
+    "Na Mueang Road",
+    "Klang Mueang Road",
+    "Pracha Samran Road",
+    "Rop Bueng Road",
+    "Charoen Suk Road",
+    "Maliwan Road"
+   ]
+  },
+  {
+   "name": "Nakhon Ratchasima",
+   "state": "Nakhon Ratchasima",
+   "zip": "30000",
+   "streets": [
+    "Mittraphap Road",
+    "Ratchadamnoen Road",
+    "Suranaree Road",
+    "Chumphon Road",
+    "Mukkhamontri Road",
+    "Chang Phueak Road",
+    "Yommarat Road",
+    "Phon Lan Road"
+   ]
+  },
+  {
+   "name": "Hat Yai",
+   "state": "Songkhla",
+   "zip": "90110",
+   "streets": [
+    "Niphat Uthit Road",
+    "Phetkasem Road",
+    "Thumnoonvithi Road",
+    "Sanehanusorn Road",
+    "Thammanoonvithi Road",
+    "Chotiwitthayakul Road",
+    "Supasarnrangsan Road",
+    "Khlong Hae Road"
+   ]
+  },
+  {
+   "name": "Chiang Rai",
+   "state": "Chiang Rai",
+   "zip": "57000",
+   "streets": [
+    "Phahonyothin Road",
+    "Banphra Prakan Road",
+    "Singhakai Road",
+    "Thanalai Road",
+    "Uttarakit Road",
+    "Ratchayotha Road",
+    "Jed Yod Road",
+    "Sankhongnoi Road"
+   ]
+  },
+  {
+   "name": "Udon Thani",
+   "state": "Udon Thani",
+   "zip": "41000",
+   "streets": [
+    "Udon-Dusadi Road",
+    "Phosri Road",
+    "Mak Khaeng Road",
+    "Prajak Road",
+    "Nittayo Road",
+    "Wattana Nuwong Road",
+    "Srisuk Road",
+    "Thong Yai Road"
+   ]
+  },
+  {
+   "name": "Surat Thani",
+   "state": "Surat Thani",
+   "zip": "84000",
+   "streets": [
+    "Talad Mai Road",
+    "Na Mueang Road",
+    "Chon Kasem Road",
+    "Si Wichai Road",
+    "Ban Don Road",
+    "Wat Pho Road",
+    "Kanjanavithee Road",
+    "Sri Kasem Road"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

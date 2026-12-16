@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Istanbul",
+   "state": "Istanbul",
+   "zip": "34000",
+   "streets": [
+    "İstiklal Caddesi",
+    "Bağdat Caddesi",
+    "Atatürk Bulvarı",
+    "Barbaros Bulvarı",
+    "Büyükdere Caddesi",
+    "Vatan Caddesi",
+    "Millet Caddesi",
+    "Halaskargazi Caddesi"
+   ]
+  },
+  {
+   "name": "Ankara",
+   "state": "Ankara",
+   "zip": "06000",
+   "streets": [
+    "Atatürk Bulvarı",
+    "Tunalı Hilmi Caddesi",
+    "Cinnah Caddesi",
+    "Gazi Mustafa Kemal Bulvarı",
+    "İnönü Bulvarı",
+    "Anafartalar Caddesi",
+    "Meşrutiyet Caddesi",
+    "Kızılay Caddesi"
+   ]
+  },
+  {
+   "name": "Izmir",
+   "state": "Izmir",
+   "zip": "35000",
+   "streets": [
+    "Atatürk Caddesi",
+    "Cumhuriyet Bulvarı",
+    "İnönü Caddesi",
+    "Talatpaşa Bulvarı",
+    "Fevzi Paşa Bulvarı",
+    "Mithatpaşa Caddesi",
+    "Kordon Caddesi",
+    "Gazi Bulvarı"
+   ]
+  },
+  {
+   "name": "Bursa",
+   "state": "Bursa",
+   "zip": "16000",
+   "streets": [
+    "Atatürk Caddesi",
+    "Cumhuriyet Caddesi",
+    "İnönü Caddesi",
+    "Fevzi Çakmak Caddesi",
+    "Haşim İşcan Caddesi",
+    "Setbaşı Caddesi",
+    "Altıparmak Caddesi",
+    "Çekirge Caddesi"
+   ]
+  },
+  {
+   "name": "Antalya",
+   "state": "Antalya",
+   "zip": "07000",
+   "streets": [
+    "Atatürk Caddesi",
+    "Işıklar Caddesi",
+    "Cumhuriyet Caddesi",
+    "Güllük Caddesi",
+    "İsmet Paşa Caddesi",
+    "Fevzi Çakmak Caddesi",
+    "Mevlana Caddesi",
+    "Sakıp Sabancı Bulvarı"
+   ]
+  },
+  {
+   "name": "Adana",
+   "state": "Adana",
+   "zip": "01000",
+   "streets": [
+    "Atatürk Caddesi",
+    "Ziyapaşa Bulvarı",
+    "İnönü Caddesi",
+    "Çakmak Caddesi",
+    "Seyhan Caddesi",
+    "Kurtuluş Caddesi",
+    "Mithatpaşa Caddesi",
+    "Gazipaşa Bulvarı"
+   ]
+  },
+  {
+   "name": "Konya",
+   "state": "Konya",
+   "zip": "42000",
+   "streets": [
+    "Mevlana Caddesi",
+    "Atatürk Caddesi",
+    "Alaaddin Bulvarı",
+    "Nalçacı Caddesi",
+    "Ferhuniye Caddesi",
+    "İstanbul Caddesi",
+    "Ankara Caddesi",
+    "Kule Caddesi"
+   ]
+  },
+  {
+   "name": "Gaziantep",
+   "state": "Gaziantep",
+   "zip": "27000",
+   "streets": [
+    "Atatürk Bulvarı",
+    "İnönü Caddesi",
+    "Gazimuhtarpaşa Bulvarı",
+    "Suburcu Caddesi",
+    "Hürriyet Caddesi",
+    "Fevzi Çakmak Bulvarı",
+    "İstasyon Caddesi",
+    "Kırkayak Caddesi"
+   ]
+  },
+  {
+   "name": "Trabzon",
+   "state": "Trabzon",
+   "zip": "61000",
+   "streets": [
+    "Atatürk Bulvarı",
+    "Cumhuriyet Caddesi",
+    "Maraş Caddesi",
+    "Uzun Sokak",
+    "Kahramanmaraş Caddesi",
+    "İnönü Caddesi",
+    "Yavuz Selim Bulvarı",
+    "Sahil Caddesi"
+   ]
+  },
+  {
+   "name": "Eskişehir",
+   "state": "Eskişehir",
+   "zip": "26000",
+   "streets": [
+    "Atatürk Bulvarı",
+    "İsmet İnönü Caddesi",
+    "Cumhuriyet Bulvarı",
+    "Hoşnudiye Caddesi",
+    "Sakarya Caddesi",
+    "Şair Fuzuli Caddesi",
+    "Kızılcıklı Caddesi",
+    "Porsuk Bulvarı"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

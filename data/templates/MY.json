@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Kuala Lumpur",
+   "state": "Kuala Lumpur",
+   "zip": "50000",
+   "streets": [
+    "Jalan Bukit Bintang",
+    "Jalan Sultan Ismail",
+    "Jalan Tun Razak",
+    "Jalan Ampang",
+    "Jalan Raja Chulan",
+    "Jalan Pudu",
+    "Jalan Masjid India",
+    "Jalan Petaling"
+   ]
+  },
+  {
+   "name": "George Town",
+   "state": "Penang",
+   "zip": "10000",
+   "streets": [
+    "Lebuh Chulia",
+    "Jalan Penang",
+    "Lebuh Pantai",
+    "Jalan Macalister",
+    "Jalan Burma",
+    "Jalan Dato Keramat",
+    "Lebuh Armenian",
+    "Jalan Transfer"
+   ]
+  },
+  {
+   "name": "Johor Bahru",
+   "state": "Johor",
+   "zip": "80000",
+   "streets": [
+    "Jalan Wong Ah Fook",
+    "Jalan Tebrau",
+    "Jalan Skudai",
+    "Jalan Tun Abdul Razak",
+    "Jalan Dato Onn",
+    "Jalan Meldrum",
+    "Jalan Segget",
+    "Jalan Trus"
+   ]
+  },
+  {
+   "name": "Ipoh",
+   "state": "Perak",
+   "zip": "30000",
+   "streets": [
+    "Jalan Sultan Idris Shah",
+    "Jalan Yang Kalsom",
+    "Jalan Hugh Low",
+    "Jalan Panglima Bukit Gantang",
+    "Jalan Lahat",
+    "Jalan Kuala Kangsar",
+    "Jalan Gopeng",
+    "Jalan Pasir Puteh"
+   ]
+  },
+  {
+   "name": "Kuching",
+   "state": "Sarawak",
+   "zip": "93000",
+   "streets": [
+    "Jalan Padungan",
+    "Jalan Tunku Abdul Rahman",
+    "Jalan Main Bazaar",
+    "Jalan Carpenter",
+    "Jalan Abell",
+    "Jalan Satok",
+    "Jalan Tun Ahmad Zaidi Adruce",
+    "Jalan Haji Taha"
+   ]
+  },
+  {
+   "name": "Kota Kinabalu",
+   "state": "Sabah",
+   "zip": "88000",
+   "streets": [
+    "Jalan Gaya",
+    "Jalan Tun Fuad Stephens",
+    "Jalan Coastal",
+    "Jalan KK Bypass",
+    "Jalan Lintas",
+    "Jalan Penampang",
+    "Jalan Sulaman",
+    "Jalan Tuaran"
+   ]
+  },
+  {
+   "name": "Malacca City",
+   "state": "Melaka",
+   "zip": "75000",
+   "streets": [
+    "Jalan Hang Jebat",
+    "Jalan Hang Tuah",
+    "Jalan Tun Tan Cheng Lock",
+    "Jalan Bunga Raya",
+    "Jalan Laksamana",
+    "Jalan Merdeka",
+    "Jalan Parameswara",
+    "Jalan Munshi Abdullah"
+   ]
+  },
+  {
+   "name": "Shah Alam",
+   "state": "Selangor",
+   "zip": "40000",
+   "streets": [
+    "Persiaran Sukan",
+    "Jalan Plumbum",
+    "Jalan Kristal",
+    "Persiaran Damai",
+    "Jalan Tengku Ampuan Zabedah",
+    "Persiaran Bandar Raya",
+    "Jalan Bola Jaring",
+    "Persiaran Perbandaran"
+   ]
+  },
+  {
+   "name": "Petaling Jaya",
+   "state": "Selangor",
+   "zip": "46000",
+   "streets": [
+    "Jalan SS 2/55",
+    "Jalan Gasing",
+    "Jalan Universiti",
+    "Jalan Templer",
+    "Jalan Othman",
+    "Jalan Sultan",
+    "Jalan Penchala",
+    "Jalan Damansara"
+   ]
+  },
+  {
+   "name": "Kuantan",
+   "state": "Pahang",
+   "zip": "25000",
+   "streets": [
+    "Jalan Besar",
+    "Jalan Teluk Sisek",
+    "Jalan Bukit Ubi",
+    "Jalan Gambang",
+    "Jalan Haji Abdul Rahman",
+    "Jalan Beserah",
+    "Jalan Air Putih",
+    "Jalan Tanah Putih"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

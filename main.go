@@ -1,0 +1,495 @@
+package main
+
+import (
+	"embed"
+	"encoding/json"
+	"fmt"
+	"log"
+	"math/rand"
+	"net/http"
+	"os"
+	"strconv"
+	"strings"
+	"sync"
+)
+
+//go:embed index.html
+var indexHTML []byte
+
+//go:embed data/countries.json
+var countriesJSON []byte
+
+//go:embed data/names.json
+var namesJSON []byte
+
+//go:embed data
+var dataFS embed.FS
+
+// ---- data types ----
+
+type Country struct {
+	Code         string   `json:"code"`
+	NameCn       string   `json:"nameCn"`
+	NameEn       string   `json:"nameEn"`
+	Region       string   `json:"region"`
+	PhoneCode    string   `json:"phoneCode"`
+	PhonePattern string   `json:"phonePattern"`
+	HasStates    bool     `json:"hasStates"`
+	States       []string `json:"states"`
+	Source       string   `json:"source"` // "real" | "template"
+	Names        string   `json:"names"`  // names.json group key
+}
+
+type AddressRecord struct {
+	Street    string  `json:"street"`
+	Number    string  `json:"number"`
+	City      string  `json:"city"`
+	State     string  `json:"state"`
+	StateName string  `json:"stateName"`
+	Zip       string  `json:"zip"`
+	Lat       float64 `json:"lat"`
+	Lng       float64 `json:"lng"`
+}
+
+type TemplateCity struct {
+	Name    string   `json:"name"`
+	State   string   `json:"state"`
+	Zip     string   `json:"zip"`
+	Streets []string `json:"streets"`
+}
+
+type Template struct {
+	Cities    []TemplateCity `json:"cities"`
+	ZipFormat string         `json:"zipFormat"`
+}
+
+type Names struct {
+	M    []string `json:"m"`
+	F    []string `json:"f"`
+	Last []string `json:"last"`
+}
+
+// ---- in-memory store ----
+
+var (
+	countries    []Country
+	countryBy    map[string]*Country
+	namesByGroup map[string]Names
+	realAddrs    map[string][]AddressRecord // code -> records
+	templates    map[string]*Template       // code -> template
+	missing      map[string]string          // code -> missing data file description
+)
+
+// squashSpace collapses runs of whitespace to a single space and trims.
+func squashSpace(s string) string {
+	return strings.Join(strings.Fields(s), " ")
+}
+
+func loadData() error {
+	if err := json.Unmarshal(countriesJSON, &countries); err != nil {
+		return fmt.Errorf("countries.json: %w", err)
+	}
+	countryBy = make(map[string]*Country, len(countries))
+	for i := range countries {
+		countryBy[countries[i].Code] = &countries[i]
+	}
+	var names map[string]Names
+	if err := json.Unmarshal(namesJSON, &names); err != nil {
+		return fmt.Errorf("names.json: %w", err)
+	}
+	namesByGroup = names
+
+	realAddrs = map[string][]AddressRecord{}
+	templates = map[string]*Template{}
+	missing = map[string]string{}
+	for _, c := range countries {
+		if c.Source == "real" {
+			b, err := dataFS.ReadFile("data/addresses/" + c.Code + ".json")
+			if err != nil {
+				missing[c.Code] = "data/addresses/" + c.Code + ".json"
+				log.Printf("WARN: real data missing for %s: %v", c.Code, err)
+				continue
+			}
+			var recs []AddressRecord
+			if err := json.Unmarshal(b, &recs); err != nil {
+				missing[c.Code] = "data/addresses/" + c.Code + ".json (invalid JSON)"
+				log.Printf("WARN: real data invalid for %s: %v", c.Code, err)
+				continue
+			}
+			// Guard against upstream records whose street already repeats the
+			// house number (e.g. "246 246 National St"): drop the duplicate.
+			// Also collapse stray double spaces from upstream data.
+			for i := range recs {
+				recs[i].Street = squashSpace(recs[i].Street)
+				recs[i].City = squashSpace(recs[i].City)
+				recs[i].State = squashSpace(recs[i].State)
+				recs[i].StateName = squashSpace(recs[i].StateName)
+				recs[i].Zip = squashSpace(recs[i].Zip)
+				if n := recs[i].Number; n != "" && strings.HasPrefix(recs[i].Street, n+" "+n) {
+					recs[i].Street = recs[i].Street[len(n)+1:]
+				}
+			}
+			realAddrs[c.Code] = recs
+		} else {
+			b, err := dataFS.ReadFile("data/templates/" + c.Code + ".json")
+			if err != nil {
+				missing[c.Code] = "data/templates/" + c.Code + ".json"
+				log.Printf("WARN: template data missing for %s: %v", c.Code, err)
+				continue
+			}
+			var t Template
+			if err := json.Unmarshal(b, &t); err != nil {
+				missing[c.Code] = "data/templates/" + c.Code + ".json (invalid JSON)"
+				log.Printf("WARN: template data invalid for %s: %v", c.Code, err)
+				continue
+			}
+			for i := range t.Cities {
+				t.Cities[i].Name = squashSpace(t.Cities[i].Name)
+				t.Cities[i].State = squashSpace(t.Cities[i].State)
+				t.Cities[i].Zip = squashSpace(t.Cities[i].Zip)
+				for j := range t.Cities[i].Streets {
+					t.Cities[i].Streets[j] = squashSpace(t.Cities[i].Streets[j])
+				}
+			}
+			templates[c.Code] = &t
+		}
+	}
+	return nil
+}
+
+// ---- helpers ----
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
+}
+
+func writeErr(w http.ResponseWriter, status int, msg string) {
+	writeJSON(w, status, map[string]string{"error": msg})
+}
+
+var rngMu sync.Mutex
+
+func pick[T any](items []T) T {
+	rngMu.Lock()
+	defer rngMu.Unlock()
+	return items[rand.Intn(len(items))]
+}
+
+func randDigits(n int) string {
+	rngMu.Lock()
+	defer rngMu.Unlock()
+	var b strings.Builder
+	for i := 0; i < n; i++ {
+		b.WriteByte(byte('0' + rand.Intn(10)))
+	}
+	return b.String()
+}
+
+func randLetter() byte {
+	rngMu.Lock()
+	defer rngMu.Unlock()
+	return byte('A' + rand.Intn(26))
+}
+
+// genZip: '#' -> random digit, 'A' -> random uppercase letter, others kept.
+func genZip(format, example string) string {
+	if format == "" {
+		return example
+	}
+	var b strings.Builder
+	for _, ch := range format {
+		switch ch {
+		case '#':
+			b.WriteString(randDigits(1))
+		case 'A':
+			b.WriteByte(randLetter())
+		default:
+			b.WriteRune(ch)
+		}
+	}
+	return b.String()
+}
+
+// genPhone: phoneCode + groups from phonePattern joined with '-'.
+func genPhone(code, pattern string) string {
+	if pattern == "" {
+		return code
+	}
+	parts := strings.Split(pattern, ",")
+	groups := make([]string, 0, len(parts))
+	for _, p := range parts {
+		n, err := strconv.Atoi(strings.TrimSpace(p))
+		if err != nil || n <= 0 {
+			continue
+		}
+		groups = append(groups, randDigits(n))
+	}
+	if len(groups) == 0 {
+		return code
+	}
+	// NANP (+1) area codes cannot start with 0 or 1.
+	if code == "+1" && len(groups[0]) > 0 && (groups[0][0] == '0' || groups[0][0] == '1') {
+		rngMu.Lock()
+		groups[0] = string(byte('2'+rand.Intn(8))) + groups[0][1:]
+		rngMu.Unlock()
+	}
+	return code + " " + strings.Join(groups, "-")
+}
+
+// genName: random gender, first name matching gender, last name.
+func genName(group string) (name, gender string) {
+	ns, ok := namesByGroup[group]
+	if !ok || len(ns.Last) == 0 {
+		ns = namesByGroup["other"]
+	}
+	rngMu.Lock()
+	female := rand.Intn(2) == 0
+	rngMu.Unlock()
+	var first string
+	if female {
+		first = pick(ns.F)
+		gender = "女"
+	} else {
+		first = pick(ns.M)
+		gender = "男"
+	}
+	// Chinese / Japanese / Korean names: surname first.
+	if group == "zh" || group == "ja" || group == "ko" {
+		name = pick(ns.Last) + first
+	} else {
+		name = first + " " + pick(ns.Last)
+	}
+	return name, gender
+}
+
+// ---- handlers ----
+
+func handleIndex(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	w.Write(indexHTML)
+}
+
+func handleCountries(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	writeJSON(w, http.StatusOK, countries)
+}
+
+type cityOut struct {
+	Name  string `json:"name"`
+	State string `json:"state"`
+	Zip   string `json:"zip"`
+}
+
+func handleCities(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	code := strings.ToUpper(strings.TrimSpace(r.URL.Query().Get("country")))
+	state := strings.TrimSpace(r.URL.Query().Get("state"))
+	c, ok := countryBy[code]
+	if !ok {
+		writeErr(w, http.StatusBadRequest, "unknown country: "+code)
+		return
+	}
+	if miss, bad := missing[code]; bad {
+		writeErr(w, http.StatusServiceUnavailable, "data missing for "+code+": "+miss)
+		return
+	}
+	matchState := func(s, sName string) bool {
+		if state == "" {
+			return true
+		}
+		return strings.EqualFold(state, s) || strings.EqualFold(state, sName)
+	}
+	var out []cityOut
+	if c.Source == "real" {
+		seen := map[string]bool{}
+		for _, rec := range realAddrs[code] {
+			if !matchState(rec.State, rec.StateName) {
+				continue
+			}
+			key := rec.City + "|" + rec.State
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+			out = append(out, cityOut{Name: rec.City, State: rec.StateName, Zip: rec.Zip})
+		}
+	} else {
+		t := templates[code]
+		for _, city := range t.Cities {
+			if !matchState(city.State, city.State) {
+				continue
+			}
+			out = append(out, cityOut{Name: city.Name, State: city.State, Zip: city.Zip})
+		}
+	}
+	if out == nil {
+		out = []cityOut{}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"cities": out})
+}
+
+type addressOut struct {
+	Name        string  `json:"name"`
+	Gender      string  `json:"gender"`
+	Phone       string  `json:"phone"`
+	Street      string  `json:"street"`
+	Number      string  `json:"number"`
+	City        string  `json:"city"`
+	State       string  `json:"state"`
+	StateName   string  `json:"stateName"`
+	Zip         string  `json:"zip"`
+	FullAddress string  `json:"fullAddress"`
+	Lat         float64 `json:"lat"`
+	Lng         float64 `json:"lng"`
+	Source      string  `json:"source"`
+}
+
+func handleGenerate(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	q := r.URL.Query()
+	code := strings.ToUpper(strings.TrimSpace(q.Get("country")))
+	state := strings.TrimSpace(q.Get("state"))
+	city := strings.TrimSpace(q.Get("city"))
+	count := 1
+	if s := q.Get("count"); s != "" {
+		n, err := strconv.Atoi(s)
+		if err != nil || n < 1 || n > 5 {
+			writeErr(w, http.StatusBadRequest, "count must be 1..5")
+			return
+		}
+		count = n
+	}
+	requireNumber := q.Get("requireNumber") == "1"
+	c, ok := countryBy[code]
+	if !ok {
+		writeErr(w, http.StatusBadRequest, "unknown country: "+code)
+		return
+	}
+	if miss, bad := missing[code]; bad {
+		writeErr(w, http.StatusServiceUnavailable, "data missing for "+code+": "+miss)
+		return
+	}
+
+	out := make([]addressOut, 0, count)
+	if c.Source == "real" {
+		var pool []AddressRecord
+		for _, rec := range realAddrs[code] {
+			if state != "" && !strings.EqualFold(state, rec.State) && !strings.EqualFold(state, rec.StateName) {
+				continue
+			}
+			if city != "" && !strings.EqualFold(city, rec.City) {
+				continue
+			}
+			if requireNumber && rec.Number == "" {
+				continue
+			}
+			pool = append(pool, rec)
+		}
+		if len(pool) == 0 {
+			writeErr(w, http.StatusNotFound, "no matching address for the selected filters")
+			return
+		}
+		for i := 0; i < count; i++ {
+			rec := pick(pool)
+			name, gender := genName(c.Names)
+			stateZip := rec.StateName
+			if rec.Zip != "" {
+				stateZip += " " + rec.Zip
+			}
+			full := rec.Street + ", " + rec.City + ", " + stateZip + ", " + c.NameEn
+			// Street usually already contains the number (e.g. "1607 S Childs Rd",
+			// "河西路115號"); only prepend it when it is not already in the street.
+			if rec.Number != "" && !strings.Contains(rec.Street, rec.Number) {
+				full = rec.Number + " " + full
+			}
+			out = append(out, addressOut{
+				Name: name, Gender: gender, Phone: genPhone(c.PhoneCode, c.PhonePattern),
+				Street: rec.Street, Number: rec.Number, City: rec.City,
+				State: rec.State, StateName: rec.StateName, Zip: rec.Zip,
+				FullAddress: full, Lat: rec.Lat, Lng: rec.Lng, Source: "real",
+			})
+		}
+	} else {
+		t := templates[code]
+		var pool []TemplateCity
+		for _, ct := range t.Cities {
+			if state != "" && !strings.EqualFold(state, ct.State) {
+				continue
+			}
+			if city != "" && !strings.EqualFold(city, ct.Name) {
+				continue
+			}
+			pool = append(pool, ct)
+		}
+		if len(pool) == 0 {
+			writeErr(w, http.StatusNotFound, "no matching city for the selected filters")
+			return
+		}
+		for i := 0; i < count; i++ {
+			ct := pick(pool)
+			street := pick(ct.Streets)
+			number := strconv.Itoa(1 + rand.Intn(9999))
+			zip := genZip(t.ZipFormat, ct.Zip)
+			name, gender := genName(c.Names)
+			stateZip := ct.State
+			if zip != "" {
+				stateZip += " " + zip
+			}
+			full := number + " " + street + ", " + ct.Name + ", " + stateZip + ", " + c.NameEn
+			full = strings.ReplaceAll(full, "  ", " ")
+			out = append(out, addressOut{
+				Name: name, Gender: gender, Phone: genPhone(c.PhoneCode, c.PhonePattern),
+				Street: street, Number: number, City: ct.Name,
+				State: ct.State, StateName: ct.State, Zip: zip,
+				FullAddress: strings.TrimSpace(full), Lat: 0, Lng: 0, Source: "template",
+			})
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"addresses": out})
+}
+
+func handleHealth(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+}
+
+func main() {
+	if err := loadData(); err != nil {
+		log.Fatalf("load data: %v", err)
+	}
+	log.Printf("loaded %d countries (%d real, %d template), %d missing",
+		len(countries), len(realAddrs), len(templates), len(missing))
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", handleIndex)
+	mux.HandleFunc("/api/countries", handleCountries)
+	mux.HandleFunc("/api/cities", handleCities)
+	mux.HandleFunc("/api/generate", handleGenerate)
+	mux.HandleFunc("/api/health", handleHealth)
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "6700"
+	}
+	log.Printf("listening on :%s", port)
+	log.Fatal(http.ListenAndServe(":"+port, mux))
+}

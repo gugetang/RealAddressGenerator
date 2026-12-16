@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Lagos",
+   "state": "Lagos",
+   "zip": "100001",
+   "streets": [
+    "Allen Avenue",
+    "Awolowo Road",
+    "Marina Road",
+    "Broad Street",
+    "Admiralty Way",
+    "Lekki-Epe Expressway",
+    "Mobolaji Bank Anthony Way",
+    "Opebi Road"
+   ]
+  },
+  {
+   "name": "Abuja",
+   "state": "FCT",
+   "zip": "900001",
+   "streets": [
+    "Ahmadu Bello Way",
+    "Shehu Shagari Way",
+    "Ademola Adetokunbo Crescent",
+    "Aminu Kano Crescent",
+    "Gana Street",
+    "Libreville Street",
+    "Olusegun Obasanjo Way",
+    "Constitution Avenue"
+   ]
+  },
+  {
+   "name": "Kano",
+   "state": "Kano",
+   "zip": "700001",
+   "streets": [
+    "Murtala Mohammed Way",
+    "Zaria Road",
+    "Bello Road",
+    "France Road",
+    "Ibrahim Taiwo Road",
+    "Airport Road",
+    "Maiduguri Road",
+    "Kantin Kwari Road"
+   ]
+  },
+  {
+   "name": "Ibadan",
+   "state": "Oyo",
+   "zip": "200001",
+   "streets": [
+    "Ring Road",
+    "Mokola Road",
+    "Bodija Road",
+    "Oke Ado Road",
+    "Lebanon Street",
+    "Agodi Road",
+    "UI Road",
+    "Challenge Road"
+   ]
+  },
+  {
+   "name": "Port Harcourt",
+   "state": "Rivers",
+   "zip": "500001",
+   "streets": [
+    "Aba Road",
+    "Ikwerre Road",
+    "Olu Obasanjo Road",
+    "Forces Avenue",
+    "Stadium Road",
+    "Rumuola Road",
+    "Ada George Road",
+    "East-West Road"
+   ]
+  },
+  {
+   "name": "Enugu",
+   "state": "Enugu",
+   "zip": "400001",
+   "streets": [
+    "Zik Avenue",
+    "Ogui Road",
+    "Okpara Avenue",
+    "Independence Layout Road",
+    "Rangers Avenue",
+    "Presidential Road",
+    "Chime Avenue",
+    "Abakaliki Road"
+   ]
+  },
+  {
+   "name": "Kaduna",
+   "state": "Kaduna",
+   "zip": "800001",
+   "streets": [
+    "Ahmadu Bello Way",
+    "Alkali Road",
+    "Waff Road",
+    "Kachia Road",
+    "Ali Akilu Road",
+    "Independence Way",
+    "Constitution Road",
+    "Kano Road"
+   ]
+  },
+  {
+   "name": "Benin City",
+   "state": "Edo",
+   "zip": "300001",
+   "streets": [
+    "Airport Road",
+    "Sapele Road",
+    "Akpakpava Road",
+    "Ring Road",
+    "New Lagos Road",
+    "Ekenwan Road",
+    "Mission Road",
+    "Sokponba Road"
+   ]
+  },
+  {
+   "name": "Maiduguri",
+   "state": "Borno",
+   "zip": "600001",
+   "streets": [
+    "Baga Road",
+    "Damboa Road",
+    "Sir Kashim Ibrahim Way",
+    "Shehu Laminu Way",
+    "Post Office Road",
+    "Ngala Road",
+    "Gwange Road",
+    "Bolori Road"
+   ]
+  },
+  {
+   "name": "Jos",
+   "state": "Plateau",
+   "zip": "930001",
+   "streets": [
+    "Ahmadu Bello Way",
+    "Murtala Mohammed Way",
+    "Yakubu Gowon Way",
+    "Tudun Wada Road",
+    "Bauchi Road",
+    "Zaria Road",
+    "Miango Road",
+    "Plateau Road"
+   ]
+  }
+ ],
+ "zipFormat": "######"
+}

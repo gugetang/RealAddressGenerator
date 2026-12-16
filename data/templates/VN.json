@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Ho Chi Minh City",
+   "state": "Hồ Chí Minh",
+   "zip": "700000",
+   "streets": [
+    "Nguyễn Huệ",
+    "Lê Lợi",
+    "Đồng Khởi",
+    "Nguyễn Trãi",
+    "Trần Hưng Đạo",
+    "Hai Bà Trưng",
+    "Võ Văn Tần",
+    "Cách Mạng Tháng Tám"
+   ]
+  },
+  {
+   "name": "Hanoi",
+   "state": "Hà Nội",
+   "zip": "100000",
+   "streets": [
+    "Hoàn Kiếm",
+    "Hàng Bông",
+    "Tràng Tiền",
+    "Lý Thường Kiệt",
+    "Trần Hưng Đạo",
+    "Hai Bà Trưng",
+    "Phố Huế",
+    "Kim Mã"
+   ]
+  },
+  {
+   "name": "Da Nang",
+   "state": "Đà Nẵng",
+   "zip": "550000",
+   "streets": [
+    "Bạch Đằng",
+    "Trần Phú",
+    "Nguyễn Văn Linh",
+    "Lê Duẩn",
+    "Hùng Vương",
+    "Hoàng Diệu",
+    "Phan Châu Trinh",
+    "Nguyễn Chí Thanh"
+   ]
+  },
+  {
+   "name": "Hai Phong",
+   "state": "Hải Phòng",
+   "zip": "180000",
+   "streets": [
+    "Trần Phú",
+    "Quang Trung",
+    "Lạch Tray",
+    "Lê Lợi",
+    "Nguyễn Đức Cảnh",
+    "Hoàng Văn Thụ",
+    "Điện Biên Phủ",
+    "Cầu Đất"
+   ]
+  },
+  {
+   "name": "Can Tho",
+   "state": "Cần Thơ",
+   "zip": "940000",
+   "streets": [
+    "Trần Hưng Đạo",
+    "Nguyễn Trãi",
+    "Hai Bà Trưng",
+    "Hòa Bình",
+    "30 Tháng 4",
+    "Mậu Thân",
+    "Nguyễn Văn Cừ",
+    "Lý Tự Trọng"
+   ]
+  },
+  {
+   "name": "Nha Trang",
+   "state": "Khánh Hòa",
+   "zip": "650000",
+   "streets": [
+    "Trần Phú",
+    "Lê Thánh Tôn",
+    "Hoàng Hoa Thám",
+    "Nguyễn Thị Minh Khai",
+    "Yersin",
+    "Hùng Vương",
+    "Nguyễn Trãi",
+    "Thái Nguyên"
+   ]
+  },
+  {
+   "name": "Hue",
+   "state": "Thừa Thiên Huế",
+   "zip": "490000",
+   "streets": [
+    "Lê Lợi",
+    "Trần Hưng Đạo",
+    "Hùng Vương",
+    "Nguyễn Huệ",
+    "Phan Đình Phùng",
+    "Đống Đa",
+    "Mai Thúc Loan",
+    "Chi Lăng"
+   ]
+  },
+  {
+   "name": "Da Lat",
+   "state": "Lâm Đồng",
+   "zip": "670000",
+   "streets": [
+    "Trần Hưng Đạo",
+    "Nguyễn Văn Cừ",
+    "Phan Đình Phùng",
+    "Bùi Thị Xuân",
+    "Hai Bà Trưng",
+    "Hoàng Văn Thụ",
+    "Trần Phú",
+    "Nguyễn Chí Thanh"
+   ]
+  },
+  {
+   "name": "Vinh",
+   "state": "Nghệ An",
+   "zip": "460000",
+   "streets": [
+    "Quang Trung",
+    "Lê Lợi",
+    "Nguyễn Thị Minh Khai",
+    "Trần Hưng Đạo",
+    "Phan Đình Phùng",
+    "Mai Hắc Đế",
+    "Lê Mao",
+    "Hà Huy Tập"
+   ]
+  },
+  {
+   "name": "Quy Nhon",
+   "state": "Bình Định",
+   "zip": "590000",
+   "streets": [
+    "Trần Hưng Đạo",
+    "Lê Lợi",
+    "Nguyễn Huệ",
+    "Nguyễn Tất Thành",
+    "Hoàng Văn Thụ",
+    "Phan Bội Châu",
+    "Trần Phú",
+    "Ngô Mây"
+   ]
+  }
+ ],
+ "zipFormat": "######"
+}

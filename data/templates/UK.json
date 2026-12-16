@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "London",
+   "state": "England",
+   "zip": "SW1A 1AA",
+   "streets": [
+    "Oxford Street",
+    "Regent Street",
+    "Baker Street",
+    "Downing Street",
+    "Piccadilly",
+    "Strand",
+    "Fleet Street",
+    "Abbey Road"
+   ]
+  },
+  {
+   "name": "Manchester",
+   "state": "Greater Manchester",
+   "zip": "M1 1AA",
+   "streets": [
+    "Deansgate",
+    "Market Street",
+    "Oxford Road",
+    "King Street",
+    "Princess Street",
+    "Portland Street",
+    "Piccadilly",
+    "Whitworth Street"
+   ]
+  },
+  {
+   "name": "Birmingham",
+   "state": "West Midlands",
+   "zip": "B1 1AA",
+   "streets": [
+    "New Street",
+    "Corporation Street",
+    "Broad Street",
+    "Colmore Row",
+    "Bull Street",
+    "High Street",
+    "Stephenson Street",
+    "Temple Row"
+   ]
+  },
+  {
+   "name": "Edinburgh",
+   "state": "Scotland",
+   "zip": "EH1 1AA",
+   "streets": [
+    "Princes Street",
+    "Royal Mile",
+    "George Street",
+    "Lothian Road",
+    "Rose Street",
+    "Hanover Street",
+    "Queen Street",
+    "Canongate"
+   ]
+  },
+  {
+   "name": "Glasgow",
+   "state": "Scotland",
+   "zip": "G1 1AA",
+   "streets": [
+    "Buchanan Street",
+    "Sauchiehall Street",
+    "Argyle Street",
+    "Hope Street",
+    "Renfield Street",
+    "Union Street",
+    "St Vincent Street",
+    "Bath Street"
+   ]
+  },
+  {
+   "name": "Liverpool",
+   "state": "Merseyside",
+   "zip": "L1 1AA",
+   "streets": [
+    "Bold Street",
+    "Lord Street",
+    "Church Street",
+    "Renshaw Street",
+    "Hope Street",
+    "Duke Street",
+    "Hanover Street",
+    "Victoria Street"
+   ]
+  },
+  {
+   "name": "Leeds",
+   "state": "West Yorkshire",
+   "zip": "LS1 1AA",
+   "streets": [
+    "Briggate",
+    "Kirkgate",
+    "Boar Lane",
+    "The Headrow",
+    "Albion Street",
+    "Vicar Lane",
+    "Duncan Street",
+    "Call Lane"
+   ]
+  },
+  {
+   "name": "Bristol",
+   "state": "England",
+   "zip": "BS1 1AA",
+   "streets": [
+    "Park Street",
+    "Baldwin Street",
+    "Corn Street",
+    "Broadmead",
+    "Whiteladies Road",
+    "Gloucester Road",
+    "Stokes Croft",
+    "King Street"
+   ]
+  },
+  {
+   "name": "Cardiff",
+   "state": "Wales",
+   "zip": "CF10 1AA",
+   "streets": [
+    "Queen Street",
+    "St Mary Street",
+    "The Hayes",
+    "High Street",
+    "Castle Street",
+    "Newport Road",
+    "Cowbridge Road East",
+    "Cathedral Road"
+   ]
+  },
+  {
+   "name": "Belfast",
+   "state": "Northern Ireland",
+   "zip": "BT1 1AA",
+   "streets": [
+    "Royal Avenue",
+    "Donegall Place",
+    "High Street",
+    "Castle Street",
+    "Fountain Street",
+    "Ann Street",
+    "Chichester Street",
+    "Victoria Street"
+   ]
+  }
+ ],
+ "zipFormat": "SW1A 1AA"
+}

@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Accra",
+   "state": "Greater Accra",
+   "zip": "GA-100-1234",
+   "streets": [
+    "Oxford Street",
+    "Liberation Road",
+    "Independence Avenue",
+    "Castle Road",
+    "Ring Road",
+    "Spintex Road",
+    "Kwame Nkrumah Avenue",
+    "Labadi Road"
+   ]
+  },
+  {
+   "name": "Kumasi",
+   "state": "Ashanti",
+   "zip": "AK-000-1234",
+   "streets": [
+    "Prempeh II Street",
+    "Harper Road",
+    "Asokwa Road",
+    "Bantama Road",
+    "Kejetia Road",
+    "Suame Road",
+    "Adum Road",
+    "Asafo Road"
+   ]
+  },
+  {
+   "name": "Tamale",
+   "state": "Northern",
+   "zip": "NT-000-1234",
+   "streets": [
+    "Bolgatanga Road",
+    "Gumani Road",
+    "Sakasaka Road",
+    "Central Market Road",
+    "Lamashegu Road",
+    "Kalpohin Road",
+    "Dabokpa Road",
+    "Vittin Road"
+   ]
+  },
+  {
+   "name": "Takoradi",
+   "state": "Western",
+   "zip": "WS-000-1234",
+   "streets": [
+    "Liberation Road",
+    "Axim Road",
+    "Effia Road",
+    "Sekondi Road",
+    "Market Circle Road",
+    "Beach Road",
+    "Harbour Road",
+    "Kwame Nkrumah Avenue"
+   ]
+  },
+  {
+   "name": "Cape Coast",
+   "state": "Central",
+   "zip": "CC-000-1234",
+   "streets": [
+    "Commercial Street",
+    "Jubilee Road",
+    "Kotokuraba Road",
+    "Cape Coast Castle Road",
+    "University Avenue",
+    "Pedu Road",
+    "Abura Road",
+    "Tantri Road"
+   ]
+  },
+  {
+   "name": "Koforidua",
+   "state": "Eastern",
+   "zip": "EN-000-1234",
+   "streets": [
+    "Oda Road",
+    "Nsawam Road",
+    "Akim Oda Road",
+    "Central Market Road",
+    "Adweso Road",
+    "Effiduase Road",
+    "Zongo Road",
+    "Hospital Road"
+   ]
+  },
+  {
+   "name": "Ho",
+   "state": "Volta",
+   "zip": "VT-000-1234",
+   "streets": [
+    "Civic Centre Road",
+    "Market Road",
+    "Barracks Road",
+    "Dome Road",
+    "Ho-Aflao Road",
+    "Stadium Road",
+    "Madina Road",
+    "SSNIT Road"
+   ]
+  },
+  {
+   "name": "Sunyani",
+   "state": "Bono",
+   "zip": "BA-000-1234",
+   "streets": [
+    "High Street",
+    "Market Road",
+    "Abesim Road",
+    "Baakoniaba Road",
+    "Penkwase Road",
+    "New Town Road",
+    "Asufufu Road",
+    "Berlin Top Road"
+   ]
+  },
+  {
+   "name": "Wa",
+   "state": "Upper West",
+   "zip": "UW-000-1234",
+   "streets": [
+    "Hamile Road",
+    "Market Road",
+    "SSNIT Road",
+    "Kpaguri Road",
+    "Dobile Road",
+    "Jengbeyiri Road",
+    "Tendamba Road",
+    "Kambali Road"
+   ]
+  },
+  {
+   "name": "Bolgatanga",
+   "state": "Upper East",
+   "zip": "UE-000-1234",
+   "streets": [
+    "Commercial Street",
+    "Market Road",
+    "Zuarungu Road",
+    "Sumbrungu Road",
+    "Navrongo Road",
+    "Yikene Road",
+    "Soe Road",
+    "Yorogo Road"
+   ]
+  }
+ ],
+ "zipFormat": "GA-123-4567"
+}

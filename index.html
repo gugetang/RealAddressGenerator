@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>真实地址生成器</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1a1d21; --muted:#6b7280;
+  --border:#e2e5e9; --accent:#2563eb; --accent-soft:#e8effd;
+  --green:#16a34a; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:14px 16px;text-align:center}
+header h1{font-size:19px;font-weight:700}
+header p{font-size:12px;color:var(--muted);margin-top:2px}
+main{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+label:first-child{margin-top:0}
+select,input[type=text]{width:100%;padding:11px 12px;font-size:16px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select:disabled{color:#9ca3af;background-color:#f3f4f6}
+.row{display:flex;gap:12px;align-items:flex-end}
+.row>div{flex:1}
+.switch-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:15px}
+.switch{position:relative;width:46px;height:26px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#d1d5db;border-radius:999px;transition:.2s;cursor:pointer}
+.slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:var(--accent)}
+.switch input:checked + .slider:before{transform:translateX(20px)}
+button.gen{width:100%;margin-top:16px;padding:13px;font-size:17px;font-weight:600;color:#fff;background:var(--accent);border:none;border-radius:12px;cursor:pointer}
+button.gen:disabled{background:#93c5fd;cursor:wait}
+button.ghost{padding:7px 12px;font-size:13px;background:#fff;color:var(--muted);border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}
+.section-head h2{font-size:16px}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:18px 0}
+.result{position:relative}
+.result + .result{margin-top:14px}
+.src{position:absolute;top:12px;right:12px;font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 8px;background:#f9fafb}
+.src.real{color:var(--green);border-color:#bbf7d0;background:#f0fdf4}
+.fields{margin-top:6px}
+.field{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #f0f1f3;font-size:15px;cursor:pointer}
+.field:last-child{border-bottom:none}
+.field .k{flex:none;width:74px;color:var(--muted);font-size:13px;padding-top:2px}
+.field .v{flex:1;word-break:break-all}
+.field .v.full{font-weight:600}
+.copy-hint{font-size:12px;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1;padding:9px 0;font-size:14px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text);cursor:pointer}
+.actions button.saved{background:var(--accent-soft);color:var(--accent);border-color:#bfdbfe}
+.map{margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.map iframe{width:100%;height:220px;border:0;display:block}
+.map-link{display:block;text-align:center;font-size:13px;color:var(--accent);text-decoration:none;padding:8px 0}
+details{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+details summary{font-size:14px;color:var(--muted);cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" ▾"}
+details[open ] summary::after{content:" ▴"}
+.extra{margin-top:8px}
+.saved-item{position:relative}
+.saved-item .del{position:absolute;top:12px;right:12px;padding:4px 10px;font-size:12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:#ef4444;cursor:pointer}
+footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:#1f2937;color:#fff;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111417;--card:#1c2024;--text:#e5e7eb;--muted:#9ca3af;--border:#2e3339;--accent:#3b82f6;--accent-soft:#1e3a5f}
+  select,input[type=text]{background:#262b31}
+  select:disabled{background-color:#23272c}
+  .src{background:#262b31}
+  .src.real{background:#12261a}
+  .field{border-bottom-color:#262b31}
+  .actions button{background:#262b31}
+  .actions button.saved{background:var(--accent-soft)}
+  button.ghost{background:#262b31}
+  .saved-item .del{background:#262b31}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌍 真实地址生成器</h1>
+  <p>40 国 · 真实地址随机抽取 · 仅供测试演示</p>
+</header>
+<main>
+  <div class="card">
+    <label for="country">国家 / 地区</label>
+    <select id="country"><option value="">加载中…</option></select>
+
+    <div id="stateWrap" style="display:none">
+      <label for="state">州 / 省</label>
+      <select id="state"><option value="">全部</option></select>
+    </div>
+
+    <label for="city">城市</label>
+    <select id="city" disabled><option value="">请先选择国家</option></select>
+
+    <div class="row">
+      <div>
+        <label for="count">生成数量</label>
+        <select id="count">
+          <option value="1">1 条</option>
+          <option value="2">2 条</option>
+          <option value="3">3 条</option>
+          <option value="4">4 条</option>
+          <option value="5">5 条</option>
+        </select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <div class="switch-row" style="margin-top:0">
+          <span style="font-size:14px">必须包含门牌号</span>
+          <label class="switch"><input type="checkbox" id="requireNumber" checked><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <button class="gen" id="genBtn">生成地址</button>
+  </div>
+
+  <div class="section-head"><h2>生成结果</h2><button class="ghost" id="clearRecent">清空最近记录</button></div>
+  <div id="results"><p class="empty">选择国家后点击「生成地址」</p></div>
+
+  <div class="section-head"><h2>已保存</h2></div>
+  <div id="saved"><p class="empty">还没有保存的地址</p></div>
+</main>
+<footer>
+  <p>⚠️ 本站生成的地址仅用于测试、演示等合法用途，不得用于欺诈、冒充、虚假注册等非法行为。</p>
+  <p>真实数据国家：街道 / 城市 / 州 / 邮编 / 经纬度原样取自真实地址记录；模板国家：按当地格式合成，已在卡片上标注来源。</p>
+</footer>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const countrySel = $("country"), stateSel = $("state"), citySel = $("city"),
+      stateWrap = $("stateWrap"), genBtn = $("genBtn"), resultsEl = $("results"), savedEl = $("saved");
+
+let countries = [];
+let byCode = {};
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 1800);
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); toast("已复制"); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("已复制"); } catch(_){ toast("复制失败"); }
+    document.body.removeChild(ta);
+  }
+}
+
+// ---------- localStorage ----------
+const LS_RECENT = "rag_recent", LS_SAVED = "rag_saved";
+function lsGet(key){ try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e){ return []; } }
+function lsSet(key, arr){ try { localStorage.setItem(key, JSON.stringify(arr)); } catch(e){} }
+function pushRecent(items){
+  let list = lsGet(LS_RECENT);
+  list = items.concat(list).slice(0, 20);
+  lsSet(LS_RECENT, list);
+}
+function isSaved(a){
+  return lsGet(LS_SAVED).some(s => s.fullAddress === a.fullAddress && s.name === a.name);
+}
+
+// ---------- extra info (frontend synthesized) ----------
+function randomBirthday(){
+  const y = 1970 + Math.floor(Math.random() * 36); // 1970–2005
+  const m = 1 + Math.floor(Math.random() * 12);
+  const d = 1 + Math.floor(Math.random() * 28);
+  const birth = new Date(y, m - 1, d);
+  let age = new Date().getFullYear() - y;
+  const now = new Date();
+  if (now.getMonth() < m - 1 || (now.getMonth() === m - 1 && now.getDate() < d)) age--;
+  return { date: y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"), age };
+}
+function makeEmail(name){
+  const parts = name.trim().split(/\s+/);
+  let local;
+  if (parts.length >= 2 && /^[\x00-\x7F]+$/.test(name)) {
+    local = parts[0].toLowerCase() + "." + parts[parts.length - 1].toLowerCase();
+  } else {
+    local = "user" + Math.floor(1000 + Math.random() * 9000);
+  }
+  return local + Math.floor(1000 + Math.random() * 9000) + "@example.com";
+}
+function attachExtra(a){
+  if (!a._extra) {
+    const b = randomBirthday();
+    a._extra = { email: makeEmail(a.name), birthday: b.date, age: b.age };
+  }
+  return a._extra;
+}
+
+// ---------- rendering ----------
+function fieldRow(k, v, full){
+  return '<div class="field" data-copy="' + esc(v) + '"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span></div>';
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function cardHTML(a, opts){
+  opts = opts || {};
+  const ex = attachExtra(a);
+  const mapsUrl = "https://www.google.com/maps?q=" + encodeURIComponent(a.fullAddress) + "&output=embed";
+  const openUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.fullAddress);
+  const saved = isSaved(a);
+  return '<div class="card result">' +
+    '<span class="src' + (a.source === "real" ? " real" : "") + '">' + (a.source === "real" ? "真实数据" : "模板生成") + '</span>' +
+    '<div class="fields">' +
+      fieldRow("姓名", a.name) +
+      fieldRow("性别", a.gender) +
+      fieldRow("电话", a.phone) +
+      fieldRow("街道", (a.number ? a.number + " " : "") + a.street) +
+      fieldRow("城市", a.city) +
+      fieldRow("州/省", a.stateName || a.state) +
+      fieldRow("邮编", a.zip || "—") +
+      fieldRow("完整地址", a.fullAddress, true) +
+    '</div>' +
+    '<p class="copy-hint">点任意字段复制该字段值</p>' +
+    '<details open><summary>附加资料</summary><div class="extra fields">' +
+      fieldRow("邮箱", ex.email) +
+      fieldRow("生日", ex.birthday + "（" + ex.age + " 岁）") +
+    '</div></details>' +
+    '<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer" src="' + esc(mapsUrl) + '" title="地图预览"></iframe>' +
+    '<a class="map-link" href="' + esc(openUrl) + '" target="_blank" rel="noopener">在 Google 地图打开 ↗</a></div>' +
+    '<div class="actions">' +
+      (opts.savedView
+        ? '<button class="del-saved">删除</button>'
+        : '<button class="save-btn' + (saved ? " saved" : "") + '">' + (saved ? "已保存 ✓" : "保存") + '</button>') +
+    '</div></div>';
+}
+function renderResults(list){
+  if (!list.length) { resultsEl.innerHTML = '<p class="empty">没有符合条件的结果，换个筛选试试</p>'; return; }
+  resultsEl.innerHTML = list.map(a => cardHTML(a)).join("");
+}
+function renderSaved(){
+  const list = lsGet(LS_SAVED);
+  if (!list.length) { savedEl.innerHTML = '<p class="empty">还没有保存的地址</p>'; return; }
+  savedEl.innerHTML = list.map(a => cardHTML(a, { savedView: true })).join("");
+}
+
+// click-to-copy (event delegation)
+document.addEventListener("click", e => {
+  const f = e.target.closest(".field");
+  if (f) { copyText(f.dataset.copy); return; }
+  const saveBtn = e.target.closest(".save-btn");
+  if (saveBtn) {
+    const card = saveBtn.closest(".result");
+    const full = card.querySelector(".field .v.full").textContent;
+    const name = card.querySelectorAll(".field .v")[0].textContent;
+    let list = lsGet(LS_SAVED);
+    if (list.some(s => s.fullAddress === full && s.name === name)) {
+      list = list.filter(s => !(s.fullAddress === full && s.name === name));
+      toast("已取消保存");
+    } else {
+      const a = currentResults.find(x => x.fullAddress === full && x.name === name) ||
+                lsGet(LS_RECENT).find(x => x.fullAddress === full && x.name === name);
+      if (a) { list.unshift(a); toast("已保存"); }
+    }
+    lsSet(LS_SAVED, list);
+    renderSaved();
+    renderResults(currentResults);
+    return;
+  }
+  const delBtn = e.target.closest(".del-saved");
+  if (delBtn) {
+    const card = delBtn.closest(".result");
+    const full = card.querySelector(".field .v.full").textContent;
+    lsSet(LS_SAVED, lsGet(LS_SAVED).filter(s => s.fullAddress !== full));
+    renderSaved();
+    toast("已删除");
+  }
+});
+
+$("clearRecent").addEventListener("click", () => {
+  lsSet(LS_RECENT, []);
+  resultsEl.innerHTML = '<p class="empty">选择国家后点击「生成地址」</p>';
+  currentResults = [];
+  toast("最近记录已清空");
+});
+
+// ---------- cascading selects ----------
+async function loadCountries(){
+  try {
+    const r = await fetch("/api/countries");
+    countries = await r.json();
+  } catch(e) {
+    countrySel.innerHTML = '<option value="">加载失败，请刷新</option>';
+    return;
+  }
+  byCode = {};
+  const groups = {};
+  countries.forEach(c => { byCode[c.code] = c; (groups[c.region] = groups[c.region] || []).push(c); });
+  let html = '<option value="">请选择国家 / 地区</option>';
+  Object.keys(groups).forEach(region => {
+    html += '<optgroup label="' + esc(region) + '">';
+    groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(c.nameCn) + ' · ' + esc(c.nameEn) + (c.source === "template" ? '（模板）' : '') + '</option>'; });
+    html += '</optgroup>';
+  });
+  countrySel.innerHTML = html;
+  countrySel.value = "US";
+  onCountryChange();
+}
+
+async function onCountryChange(){
+  const code = countrySel.value;
+  const c = byCode[code];
+  citySel.innerHTML = '<option value="">加载中…</option>';
+  citySel.disabled = true;
+  if (!c) { stateWrap.style.display = "none"; citySel.innerHTML = '<option value="">请先选择国家</option>'; return; }
+  if (c.hasStates && c.states && c.states.length) {
+    stateWrap.style.display = "";
+    stateSel.innerHTML = '<option value="">全部</option>' + c.states.map(s => '<option>' + esc(s) + '</option>').join("");
+  } else {
+    stateWrap.style.display = "none";
+    stateSel.innerHTML = '<option value="">全部</option>';
+  }
+  await loadCities();
+}
+
+async function loadCities(){
+  const code = countrySel.value;
+  const state = stateWrap.style.display === "none" ? "" : stateSel.value;
+  try {
+    const r = await fetch("/api/cities?country=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state));
+    if (!r.ok) throw new Error(await r.text());
+    const data = await r.json();
+    const cities = data.cities || [];
+    citySel.innerHTML = '<option value="">全部</option>' + cities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(ct.name) + (ct.zip ? "（" + esc(ct.zip) + "）" : "") + '</option>').join("");
+    citySel.disabled = false;
+  } catch(e) {
+    citySel.innerHTML = '<option value="">城市加载失败</option>';
+  }
+}
+
+countrySel.addEventListener("change", onCountryChange);
+stateSel.addEventListener("change", loadCities);
+
+// ---------- generate ----------
+let currentResults = [];
+genBtn.addEventListener("click", async () => {
+  const code = countrySel.value;
+  if (!code) { toast("请先选择国家"); return; }
+  const state = stateWrap.style.display === "none" ? "" : stateSel.value;
+  const city = citySel.value;
+  const count = $("count").value;
+  const requireNumber = $("requireNumber").checked ? "1" : "0";
+  genBtn.disabled = true;
+  genBtn.textContent = "生成中…";
+  try {
+    const url = "/api/generate?country=" + encodeURIComponent(code) +
+      "&state=" + encodeURIComponent(state) + "&city=" + encodeURIComponent(city) +
+      "&count=" + count + "&requireNumber=" + requireNumber;
+    const r = await fetch(url);
+    const data = await r.json();
+    if (!r.ok) { toast(data.error || ("生成失败（" + r.status + "）")); return; }
+    currentResults = data.addresses || [];
+    pushRecent(currentResults);
+    renderResults(currentResults);
+  } catch(e) {
+    toast("网络错误，请重试");
+  } finally {
+    genBtn.disabled = false;
+    genBtn.textContent = "生成地址";
+  }
+});
+
+// ---------- init ----------
+loadCountries();
+renderSaved();
+const recent = lsGet(LS_RECENT);
+if (recent.length) { currentResults = recent; renderResults(recent); }
+</script>
+</body>
+</html>

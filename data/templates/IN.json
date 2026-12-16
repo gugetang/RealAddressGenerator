@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Mumbai",
+   "state": "Maharashtra",
+   "zip": "400001",
+   "streets": [
+    "Mahatma Gandhi Road",
+    "Linking Road",
+    "Colaba Causeway",
+    "Carter Road",
+    "Marine Drive",
+    "Hill Road",
+    "Waterfield Road",
+    "Juhu Road"
+   ]
+  },
+  {
+   "name": "Delhi",
+   "state": "National Capital Territory of Delhi",
+   "zip": "110001",
+   "streets": [
+    "Connaught Place",
+    "Janpath",
+    "Rajpath",
+    "Chandni Chowk",
+    "Karol Bagh",
+    "MG Road",
+    "Lodhi Road",
+    "Mathura Road"
+   ]
+  },
+  {
+   "name": "Bengaluru",
+   "state": "Karnataka",
+   "zip": "560001",
+   "streets": [
+    "MG Road",
+    "Brigade Road",
+    "Commercial Street",
+    "Church Street",
+    "Residency Road",
+    "Hosur Road",
+    "Bannerghatta Road",
+    "100 Feet Road"
+   ]
+  },
+  {
+   "name": "Chennai",
+   "state": "Tamil Nadu",
+   "zip": "600001",
+   "streets": [
+    "Anna Salai",
+    "Marina Beach Road",
+    "Cathedral Road",
+    "Mount Road",
+    "Besant Avenue",
+    "Luz Church Road",
+    "RK Salai",
+    "T Nagar Main Road"
+   ]
+  },
+  {
+   "name": "Kolkata",
+   "state": "West Bengal",
+   "zip": "700001",
+   "streets": [
+    "Park Street",
+    "Chowringhee Road",
+    "Camac Street",
+    "Loudon Street",
+    "AJC Bose Road",
+    "Rashbehari Avenue",
+    "Gariahat Road",
+    "Ballygunge Circular Road"
+   ]
+  },
+  {
+   "name": "Hyderabad",
+   "state": "Telangana",
+   "zip": "500001",
+   "streets": [
+    "MG Road",
+    "Begumpet Road",
+    "Banjara Hills Road",
+    "Jubilee Hills Road",
+    "Necklace Road",
+    "Abids Road",
+    "SP Road",
+    "Himayatnagar Road"
+   ]
+  },
+  {
+   "name": "Pune",
+   "state": "Maharashtra",
+   "zip": "411001",
+   "streets": [
+    "MG Road",
+    "FC Road",
+    "JM Road",
+    "Baner Road",
+    "Karve Road",
+    "Sinhagad Road",
+    "Satara Road",
+    "Laxmi Road"
+   ]
+  },
+  {
+   "name": "Ahmedabad",
+   "state": "Gujarat",
+   "zip": "380001",
+   "streets": [
+    "CG Road",
+    "SG Highway",
+    "Ashram Road",
+    "Relief Road",
+    "Maninagar Road",
+    "Satellite Road",
+    "Prahlad Nagar Road",
+    "Law Garden Road"
+   ]
+  },
+  {
+   "name": "Jaipur",
+   "state": "Rajasthan",
+   "zip": "302001",
+   "streets": [
+    "MI Road",
+    "Johari Bazaar",
+    "Bapu Bazaar",
+    "Tonk Road",
+    "Ajmer Road",
+    "Jhotwara Road",
+    "Malviya Nagar Road",
+    "Sikar Road"
+   ]
+  },
+  {
+   "name": "Lucknow",
+   "state": "Uttar Pradesh",
+   "zip": "226001",
+   "streets": [
+    "MG Road",
+    "Hazratganj",
+    "Faizabad Road",
+    "Kanpur Road",
+    "Sitapur Road",
+    "Hardoi Road",
+    "Gomti Nagar Road",
+    "Aliganj Road"
+   ]
+  }
+ ],
+ "zipFormat": "######"
+}

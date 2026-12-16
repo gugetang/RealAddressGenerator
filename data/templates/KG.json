@@ -1,0 +1,125 @@
+{
+ "cities": [
+  {
+   "name": "Bishkek",
+   "state": "Bishkek",
+   "zip": "720000",
+   "streets": [
+    "Chuy Avenue",
+    "Manas Avenue",
+    "Moskovskaya Street",
+    "Sovetskaya Street",
+    "Togolok Moldo Street",
+    "Isanova Street",
+    "Kievskaya Street",
+    "Toktogul Street"
+   ]
+  },
+  {
+   "name": "Osh",
+   "state": "Osh",
+   "zip": "723500",
+   "streets": [
+    "Lenin Street",
+    "Kurmanjan Datka Street",
+    "Masaliev Avenue",
+    "Navoi Street",
+    "Alisher Navoi Avenue",
+    "Mamanova Street",
+    "Kirov Street",
+    "Bazar Street"
+   ]
+  },
+  {
+   "name": "Jalal-Abad",
+   "state": "Jalal-Abad",
+   "zip": "715600",
+   "streets": [
+    "Lenin Street",
+    "Baitik Baatyr Street",
+    "Manas Avenue",
+    "Pushkin Street",
+    "Toktogul Street",
+    "Erkindik Boulevard",
+    "Sovetskaya Street",
+    "Gagarin Street"
+   ]
+  },
+  {
+   "name": "Karakol",
+   "state": "Issyk-Kul",
+   "zip": "722200",
+   "streets": [
+    "Lenin Street",
+    "Toktogul Street",
+    "Abdrakhmanov Street",
+    "Gagarin Street",
+    "Kydyk-Ake Street",
+    "Moskovskaya Street",
+    "Pushkin Street",
+    "Kutmanaliev Street"
+   ]
+  },
+  {
+   "name": "Tokmok",
+   "state": "Chuy",
+   "zip": "722200",
+   "streets": [
+    "Lenin Street",
+    "Sovetskaya Street",
+    "Manas Street",
+    "Gagarin Street",
+    "Toktogul Street",
+    "Kirov Street",
+    "Frunze Street",
+    "Pushkin Street"
+   ]
+  },
+  {
+   "name": "Naryn",
+   "state": "Naryn",
+   "zip": "722600",
+   "streets": [
+    "Lenin Street",
+    "Togolok Moldo Street",
+    "Manas Street",
+    "Sovetskaya Street",
+    "Razzakov Street",
+    "Gagarin Street",
+    "Orozbekov Street",
+    "Tynystanov Street"
+   ]
+  },
+  {
+   "name": "Talas",
+   "state": "Talas",
+   "zip": "722000",
+   "streets": [
+    "Lenin Street",
+    "Manas Avenue",
+    "Togolok Moldo Street",
+    "Sovetskaya Street",
+    "Pushkin Street",
+    "Gagarin Street",
+    "Toktogul Street",
+    "Kirov Street"
+   ]
+  },
+  {
+   "name": "Batken",
+   "state": "Batken",
+   "zip": "720000",
+   "streets": [
+    "Lenin Street",
+    "Manas Street",
+    "Sovetskaya Street",
+    "Toktogul Street",
+    "Gagarin Street",
+    "Pushkin Street",
+    "Isanova Street",
+    "Kirov Street"
+   ]
+  }
+ ],
+ "zipFormat": "######"
+}

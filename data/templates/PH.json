@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Manila",
+   "state": "Metro Manila",
+   "zip": "1000",
+   "streets": [
+    "Rizal Avenue",
+    "Taft Avenue",
+    "Roxas Boulevard",
+    "España Boulevard",
+    "Quezon Boulevard",
+    "Del Pilar Street",
+    "Mabini Street",
+    "United Nations Avenue"
+   ]
+  },
+  {
+   "name": "Quezon City",
+   "state": "Metro Manila",
+   "zip": "1100",
+   "streets": [
+    "Commonwealth Avenue",
+    "EDSA",
+    "Quezon Avenue",
+    "Timog Avenue",
+    "Tomas Morato Avenue",
+    "Kamias Road",
+    "Aurora Boulevard",
+    "Regalado Avenue"
+   ]
+  },
+  {
+   "name": "Cebu City",
+   "state": "Cebu",
+   "zip": "6000",
+   "streets": [
+    "Osmeña Boulevard",
+    "Colon Street",
+    "Mango Avenue",
+    "Gorordo Avenue",
+    "Escario Street",
+    "Salinas Drive",
+    "V. Rama Avenue",
+    "Jones Avenue"
+   ]
+  },
+  {
+   "name": "Davao City",
+   "state": "Davao del Sur",
+   "zip": "8000",
+   "streets": [
+    "San Pedro Street",
+    "CM Recto Street",
+    "JP Laurel Avenue",
+    "Quirino Avenue",
+    "McArthur Highway",
+    "Bolton Street",
+    "Pichon Street",
+    "Anda Street"
+   ]
+  },
+  {
+   "name": "Makati",
+   "state": "Metro Manila",
+   "zip": "1200",
+   "streets": [
+    "Ayala Avenue",
+    "Makati Avenue",
+    "Paseo de Roxas",
+    "Gil Puyat Avenue",
+    "Jupiter Street",
+    "Pasong Tamo",
+    "Chino Roces Avenue",
+    "Kalayaan Avenue"
+   ]
+  },
+  {
+   "name": "Iloilo City",
+   "state": "Iloilo",
+   "zip": "5000",
+   "streets": [
+    "JM Basa Street",
+    "Iznart Street",
+    "Gen. Luna Street",
+    "Delgado Street",
+    "Valeria Street",
+    "De Leon Street",
+    "Quezon Street",
+    "Ledesma Street"
+   ]
+  },
+  {
+   "name": "Baguio",
+   "state": "Benguet",
+   "zip": "2600",
+   "streets": [
+    "Session Road",
+    "Magsaysay Avenue",
+    "Harrison Road",
+    "Kisad Road",
+    "Leonard Wood Road",
+    "Naguilian Road",
+    "Marcos Highway",
+    "Kennon Road"
+   ]
+  },
+  {
+   "name": "Bacolod",
+   "state": "Negros Occidental",
+   "zip": "6100",
+   "streets": [
+    "Lacson Street",
+    "Araneta Street",
+    "Burgos Street",
+    "San Juan Street",
+    "Libertad Street",
+    "Hilado Street",
+    "6th Street",
+    "Magsaysay Avenue"
+   ]
+  },
+  {
+   "name": "Cagayan de Oro",
+   "state": "Misamis Oriental",
+   "zip": "9000",
+   "streets": [
+    "CM Recto Avenue",
+    "Velez Street",
+    "Corrales Avenue",
+    "Don Apolinar Street",
+    "JR Borja Street",
+    "Tiano Brothers Street",
+    "Capistrano Street",
+    "Osmeña Street"
+   ]
+  },
+  {
+   "name": "Angeles City",
+   "state": "Pampanga",
+   "zip": "2009",
+   "streets": [
+    "MacArthur Highway",
+    "Friendship Highway",
+    "Fields Avenue",
+    "Santo Rosario Street",
+    "Henson Street",
+    "Arayat Boulevard",
+    "Don Juico Avenue",
+    "San Nicolas Road"
+   ]
+  }
+ ],
+ "zipFormat": "####"
+}

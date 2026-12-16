@@ -1,0 +1,125 @@
+{
+ "cities": [
+  {
+   "name": "Thimphu",
+   "state": "Thimphu",
+   "zip": "11001",
+   "streets": [
+    "Norzin Lam",
+    "Chang Lam",
+    "Doebum Lam",
+    "Chorten Lam",
+    "Lungtenzampa",
+    "Babesa Road",
+    "Taba Road",
+    "Motithang Road"
+   ]
+  },
+  {
+   "name": "Phuentsholing",
+   "state": "Chukha",
+   "zip": "21101",
+   "streets": [
+    "Phuntsho Lam",
+    "Tharpai Lam",
+    "Zangdopelri Lam",
+    "Chorten Lam",
+    "Toorsa Road",
+    "Doti Lam",
+    "Pelkhil Lam",
+    "Monastery Road"
+   ]
+  },
+  {
+   "name": "Paro",
+   "state": "Paro",
+   "zip": "12001",
+   "streets": [
+    "Paro Town Road",
+    "Main Street",
+    "Olathang Road",
+    "Nemi Lam",
+    "Chorten Lam",
+    "Dungkar Lam",
+    "Kyichu Road",
+    "Airport Road"
+   ]
+  },
+  {
+   "name": "Punakha",
+   "state": "Punakha",
+   "zip": "13001",
+   "streets": [
+    "Punakha Town Road",
+    "Main Street",
+    "Khuruthang Road",
+    "Lobesa Road",
+    "Chorten Lam",
+    "Wangdue Road",
+    "Dzong Road",
+    "Damji Road"
+   ]
+  },
+  {
+   "name": "Jakar",
+   "state": "Bumthang",
+   "zip": "32001",
+   "streets": [
+    "Jakar Town Road",
+    "Main Street",
+    "Chamkhar Road",
+    "Chorten Lam",
+    "Dzong Road",
+    "Bumthang Road",
+    "Ura Road",
+    "Tang Road"
+   ]
+  },
+  {
+   "name": "Gelephu",
+   "state": "Sarpang",
+   "zip": "31101",
+   "streets": [
+    "Gelephu Town Road",
+    "Main Street",
+    "Chorten Lam",
+    "Sarpang Road",
+    "Dzong Road",
+    "Bhur Road",
+    "Jigmeling Road",
+    "Airport Road"
+   ]
+  },
+  {
+   "name": "Samdrup Jongkhar",
+   "state": "Samdrup Jongkhar",
+   "zip": "41001",
+   "streets": [
+    "Samdrup Jongkhar Town Road",
+    "Main Street",
+    "Chorten Lam",
+    "Dzong Road",
+    "Gomdar Road",
+    "Dewathang Road",
+    "Orong Road",
+    "Trashigang Road"
+   ]
+  },
+  {
+   "name": "Trongsa",
+   "state": "Trongsa",
+   "zip": "33001",
+   "streets": [
+    "Trongsa Town Road",
+    "Main Street",
+    "Chorten Lam",
+    "Dzong Road",
+    "Kuenga Rabten Road",
+    "Yotongla Road",
+    "Chendebji Road",
+    "Bumthang Road"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

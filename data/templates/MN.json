@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Ulaanbaatar",
+   "state": "Ulaanbaatar",
+   "zip": "14200",
+   "streets": [
+    "Peace Avenue",
+    "Chinggis Avenue",
+    "Seoul Street",
+    "Baga Toiruu",
+    "Ikh Toiruu",
+    "Yarmag Road",
+    "Narnii Zam",
+    "Olympic Street"
+   ]
+  },
+  {
+   "name": "Erdenet",
+   "state": "Orkhon",
+   "zip": "61000",
+   "streets": [
+    "Peace Street",
+    "Bayan-Undur Street",
+    "Erdenet Avenue",
+    "Khangal Street",
+    "Miners Street",
+    "Central Street",
+    "Friendship Street",
+    "Youth Street"
+   ]
+  },
+  {
+   "name": "Darkhan",
+   "state": "Darkhan-Uul",
+   "zip": "45000",
+   "streets": [
+    "Peace Avenue",
+    "Youth Street",
+    "Central Street",
+    "Industrial Street",
+    "Miners Street",
+    "Friendship Street",
+    "Railway Street",
+    "School Street"
+   ]
+  },
+  {
+   "name": "Choibalsan",
+   "state": "Dornod",
+   "zip": "21000",
+   "streets": [
+    "Central Street",
+    "Peace Street",
+    "Railway Street",
+    "Youth Street",
+    "Kherlen Street",
+    "Market Street",
+    "School Street",
+    "Hospital Street"
+   ]
+  },
+  {
+   "name": "Ölgii",
+   "state": "Bayan-Ölgii",
+   "zip": "83000",
+   "streets": [
+    "Central Street",
+    "Peace Street",
+    "Bazaar Street",
+    "School Street",
+    "Hospital Street",
+    "Youth Street",
+    "Airport Road",
+    "River Street"
+   ]
+  },
+  {
+   "name": "Khovd",
+   "state": "Khovd",
+   "zip": "84000",
+   "streets": [
+    "Central Street",
+    "Peace Street",
+    "Market Street",
+    "School Street",
+    "Youth Street",
+    "Airport Road",
+    "River Street",
+    "Hospital Street"
+   ]
+  },
+  {
+   "name": "Ulaangom",
+   "state": "Uvs",
+   "zip": "85000",
+   "streets": [
+    "Central Street",
+    "Peace Street",
+    "Market Street",
+    "School Street",
+    "Youth Street",
+    "Kharkhiraa Street",
+    "Airport Road",
+    "River Street"
+   ]
+  },
+  {
+   "name": "Dalanzadgad",
+   "state": "Ömnögovi",
+   "zip": "46000",
+   "streets": [
+    "Central Street",
+    "Peace Street",
+    "Market Street",
+    "School Street",
+    "Youth Street",
+    "Airport Road",
+    "Gobi Street",
+    "Hospital Street"
+   ]
+  },
+  {
+   "name": "Sükhbaatar",
+   "state": "Selenge",
+   "zip": "43000",
+   "streets": [
+    "Central Street",
+    "Peace Street",
+    "Market Street",
+    "School Street",
+    "Youth Street",
+    "Railway Street",
+    "Orkhon Street",
+    "Hospital Street"
+   ]
+  },
+  {
+   "name": "Tsetserleg",
+   "state": "Arkhangai",
+   "zip": "65000",
+   "streets": [
+    "Central Street",
+    "Peace Street",
+    "Market Street",
+    "School Street",
+    "Youth Street",
+    "Tamir Street",
+    "Hospital Street",
+    "Airport Road"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

@@ -1,0 +1,155 @@
+{
+ "cities": [
+  {
+   "name": "Colombo",
+   "state": "Western",
+   "zip": "00100",
+   "streets": [
+    "Galle Road",
+    "Bauddhaloka Mawatha",
+    "Duplication Road",
+    "Union Place",
+    "Dharmapala Mawatha",
+    "Flower Road",
+    "Independence Avenue",
+    "Horton Place"
+   ]
+  },
+  {
+   "name": "Kandy",
+   "state": "Central",
+   "zip": "20000",
+   "streets": [
+    "Dalada Veediya",
+    "Colombo Street",
+    "Peradeniya Road",
+    "King Street",
+    "Deveni Rajasinghe Mawatha",
+    "Yatinuwara Veediya",
+    "Trincomalee Street",
+    "Kotugodella Veediya"
+   ]
+  },
+  {
+   "name": "Galle",
+   "state": "Southern",
+   "zip": "80000",
+   "streets": [
+    "Lighthouse Street",
+    "Main Street",
+    "Church Street",
+    "Pedlar Street",
+    "Rampart Street",
+    "Leyn Baan Street",
+    "Middle Street",
+    "Hospital Street"
+   ]
+  },
+  {
+   "name": "Jaffna",
+   "state": "Northern",
+   "zip": "40000",
+   "streets": [
+    "Main Street",
+    "Hospital Road",
+    "Kasthuriyar Road",
+    "Stanley Road",
+    "Kankesanthurai Road",
+    "Point Pedro Road",
+    "Navalar Road",
+    "Temple Road"
+   ]
+  },
+  {
+   "name": "Negombo",
+   "state": "Western",
+   "zip": "11500",
+   "streets": [
+    "Main Street",
+    "Lewis Place",
+    "Porutota Road",
+    "Beach Road",
+    "Colombo Road",
+    "St Joseph Street",
+    "Fernandopulle Road",
+    "Chilaw Road"
+   ]
+  },
+  {
+   "name": "Anuradhapura",
+   "state": "North Central",
+   "zip": "50000",
+   "streets": [
+    "Main Street",
+    "Jayanthi Mawatha",
+    "Mihindu Mawatha",
+    "Pothanegama Road",
+    "Harischandra Mawatha",
+    "Wimalasena Road",
+    "Dhamma Chakra Mawatha",
+    "Sacred City Road"
+   ]
+  },
+  {
+   "name": "Trincomalee",
+   "state": "Eastern",
+   "zip": "31000",
+   "streets": [
+    "Main Street",
+    "Dockyard Road",
+    "Inner Harbour Road",
+    "Court Road",
+    "Post Office Road",
+    "Central Road",
+    "Power House Road",
+    "Beach Road"
+   ]
+  },
+  {
+   "name": "Batticaloa",
+   "state": "Eastern",
+   "zip": "30000",
+   "streets": [
+    "Main Street",
+    "Central Road",
+    "Hospital Road",
+    "Lake Road",
+    "Bar Road",
+    "Trincomalee Road",
+    "Arasady Road",
+    "Station Road"
+   ]
+  },
+  {
+   "name": "Kurunegala",
+   "state": "North Western",
+   "zip": "60000",
+   "streets": [
+    "Main Street",
+    "Colombo Road",
+    "Kandy Road",
+    "Negombo Road",
+    "Puttalam Road",
+    "Rajapihilla Road",
+    "Gettuwana Road",
+    "Narammala Road"
+   ]
+  },
+  {
+   "name": "Ratnapura",
+   "state": "Sabaragamuwa",
+   "zip": "70000",
+   "streets": [
+    "Main Street",
+    "Colombo Road",
+    "Kandy Road",
+    "Pelmadulla Road",
+    "Wetara Road",
+    "New Town Road",
+    "Bandaranaike Mawatha",
+    "Mudduwa Road"
+   ]
+  }
+ ],
+ "zipFormat": "#####"
+}

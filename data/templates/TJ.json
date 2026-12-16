@@ -1,0 +1,140 @@
+{
+ "cities": [
+  {
+   "name": "Dushanbe",
+   "state": "Dushanbe",
+   "zip": "734000",
+   "streets": [
+    "Rudaki Avenue",
+    "Somoni Avenue",
+    "Ayni Street",
+    "Ismoil Somoni Avenue",
+    "Saadi Sherozi Avenue",
+    "Firdousi Street",
+    "Mirzo Tursunzoda Street",
+    "Gagarin Street"
+   ]
+  },
+  {
+   "name": "Khujand",
+   "state": "Sughd",
+   "zip": "735700",
+   "streets": [
+    "Lenin Avenue",
+    "Somoni Avenue",
+    "Ismoil Somoni Street",
+    "Gagarin Street",
+    "Kamol Khujandi Street",
+    "Pushkin Street",
+    "Navoi Street",
+    "Titov Street"
+   ]
+  },
+  {
+   "name": "Kulob",
+   "state": "Khatlon",
+   "zip": "735360",
+   "streets": [
+    "Somoni Avenue",
+    "Lenin Street",
+    "Ismoil Somoni Street",
+    "Gagarin Street",
+    "Navoi Street",
+    "Pushkin Street",
+    "Rudaki Street",
+    "Frunze Street"
+   ]
+  },
+  {
+   "name": "Bokhtar",
+   "state": "Khatlon",
+   "zip": "735140",
+   "streets": [
+    "Somoni Avenue",
+    "Lenin Street",
+    "Ayni Street",
+    "Gagarin Street",
+    "Navoi Street",
+    "Rudaki Street",
+    "Pushkin Street",
+    "Vakhsh Street"
+   ]
+  },
+  {
+   "name": "Istaravshan",
+   "state": "Sughd",
+   "zip": "735600",
+   "streets": [
+    "Lenin Street",
+    "Somoni Avenue",
+    "Navoi Street",
+    "Gagarin Street",
+    "Rudaki Street",
+    "Pushkin Street",
+    "Ayni Street",
+    "Frunze Street"
+   ]
+  },
+  {
+   "name": "Khorog",
+   "state": "Gorno-Badakhshan",
+   "zip": "736000",
+   "streets": [
+    "Lenin Avenue",
+    "Somoni Avenue",
+    "Gagarin Street",
+    "Navoi Street",
+    "Rudaki Street",
+    "Pushkin Street",
+    "Ayni Street",
+    "Pamir Street"
+   ]
+  },
+  {
+   "name": "Vahdat",
+   "state": "Republican Subordination Districts",
+   "zip": "735400",
+   "streets": [
+    "Somoni Avenue",
+    "Lenin Street",
+    "Rudaki Street",
+    "Gagarin Street",
+    "Navoi Street",
+    "Pushkin Street",
+    "Ayni Street",
+    "Frunze Street"
+   ]
+  },
+  {
+   "name": "Konibodom",
+   "state": "Sughd",
+   "zip": "735600",
+   "streets": [
+    "Lenin Street",
+    "Somoni Avenue",
+    "Navoi Street",
+    "Gagarin Street",
+    "Rudaki Street",
+    "Pushkin Street",
+    "Ayni Street",
+    "Frunze Street"
+   ]
+  },
+  {
+   "name": "Isfara",
+   "state": "Sughd",
+   "zip": "735900",
+   "streets": [
+    "Lenin Street",
+    "Somoni Avenue",
+    "Navoi Street",
+    "Gagarin Street",
+    "Rudaki Street",
+    "Pushkin Street",
+    "Ayni Street",
+    "Frunze Street"
+   ]
+  }
+ ],
+ "zipFormat": "######"
+}
