@@ -160,6 +160,7 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
 <footer>
   <p>⚠️ <span data-i18n="footer_warn">本站生成的地址仅用于测试、演示等合法用途，不得用于欺诈、冒充、虚假注册等非法行为。</span></p>
   <p><span data-i18n="footer_note">真实数据国家：街道 / 城市 / 州 / 邮编 / 经纬度原样取自真实地址记录；模板国家：按当地格式合成，已在卡片上标注来源。</span></p>
+  <p id="statsLine"></p>
 </footer>
 <div id="toast"></div>
 
@@ -233,6 +234,14 @@ function placeName(key, cn, orig){
   if (!tr) return orig;
   return (tr === orig) ? tr : tr + " · " + orig;
 }
+async function loadStats(){
+  try {
+    const r = await fetch("/api/stats");
+    const d = await r.json();
+    const f = n => (n || 0).toLocaleString("en-US");
+    $("statsLine").textContent = t("stat_visits") + " " + f(d.visits) + " · " + t("stat_generations") + " " + f(d.generations) + " · " + t("stat_addresses") + " " + f(d.addresses);
+  } catch(e) {}
+}
 function rebuildCountryOptions(){
   if (!countries.length) return;
   const cur = countrySel.value;
@@ -285,6 +294,7 @@ async function applyLang(){
   if (currentResults.length) renderResults(currentResults);
   else if (lsGet(LS_RECENT).length === 0) resultsEl.innerHTML = '<p class="empty">' + esc(t("empty_pick")) + '</p>';
   renderSaved();
+  loadStats();
 }
 
 let toastTimer = null;
@@ -552,6 +562,7 @@ genBtn.addEventListener("click", async () => {
     currentResults = data.addresses || [];
     pushRecent(currentResults);
     renderResults(currentResults);
+    loadStats();
   } catch(e) {
     toast(t("toast_network"));
   } finally {

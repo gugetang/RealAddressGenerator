@@ -74,7 +74,10 @@
   "copy_city": "城市：",
   "copy_state": "州/省：",
   "copy_zip": "邮编：",
-  "copy_full": "完整地址："
+  "copy_full": "完整地址：",
+  "stat_visits": "访问",
+  "stat_generations": "生成",
+  "stat_addresses": "地址"
  },
  "de": {
   "age_years": "{n} Jahre",
@@ -151,7 +154,10 @@
   "toast_network": "Netzwerkfehler, bitte erneut versuchen",
   "toast_pick_country": "Bitte zuerst ein Land auswählen",
   "toast_saved": "Gespeichert",
-  "toast_unsaved": "Nicht mehr gespeichert"
+  "toast_unsaved": "Nicht mehr gespeichert",
+  "stat_visits": "Besuche",
+  "stat_generations": "Generierungen",
+  "stat_addresses": "Adressen"
  },
  "en": {
   "age_years": "{n} years old",
@@ -228,7 +234,10 @@
   "toast_network": "Network error, please try again",
   "toast_pick_country": "Please select a country first",
   "toast_saved": "Saved",
-  "toast_unsaved": "Removed from saved"
+  "toast_unsaved": "Removed from saved",
+  "stat_visits": "Visits",
+  "stat_generations": "Generations",
+  "stat_addresses": "Addresses"
  },
  "fr": {
   "age_years": "{n} ans",
@@ -305,7 +314,10 @@
   "toast_network": "Erreur réseau, veuillez réessayer",
   "toast_pick_country": "Veuillez d'abord choisir un pays",
   "toast_saved": "Enregistré",
-  "toast_unsaved": "Enregistrement retiré"
+  "toast_unsaved": "Enregistrement retiré",
+  "stat_visits": "Visites",
+  "stat_generations": "Générations",
+  "stat_addresses": "Adresses"
  },
  "ja": {
   "age_years": "{n}歳",
@@ -382,7 +394,10 @@
   "toast_network": "ネットワークエラー。もう一度お試しください",
   "toast_pick_country": "国を先に選択してください",
   "toast_saved": "保存しました",
-  "toast_unsaved": "保存を解除しました"
+  "toast_unsaved": "保存を解除しました",
+  "stat_visits": "アクセス",
+  "stat_generations": "生成",
+  "stat_addresses": "アドレス"
  },
  "ko": {
   "age_years": "{n}세",
@@ -459,7 +474,10 @@
   "toast_network": "네트워크 오류가 발생했습니다. 다시 시도하세요",
   "toast_pick_country": "국가를 먼저 선택하세요",
   "toast_saved": "저장됨",
-  "toast_unsaved": "저장이 취소됨"
+  "toast_unsaved": "저장이 취소됨",
+  "stat_visits": "방문",
+  "stat_generations": "생성",
+  "stat_addresses": "주소"
  },
  "ru": {
   "age_years": "{n} лет",
@@ -536,7 +554,10 @@
   "toast_network": "Ошибка сети, попробуйте ещё раз",
   "toast_pick_country": "Сначала выберите страну",
   "toast_saved": "Сохранено",
-  "toast_unsaved": "Сохранение отменено"
+  "toast_unsaved": "Сохранение отменено",
+  "stat_visits": "Посещения",
+  "stat_generations": "Генерации",
+  "stat_addresses": "Адреса"
  },
  "es": {
   "age_years": "{n} años",
@@ -613,7 +634,10 @@
   "toast_network": "Error de red, inténtelo de nuevo",
   "toast_pick_country": "Seleccione primero un país",
   "toast_saved": "Guardado",
-  "toast_unsaved": "Eliminado de guardados"
+  "toast_unsaved": "Eliminado de guardados",
+  "stat_visits": "Visitas",
+  "stat_generations": "Generaciones",
+  "stat_addresses": "Direcciones"
  },
  "it": {
   "age_years": "{n} anni",
@@ -690,7 +714,10 @@
   "toast_network": "Errore di rete, riprova",
   "toast_pick_country": "Seleziona prima un paese",
   "toast_saved": "Salvato",
-  "toast_unsaved": "Rimosso dai salvati"
+  "toast_unsaved": "Rimosso dai salvati",
+  "stat_visits": "Visite",
+  "stat_generations": "Generazioni",
+  "stat_addresses": "Indirizzi"
  },
  "pt": {
   "age_years": "{n} anos",
@@ -767,7 +794,10 @@
   "toast_network": "Erro de rede, tente novamente",
   "toast_pick_country": "Selecione primeiro um país",
   "toast_saved": "Guardado",
-  "toast_unsaved": "Removido dos guardados"
+  "toast_unsaved": "Removido dos guardados",
+  "stat_visits": "Visitas",
+  "stat_generations": "Gerações",
+  "stat_addresses": "Endereços"
  },
  "ar": {
   "age_years": "{n} سنة",
@@ -844,7 +874,10 @@
   "toast_network": "خطأ في الشبكة، يرجى إعادة المحاولة",
   "toast_pick_country": "يرجى اختيار دولة أولاً",
   "toast_saved": "تم الحفظ",
-  "toast_unsaved": "تم إلغاء الحفظ"
+  "toast_unsaved": "تم إلغاء الحفظ",
+  "stat_visits": "الزيارات",
+  "stat_generations": "التوليد",
+  "stat_addresses": "العناوين"
  },
  "nl": {
   "age_years": "{n} jaar",
@@ -921,7 +954,10 @@
   "toast_network": "Netwerkfout, probeer het opnieuw",
   "toast_pick_country": "Kies eerst een land",
   "toast_saved": "Opgeslagen",
-  "toast_unsaved": "Opslaan ongedaan gemaakt"
+  "toast_unsaved": "Opslaan ongedaan gemaakt",
+  "stat_visits": "Bezoeken",
+  "stat_generations": "Generaties",
+  "stat_addresses": "Adressen"
  },
  "sv": {
   "age_years": "{n} år",
@@ -998,7 +1034,10 @@
   "toast_network": "Nätverksfel, försök igen",
   "toast_pick_country": "Välj ett land först",
   "toast_saved": "Sparad",
-  "toast_unsaved": "Sparande ångrat"
+  "toast_unsaved": "Sparande ångrat",
+  "stat_visits": "Besök",
+  "stat_generations": "Genereringar",
+  "stat_addresses": "Adresser"
  },
  "id": {
   "age_years": "{n} tahun",
@@ -1075,7 +1114,10 @@
   "toast_network": "Kesalahan jaringan, silakan coba lagi",
   "toast_pick_country": "Pilih negara terlebih dahulu",
   "toast_saved": "Tersimpan",
-  "toast_unsaved": "Penyimpanan dibatalkan"
+  "toast_unsaved": "Penyimpanan dibatalkan",
+  "stat_visits": "Kunjungan",
+  "stat_generations": "Pembuatan",
+  "stat_addresses": "Alamat"
  },
  "th": {
   "age_years": "{n} ปี",
@@ -1152,7 +1194,10 @@
   "toast_network": "เกิดข้อผิดพลาดเครือข่าย กรุณาลองอีกครั้ง",
   "toast_pick_country": "กรุณาเลือกประเทศก่อน",
   "toast_saved": "บันทึกแล้ว",
-  "toast_unsaved": "ยกเลิกการบันทึกแล้ว"
+  "toast_unsaved": "ยกเลิกการบันทึกแล้ว",
+  "stat_visits": "การเข้าชม",
+  "stat_generations": "การสร้าง",
+  "stat_addresses": "ที่อยู่"
  },
  "vi": {
   "age_years": "{n} tuổi",
@@ -1229,7 +1274,10 @@
   "toast_network": "Lỗi mạng, vui lòng thử lại",
   "toast_pick_country": "Vui lòng chọn quốc gia trước",
   "toast_saved": "Đã lưu",
-  "toast_unsaved": "Đã bỏ lưu"
+  "toast_unsaved": "Đã bỏ lưu",
+  "stat_visits": "Lượt truy cập",
+  "stat_generations": "Lượt tạo",
+  "stat_addresses": "Địa chỉ"
  },
  "hi": {
   "age_years": "{n} वर्ष",
@@ -1306,7 +1354,10 @@
   "toast_network": "नेटवर्क त्रुटि, पुनः प्रयास करें",
   "toast_pick_country": "पहले देश चुनें",
   "toast_saved": "सहेजा गया",
-  "toast_unsaved": "सहेजना रद्द किया गया"
+  "toast_unsaved": "सहेजना रद्द किया गया",
+  "stat_visits": "विज़िट",
+  "stat_generations": "जनरेशन",
+  "stat_addresses": "पते"
  },
  "tr": {
   "age_years": "{n} yaşında",
@@ -1383,6 +1434,9 @@
   "toast_network": "Ağ hatası, lütfen tekrar deneyin",
   "toast_pick_country": "Önce ülke seçin",
   "toast_saved": "Kaydedildi",
-  "toast_unsaved": "Kaydetme iptal edildi"
+  "toast_unsaved": "Kaydetme iptal edildi",
+  "stat_visits": "Ziyaret",
+  "stat_generations": "Üretim",
+  "stat_addresses": "Adres"
  }
 }

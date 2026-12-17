@@ -8,6 +8,7 @@ import (
 	"math/rand"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -393,11 +394,81 @@ func genAgeDOB(ageMin, ageMax int) (int, string) {
 
 // ---- handlers ----
 
+
+// ---- 访问/生成计数 ----
+// 存在 /data/stats.json（compose 挂了 ./data 卷），容器重建、镜像更新都不丢。
+// /data 不可写时只记内存、不报错。
+type siteStats struct {
+	Visits      int64 `json:"visits"`      // 首页打开次数
+	Generations int64 `json:"generations"` // 调生成接口次数
+	Addresses   int64 `json:"addresses"`   // 累计生成地址条数
+}
+
+var (
+	statsMu sync.Mutex
+	stats   siteStats
+)
+
+func statsPath() string {
+	if p := os.Getenv("STATS_PATH"); p != "" {
+		return p
+	}
+	return "/data/stats.json"
+}
+
+func loadStats() {
+	b, err := os.ReadFile(statsPath())
+	if err != nil {
+		return
+	}
+	_ = json.Unmarshal(b, &stats)
+}
+
+func saveStatsLocked() {
+	b, err := json.Marshal(stats)
+	if err != nil {
+		return
+	}
+	if err := os.MkdirAll(filepath.Dir(statsPath()), 0755); err != nil {
+		log.Printf("WARN: save stats: %v", err)
+		return
+	}
+	tmp := statsPath() + ".tmp"
+	if err := os.WriteFile(tmp, b, 0644); err != nil {
+		log.Printf("WARN: save stats: %v", err)
+		return
+	}
+	if err := os.Rename(tmp, statsPath()); err != nil {
+		log.Printf("WARN: save stats: %v", err)
+	}
+}
+
+func bumpStats(visits, generations, addresses int64) {
+	statsMu.Lock()
+	defer statsMu.Unlock()
+	stats.Visits += visits
+	stats.Generations += generations
+	stats.Addresses += addresses
+	saveStatsLocked()
+}
+
+func handleStats(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	statsMu.Lock()
+	snap := stats
+	statsMu.Unlock()
+	writeJSON(w, http.StatusOK, snap)
+}
+
 func handleIndex(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.NotFound(w, r)
 		return
 	}
+	bumpStats(1, 0, 0)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 	w.Write(indexHTML)
@@ -673,6 +744,7 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 			})
 		}
 	}
+	bumpStats(0, 1, int64(len(out)))
 	writeJSON(w, http.StatusOK, map[string]any{"addresses": out})
 }
 
@@ -733,6 +805,7 @@ func main() {
 	if err := loadData(); err != nil {
 		log.Fatalf("load data: %v", err)
 	}
+	loadStats()
 	log.Printf("loaded %d countries (%d real, %d template), %d missing, GeoNames postcodes for %d template countries",
 		len(countries), len(realAddrs), len(templates), len(missing), len(postal))
 
@@ -744,6 +817,7 @@ func main() {
 	mux.HandleFunc("/api/health", handleHealth)
 	mux.HandleFunc("/api/ui-i18n", handleUiI18n)
 	mux.HandleFunc("/api/place-i18n", handlePlaceI18n)
+	mux.HandleFunc("/api/stats", handleStats)
 
 	port := os.Getenv("PORT")
 	if port == "" {
