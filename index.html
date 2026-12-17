@@ -185,7 +185,9 @@ function t(key, vars){
   if (vars) Object.keys(vars).forEach(k => { s = s.replace("{" + k + "}", vars[k]); });
   return s;
 }
-function genderText(g){
+function genderText(a){
+  const g = a.gender;
+  if (a.genderLang) return g; // 后端已按国家语言返回，老记录（无 genderLang）才按界面语言显示
   if (g === "男" || g === "male") return t("gender_male");
   if (g === "女" || g === "female") return t("gender_female");
   return g;
@@ -337,7 +339,7 @@ function copyTextOf(a){
   const ex = attachExtra(a);
   return [
     t("copy_name") + a.name,
-    t("copy_gender") + genderText(a.gender),
+    t("copy_gender") + genderText(a),
     t("copy_age") + t("age_years", {n: ex.age}),
     t("copy_dob") + ex.birthday,
     t("copy_phone") + a.phone,
@@ -371,7 +373,7 @@ function cardHTML(a, opts){
     '<span class="src' + (a.source === "real" ? " real" : "") + '">' + esc(a.source === "real" ? t("src_real") : t("src_template")) + '</span>' +
     '<div class="fields">' +
       fieldRow(t("field_name"), a.name) +
-      fieldRow(t("field_gender"), genderText(a.gender), false, true) +
+      fieldRow(t("field_gender"), genderText(a), false, true) +
       fieldRow(t("field_age"), t("age_years", {n: ex.age})) +
       fieldRow(t("field_dob"), ex.birthday) +
       fieldRow(t("field_phone"), a.phone) +

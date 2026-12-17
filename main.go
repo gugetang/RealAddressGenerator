@@ -287,8 +287,42 @@ func genPhone(code, pattern string) string {
 	return code + " " + strings.Join(groups, "-")
 }
 
+// genderWords: gender label in the country's own language, by name-pool group.
+// "other" (PH/MM/MN/LK/BT) has no single language; falls back to English.
+var genderWords = map[string][2]string{
+	"zh": {"男", "女"},
+	"en": {"Male", "Female"},
+	"ja": {"男", "女"},
+	"ko": {"남", "여"},
+	"ru": {"Мужской", "Женский"},
+	"fr": {"Homme", "Femme"},
+	"de": {"Männlich", "Weiblich"},
+	"es": {"Hombre", "Mujer"},
+	"it": {"Uomo", "Donna"},
+	"pt": {"Homem", "Mulher"},
+	"ar": {"ذكر", "أنثى"},
+	"nl": {"Man", "Vrouw"},
+	"sv": {"Man", "Kvinna"},
+	"vi": {"Nam", "Nữ"},
+	"th": {"ชาย", "หญิง"},
+	"id": {"Laki-laki", "Perempuan"},
+	"hi": {"पुरुष", "महिला"},
+	"tr": {"Erkek", "Kadın"},
+}
+
+func genderWord(group string, female bool) string {
+	w, ok := genderWords[group]
+	if !ok {
+		w = genderWords["en"]
+	}
+	if female {
+		return w[1]
+	}
+	return w[0]
+}
+
 // genName: first name from the pool matching genderSel ("male"/"female"/"any"),
-// last name; returns name and gender ("男"/"女").
+// last name; returns name and gender (gender word in the country's own language).
 func genName(group, genderSel string) (name, gender string) {
 	ns, ok := namesByGroup[group]
 	if !ok || len(ns.Last) == 0 {
@@ -316,14 +350,8 @@ func genName(group, genderSel string) (name, gender string) {
 			pool = ns.F
 		}
 	}
-	var first string
-	if female {
-		first = pick(pool)
-		gender = "女"
-	} else {
-		first = pick(pool)
-		gender = "男"
-	}
+	first := pick(pool)
+	gender = genderWord(group, female)
 	// Chinese / Japanese / Korean names: surname first.
 	if group == "zh" || group == "ja" || group == "ko" {
 		name = pick(ns.Last) + first
@@ -478,8 +506,9 @@ func handleCities(w http.ResponseWriter, r *http.Request) {
 }
 
 type addressOut struct {
-	Name        string  `json:"name"`
-	Gender      string  `json:"gender"`
+	Name       string  `json:"name"`
+	Gender     string  `json:"gender"`
+	GenderLang string  `json:"genderLang,omitempty"`
 	Age         int     `json:"age"`
 	Dob         string  `json:"dob"`
 	Phone       string  `json:"phone"`
@@ -590,7 +619,7 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 				full = rec.Number + " " + full
 			}
 			out = append(out, addressOut{
-				Name: name, Gender: gender, Age: age, Dob: dob, Phone: genPhone(c.PhoneCode, c.PhonePattern),
+				Name: name, Gender: gender, GenderLang: c.Names, Age: age, Dob: dob, Phone: genPhone(c.PhoneCode, c.PhonePattern),
 				Street: rec.Street, Number: rec.Number, City: rec.City, CityCn: cnOf(cityCn, code, rec.City),
 				State: rec.State, StateName: rec.StateName, StateCn: cnOf(stateCn, code, rec.StateName), StateEn: cnOf(stateEn, code, rec.StateName), Zip: rec.Zip,
 				FullAddress: full, Lat: rec.Lat, Lng: rec.Lng, Source: "real",
@@ -637,7 +666,7 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 			full := number + " " + street + ", " + ct.Name + ", " + stateZip + ", " + c.NameEn
 			full = strings.ReplaceAll(full, "  ", " ")
 			out = append(out, addressOut{
-				Name: name, Gender: gender, Age: age, Dob: dob, Phone: genPhone(c.PhoneCode, c.PhonePattern),
+				Name: name, Gender: gender, GenderLang: c.Names, Age: age, Dob: dob, Phone: genPhone(c.PhoneCode, c.PhonePattern),
 				Street: street, Number: number, City: ct.Name, CityCn: cnOf(cityCn, code, ct.Name),
 				State: ct.State, StateName: ct.State, StateCn: cnOf(stateCn, code, ct.State), StateEn: cnOf(stateEn, code, ct.State), Zip: zip,
 				FullAddress: strings.TrimSpace(full), Lat: 0, Lng: 0, Source: "template",
