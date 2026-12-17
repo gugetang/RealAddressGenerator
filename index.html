@@ -344,8 +344,8 @@ function copyTextOf(a){
     t("copy_dob") + ex.birthday,
     t("copy_phone") + a.phone,
     t("copy_street") + (a.number ? a.number + " " : "") + a.street,
-    t("copy_city") + bi(a.cityCn, a.city),
-    t("copy_state") + bi(a.stateCn, a.stateEn || a.stateName || a.state),
+    t("copy_city") + a.city,
+    t("copy_state") + (a.stateName || a.state),
     t("copy_zip") + (a.zip || "—"),
     t("copy_full") + a.fullAddress
   ].join("\n");
@@ -378,8 +378,8 @@ function cardHTML(a, opts){
       fieldRow(t("field_dob"), ex.birthday) +
       fieldRow(t("field_phone"), a.phone) +
       fieldRow(t("field_street"), (a.number ? a.number + " " : "") + a.street) +
-      fieldRow(t("field_city"), bi(a.cityCn, a.city)) +
-      fieldRow(t("field_state"), bi(a.stateCn, a.stateEn || a.stateName || a.state)) +
+      fieldRow(t("field_city"), a.city) +
+      fieldRow(t("field_state"), a.stateName || a.state) +
       fieldRow(t("field_zip"), a.zip || "—") +
       fieldRow(t("field_full"), a.fullAddress, true) +
     '</div>' +
