@@ -519,8 +519,8 @@ func handleGenerate(w http.ResponseWriter, r *http.Request) {
 	ageMin, ageMax := 18, 65
 	if s := q.Get("ageMin"); s != "" {
 		n, err := strconv.Atoi(s)
-		if err != nil || n < 0 || n > 120 {
-			writeErr(w, http.StatusBadRequest, "ageMin must be 0..120")
+		if err != nil || n < 18 || n > 120 {
+			writeErr(w, http.StatusBadRequest, "ageMin must be 18..120")
 			return
 		}
 		ageMin = n

@@ -23,6 +23,9 @@ select,input[type=text],input[type=number]{width:100%;padding:11px 12px;font-siz
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 select:disabled{color:#9ca3af;background-color:#f3f4f6}
 optgroup{font-weight:700}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:11px 0;font-size:16px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);cursor:pointer}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .row{display:flex;gap:12px;align-items:flex-end}
 .row>div{flex:1}
 .switch-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:15px}
@@ -123,16 +126,16 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
 
     <div class="row">
       <div>
-        <label for="gender">性别</label>
-        <select id="gender">
-          <option value="any">随机</option>
-          <option value="male">男</option>
-          <option value="female">女</option>
-        </select>
+        <label>性别</label>
+        <div class="seg" id="genderSeg">
+          <button type="button" data-v="any" class="on">随机</button>
+          <button type="button" data-v="male">男</button>
+          <button type="button" data-v="female">女</button>
+        </div>
       </div>
       <div>
         <label for="ageMin">最小年龄</label>
-        <input type="number" id="ageMin" value="18" min="0" max="120">
+        <input type="number" id="ageMin" value="18" min="18" max="120">
       </div>
       <div>
         <label for="ageMax">最大年龄</label>
@@ -412,6 +415,7 @@ async function loadCities(){
 
 countrySel.addEventListener("change", onCountryChange);
 stateSel.addEventListener("change", loadCities);
+document.querySelectorAll("#genderSeg button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("#genderSeg button").forEach(x => x.classList.remove("on")); b.classList.add("on"); }));
 
 // ---------- generate ----------
 let currentResults = [];
@@ -422,9 +426,10 @@ genBtn.addEventListener("click", async () => {
   const city = citySel.value;
   const count = $("count").value;
   const requireNumber = $("requireNumber").checked ? "1" : "0";
-  const gender = $("gender").value;
+  const gender = document.querySelector("#genderSeg button.on").dataset.v;
   const ageMin = $("ageMin").value;
   const ageMax = $("ageMax").value;
+  if (ageMin !== "" && +ageMin < 18) { toast("最小年龄不能小于18"); return; }
   if (ageMin !== "" && ageMax !== "" && +ageMin > +ageMax) { toast("最小年龄不能大于最大年龄"); return; }
   genBtn.disabled = true;
   genBtn.textContent = "生成中…";
