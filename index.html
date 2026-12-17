@@ -214,6 +214,25 @@ async function loadUiI18n(){
   sel.value = uiLang;
   sel.addEventListener("change", () => { uiLang = sel.value; localStorage.setItem(LS_LANG, uiLang); applyLang(); });
 }
+let placeI18n = {};
+let placeLoadToken = 0;
+async function loadPlaceI18n(lang){
+  if (lang === "zh") { placeI18n = {}; return; }
+  const my = ++placeLoadToken;
+  try {
+    const r = await fetch("/api/place-i18n?lang=" + encodeURIComponent(lang));
+    const d = await r.json();
+    if (my !== placeLoadToken) return;
+    placeI18n = d || {};
+  } catch(e) { if (my === placeLoadToken) placeI18n = {}; }
+}
+// 地名跟界面语言：非中文界面显示“译名 · 原文”，中文界面保持“中文 · 原文”。
+function placeName(key, cn, orig){
+  if (uiLang === "zh") return bi(cn, orig);
+  const tr = placeI18n[key];
+  if (!tr) return orig;
+  return (tr === orig) ? tr : tr + " · " + orig;
+}
 function rebuildCountryOptions(){
   if (!countries.length) return;
   const cur = countrySel.value;
@@ -222,8 +241,8 @@ function rebuildCountryOptions(){
   let html = '<option value="">' + esc(t("opt_pick_country")) + '</option>';
   Object.keys(groups).forEach(region => {
     const regionEn = groups[region][0].regionEn || "";
-    html += '<optgroup label="' + esc(bi(region, regionEn)) + '">';
-    groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(c.nameCn) + ' · ' + esc(c.nameEn) + '</option>'; });
+    html += '<optgroup label="' + esc(placeName("region:" + regionEn, region, regionEn)) + '">';
+    groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(placeName("country:" + c.code, c.nameCn, c.nameEn)) + '</option>'; });
     html += '</optgroup>';
   });
   countrySel.innerHTML = html;
@@ -234,7 +253,7 @@ function rebuildStateOptions(){
   if (c && c.hasStates && c.states && c.states.length) {
     stateWrap.style.display = "";
     const cur = stateSel.value;
-    stateSel.innerHTML = '<option value="">' + esc(t("opt_all")) + '</option>' + c.states.map(s => '<option value="' + esc(s.name) + '">' + esc(bi(s.nameCn, s.nameEn || s.name)) + '</option>').join("");
+    stateSel.innerHTML = '<option value="">' + esc(t("opt_all")) + '</option>' + c.states.map(s => '<option value="' + esc(s.name) + '">' + esc(placeName("state:" + c.code + "|" + s.name, s.nameCn, s.nameEn || s.name)) + '</option>').join("");
     stateSel.value = cur;
   } else {
     stateWrap.style.display = "none";
@@ -243,11 +262,12 @@ function rebuildStateOptions(){
 }
 function rebuildCityOptions(){
   const cur = citySel.value;
-  citySel.innerHTML = '<option value="">' + esc(t("opt_all")) + '</option>' + lastCities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(bi(ct.nameCn, ct.name)) + '</option>').join("");
+  citySel.innerHTML = '<option value="">' + esc(t("opt_all")) + '</option>' + lastCities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(placeName("city:" + countrySel.value + "|" + ct.name, ct.nameCn, ct.name)) + '</option>').join("");
   citySel.disabled = false;
   citySel.value = cur;
 }
-function applyLang(){
+async function applyLang(){
+  await loadPlaceI18n(uiLang);
   document.documentElement.lang = uiLang;
   document.title = t("title");
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });

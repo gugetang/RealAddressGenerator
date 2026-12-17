@@ -684,6 +684,42 @@ func handleHealth(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 }
 
+
+// /api/place-i18n?lang=xx：返回该界面语言的地名译表（country:/region:/state:/city: 键）。
+// zh 不走这里（前端直接用中英双语）；lang 只允许两位小写字母，防止路径穿越。
+var placeI18nCache sync.Map // lang -> []byte
+
+func handlePlaceI18n(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	lang := r.URL.Query().Get("lang")
+	if len(lang) != 2 {
+		writeErr(w, http.StatusBadRequest, "bad lang")
+		return
+	}
+	for _, c := range lang {
+		if c < 'a' || c > 'z' {
+			writeErr(w, http.StatusBadRequest, "bad lang")
+			return
+		}
+	}
+	if b, ok := placeI18nCache.Load(lang); ok {
+		w.Header().Set("Content-Type", "application/json; charset=utf-8")
+		w.Write(b.([]byte))
+		return
+	}
+	b, err := dataFS.ReadFile("data/place-i18n/" + lang + ".json")
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "unknown lang")
+		return
+	}
+	placeI18nCache.Store(lang, b)
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Write(b)
+}
+
 func handleUiI18n(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
@@ -707,6 +743,7 @@ func main() {
 	mux.HandleFunc("/api/generate", handleGenerate)
 	mux.HandleFunc("/api/health", handleHealth)
 	mux.HandleFunc("/api/ui-i18n", handleUiI18n)
+	mux.HandleFunc("/api/place-i18n", handlePlaceI18n)
 
 	port := os.Getenv("PORT")
 	if port == "" {
