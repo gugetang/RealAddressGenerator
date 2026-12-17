@@ -55,6 +55,8 @@ button.ghost{padding:7px 12px;font-size:13px;background:#fff;color:var(--muted);
 .field .v.full{font-weight:600}
 .field .copy{flex:none;align-self:center;display:flex;align-items:center;padding:5px 6px;color:var(--muted);background:transparent;border:1px solid var(--border);border-radius:6px;cursor:pointer}
 .field .copy svg{display:block}
+.field .fi{flex:none;display:flex;align-items:center;padding-top:1px}
+.field .fi svg{display:block}
 .field .copy.done{border-color:#16a34a}
 .field .copy:active{color:var(--accent);border-color:var(--accent)}
 .field.nocopy{cursor:default}
@@ -77,6 +79,10 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
 #visitorPop{position:fixed;left:16px;bottom:16px;z-index:50;max-width:290px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:12px 14px;font-size:13px;line-height:1.7;text-align:left;color:var(--text)}
 #visitorPop .vp-close{position:absolute;top:4px;right:10px;border:0;background:none;font-size:17px;line-height:1;cursor:pointer;color:var(--muted);padding:4px}
 #visitorPop .vp-title{font-weight:700;padding-right:20px}
+#visitorPop #vpOs,#visitorPop #vpBrowser,#visitorPop #vpIp,#visitorPop #vpIsp,#visitorPop #vpDate,#visitorPop #vpVisits,#visitorPop #vpGenerations{display:flex;align-items:center;gap:8px}
+#visitorPop #vpVisits{border-top:1px solid var(--border);margin-top:8px;padding-top:8px}
+#visitorPop .vp-ic{flex:none;display:flex}
+#visitorPop .vp-ic svg{display:block}
 #toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:#1f2937;color:#fff;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-color-scheme:dark){
@@ -163,7 +169,6 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
 <footer>
   <p>⚠️ <span data-i18n="footer_warn">本站生成的地址仅用于测试、演示等合法用途，不得用于欺诈、冒充、虚假注册等非法行为。</span></p>
   <p><span data-i18n="footer_note">真实数据国家：街道 / 城市 / 州 / 邮编 / 经纬度原样取自真实地址记录；模板国家：按当地格式合成，已在卡片上标注来源。</span></p>
-  <p id="statsLine"></p>
 </footer>
 <div id="visitorPop" style="display:none">
   <button class="vp-close" id="vpClose" aria-label="关闭">×</button>
@@ -173,6 +178,8 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
   <div id="vpIp"></div>
   <div id="vpIsp"></div>
   <div id="vpDate"></div>
+  <div id="vpVisits" style="display:none"></div>
+  <div id="vpGenerations" style="display:none"></div>
 </div>
 <div id="toast"></div>
 
@@ -193,6 +200,34 @@ let ui = {};
 let uiLang = "zh";
 const COPY_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 const CHECK_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const FI = (c, p) => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+const IC_NAME = FI('#2563eb', '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>');
+const IC_GENDER = FI('#9333ea', '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>');
+const IC_AGE = FI('#ea580c', '<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>');
+const IC_DOB = FI('#dc2626', '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>');
+const IC_PHONE = FI('#16a34a', '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>');
+const IC_STREET = FI('#b45309', '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>');
+const IC_CITY = FI('#e11d48', '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>');
+const IC_STATE = FI('#0d9488', '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>');
+const IC_ZIP = FI('#d97706', '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>');
+const IC_FULL = FI('#4f46e5', '<polygon points="3 11 22 2 13 21 11 13 3 11"/>');
+const IC_EMAIL = FI('#0284c7', '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>');
+const IC_BIRTHDAY = FI('#db2777', '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>');
+const IC_GLOBE = FI('#0284c7', '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>');
+const IC_SHIELD = FI('#d97706', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>');
+const IC_CLOCK = FI('#9333ea', '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>');
+const IC_EYE = FI('#2563eb', '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>');
+const IC_FILE = FI('#16a34a', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>');
+const IC_PHONE_DEV = '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>';
+const IC_MONITOR = '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>';
+function osIcon(os){
+  if (os === "Android") return FI('#16a34a', IC_PHONE_DEV);
+  if (os === "iOS") return FI('#2563eb', IC_PHONE_DEV);
+  if (os === "Windows") return FI('#2563eb', IC_MONITOR);
+  if (os === "macOS") return FI('#6b7280', IC_MONITOR);
+  if (os === "Linux") return FI('#ea580c', IC_MONITOR);
+  return "";
+}
 function t(key, vars){
   let s = (ui[uiLang] && ui[uiLang][key]) || (ui.zh && ui.zh[key]) || key;
   if (vars) Object.keys(vars).forEach(k => { s = s.replace("{" + k + "}", vars[k]); });
@@ -251,7 +286,8 @@ async function loadStats(){
     const r = await fetch("/api/stats");
     const d = await r.json();
     const f = n => (n || 0).toLocaleString("en-US");
-    $("statsLine").textContent = t("stat_visits") + " " + f(d.visits) + " · " + t("stat_generations") + " " + f(d.generations) + " · " + t("stat_addresses") + " " + f(d.addresses);
+    setVpLine("vpVisits", t("stat_visits") + " " + f(d.visits), IC_EYE);
+    setVpLine("vpGenerations", t("stat_generations") + " " + f(d.generations), IC_FILE);
   } catch(e) {}
 }
 function detectOS(ua){
@@ -271,23 +307,25 @@ function detectBrowser(ua){
   if (/Safari\//i.test(ua)) return "Safari";
   return "";
 }
-function setVpLine(id, text){
+function setVpLine(id, text, icon){
   const el = $(id);
-  el.textContent = text || "";
-  el.style.display = text ? "" : "none";
+  if (!text) { el.style.display = "none"; el.innerHTML = ""; return; }
+  el.innerHTML = '<span class="vp-ic">' + (icon || "") + '</span><span>' + esc(text) + '</span>';
+  el.style.display = "";
 }
 async function loadVisitor(){
   let v = null;
   try { const r = await fetch("/api/visitor"); v = await r.json(); } catch(e) {}
   const place = v && v.city ? (v.city === v.region ? v.city : v.city + ", " + v.region) : (v && v.country ? v.country : "");
   $("vpTitle").textContent = place ? "欢迎来自 " + place + " 的朋友！" : "欢迎访问本站！";
-  setVpLine("vpOs", detectOS(navigator.userAgent));
+  const osName = detectOS(navigator.userAgent);
+  setVpLine("vpOs", osName, osIcon(osName));
   const br = detectBrowser(navigator.userAgent);
-  setVpLine("vpBrowser", br ? br + " 浏览器" : "");
-  setVpLine("vpIp", v ? v.ip : "");
-  setVpLine("vpIsp", v ? v.isp : "");
+  setVpLine("vpBrowser", br ? br + " 浏览器" : "", IC_GLOBE);
+  setVpLine("vpIp", v ? v.ip : "", IC_CITY);
+  setVpLine("vpIsp", v ? v.isp : "", IC_SHIELD);
   const d = new Date();
-  setVpLine("vpDate", d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日");
+  setVpLine("vpDate", d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日", IC_CLOCK);
   $("visitorPop").style.display = "";
 }
 $("vpClose").addEventListener("click", () => { $("visitorPop").style.display = "none"; });
@@ -432,9 +470,9 @@ function copyTextOf(a){
 }
 
 // ---------- rendering ----------
-function fieldRow(k, v, full, noCopy){
-  if (noCopy) return '<div class="field nocopy"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span></div>';
-  return '<div class="field" data-copy="' + esc(v) + '"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span><button type="button" class="copy" aria-label="' + esc(t("copy_btn")) + '">' + COPY_ICON + '</button></div>';
+function fieldRow(icon, k, v, full, noCopy){
+  if (noCopy) return '<div class="field nocopy"><span class="fi">' + icon + '</span><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span></div>';
+  return '<div class="field" data-copy="' + esc(v) + '"><span class="fi">' + icon + '</span><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span><button type="button" class="copy" aria-label="' + esc(t("copy_btn")) + '">' + COPY_ICON + '</button></div>';
 }
 function esc(s){
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -452,21 +490,21 @@ function cardHTML(a, opts){
   return '<div class="card result">' +
     '<span class="src' + (a.source === "real" ? " real" : "") + '">' + esc(a.source === "real" ? t("src_real") : t("src_template")) + '</span>' +
     '<div class="fields">' +
-      fieldRow(t("field_name"), a.name) +
-      fieldRow(t("field_gender"), genderText(a), false, true) +
-      fieldRow(t("field_age"), t("age_years", {n: ex.age})) +
-      fieldRow(t("field_dob"), ex.birthday) +
-      fieldRow(t("field_phone"), a.phone) +
-      fieldRow(t("field_street"), (a.number ? a.number + " " : "") + a.street) +
-      fieldRow(t("field_city"), a.city) +
-      fieldRow(t("field_state"), a.stateName || a.state) +
-      fieldRow(t("field_zip"), a.zip || "—") +
-      fieldRow(t("field_full"), a.fullAddress, true) +
+      fieldRow(IC_NAME, t("field_name"), a.name) +
+      fieldRow(IC_GENDER, t("field_gender"), genderText(a), false, true) +
+      fieldRow(IC_AGE, t("field_age"), t("age_years", {n: ex.age})) +
+      fieldRow(IC_DOB, t("field_dob"), ex.birthday) +
+      fieldRow(IC_PHONE, t("field_phone"), a.phone) +
+      fieldRow(IC_STREET, t("field_street"), (a.number ? a.number + " " : "") + a.street) +
+      fieldRow(IC_CITY, t("field_city"), a.city) +
+      fieldRow(IC_STATE, t("field_state"), a.stateName || a.state) +
+      fieldRow(IC_ZIP, t("field_zip"), a.zip || "—") +
+      fieldRow(IC_FULL, t("field_full"), a.fullAddress, true) +
     '</div>' +
     '<p class="copy-hint">' + esc(t("copy_hint")) + '</p>' +
     '<details open><summary>' + esc(t("extra_title")) + '</summary><div class="extra fields">' +
-      fieldRow(t("field_email"), ex.email) +
-      fieldRow(t("field_birthday"), ex.birthday + ageParen()[0] + t("age_years", {n: ex.age}) + ageParen()[1]) +
+      fieldRow(IC_EMAIL, t("field_email"), ex.email) +
+      fieldRow(IC_BIRTHDAY, t("field_birthday"), ex.birthday + ageParen()[0] + t("age_years", {n: ex.age}) + ageParen()[1]) +
     '</div></details>' +
     '<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer" src="' + esc(mapsUrl) + '" title="' + esc(t("map_title")) + '"></iframe>' +
     '<a class="map-link" href="' + esc(openUrl) + '" target="_blank" rel="noopener">' + esc(t("map_open")) + '</a></div>' +
