@@ -1,11 +1,13 @@
 package main
 
 import (
+	"context"
 	"embed"
 	"encoding/json"
 	"fmt"
 	"log"
 	"math/rand"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -463,6 +465,97 @@ func handleStats(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, snap)
 }
 
+
+// ---- 来访者信息 ----
+// 反代已传 X-Forwarded-For（dzsc vhost 有 proxy_set_header），取第一个即真实 IP。
+// 归属地查 ipwho.is（免费、无需 key），按 IP 缓存 24 小时；查不到只返回 IP。
+type visitorGeo struct {
+	IP      string `json:"ip"`
+	City    string `json:"city"`
+	Region  string `json:"region"`
+	Country string `json:"country"`
+	ISP     string `json:"isp"`
+}
+
+var (
+	geoMu    sync.Mutex
+	geoCache = map[string]struct {
+		geo visitorGeo
+		at  time.Time
+	}{}
+)
+
+func clientIP(r *http.Request) string {
+	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+		for _, p := range strings.Split(xff, ",") {
+			if ip := strings.TrimSpace(p); ip != "" {
+				return ip
+			}
+		}
+	}
+	if rip := strings.TrimSpace(r.Header.Get("X-Real-IP")); rip != "" {
+		return rip
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err == nil {
+		return host
+	}
+	return r.RemoteAddr
+}
+
+func lookupGeo(ip string) visitorGeo {
+	geo := visitorGeo{IP: ip}
+	pip := net.ParseIP(ip)
+	if pip == nil || pip.IsPrivate() || pip.IsLoopback() || !pip.IsGlobalUnicast() {
+		return geo
+	}
+	geoMu.Lock()
+	if e, ok := geoCache[ip]; ok && time.Since(e.at) < 24*time.Hour {
+		geoMu.Unlock()
+		return e.geo
+	}
+	geoMu.Unlock()
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "https://ipwho.is/"+ip, nil)
+	if err != nil {
+		return geo
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return geo
+	}
+	defer resp.Body.Close()
+	var d struct {
+		Success bool   `json:"success"`
+		City    string `json:"city"`
+		Region  string `json:"region"`
+		Country string `json:"country"`
+		Conn    struct {
+			ISP string `json:"isp"`
+		} `json:"connection"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&d); err != nil || !d.Success {
+		return geo
+	}
+	geo.City, geo.Region, geo.Country, geo.ISP = d.City, d.Region, d.Country, d.Conn.ISP
+	geoMu.Lock()
+	geoCache[ip] = struct {
+		geo visitorGeo
+		at  time.Time
+	}{geo: geo, at: time.Now()}
+	geoMu.Unlock()
+	return geo
+}
+
+func handleVisitor(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	writeJSON(w, http.StatusOK, lookupGeo(clientIP(r)))
+}
+
 func handleIndex(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.NotFound(w, r)
@@ -818,6 +911,7 @@ func main() {
 	mux.HandleFunc("/api/ui-i18n", handleUiI18n)
 	mux.HandleFunc("/api/place-i18n", handlePlaceI18n)
 	mux.HandleFunc("/api/stats", handleStats)
+	mux.HandleFunc("/api/visitor", handleVisitor)
 
 	port := os.Getenv("PORT")
 	if port == "" {

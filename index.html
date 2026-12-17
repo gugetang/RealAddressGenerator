@@ -74,6 +74,9 @@ details[open ] summary::after{content:" ▴"}
 .saved-item{position:relative}
 .saved-item .del{position:absolute;top:12px;right:12px;padding:4px 10px;font-size:12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:#ef4444;cursor:pointer}
 footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-size:12px;color:var(--muted);line-height:1.8}
+#visitorPop{position:fixed;left:16px;bottom:16px;z-index:50;max-width:290px;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:12px 14px;font-size:13px;line-height:1.7;text-align:left;color:var(--text)}
+#visitorPop .vp-close{position:absolute;top:4px;right:10px;border:0;background:none;font-size:17px;line-height:1;cursor:pointer;color:var(--muted);padding:4px}
+#visitorPop .vp-title{font-weight:700;padding-right:20px}
 #toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:#1f2937;color:#fff;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-color-scheme:dark){
@@ -162,6 +165,15 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
   <p><span data-i18n="footer_note">真实数据国家：街道 / 城市 / 州 / 邮编 / 经纬度原样取自真实地址记录；模板国家：按当地格式合成，已在卡片上标注来源。</span></p>
   <p id="statsLine"></p>
 </footer>
+<div id="visitorPop" style="display:none">
+  <button class="vp-close" id="vpClose" aria-label="关闭">×</button>
+  <div class="vp-title" id="vpTitle"></div>
+  <div id="vpOs"></div>
+  <div id="vpBrowser"></div>
+  <div id="vpIp"></div>
+  <div id="vpIsp"></div>
+  <div id="vpDate"></div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -242,6 +254,43 @@ async function loadStats(){
     $("statsLine").textContent = t("stat_visits") + " " + f(d.visits) + " · " + t("stat_generations") + " " + f(d.generations) + " · " + t("stat_addresses") + " " + f(d.addresses);
   } catch(e) {}
 }
+function detectOS(ua){
+  if (/Android/i.test(ua)) return "Android";
+  if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+  if (/Windows NT/i.test(ua)) return "Windows";
+  if (/Mac OS X/i.test(ua)) return "macOS";
+  if (/Linux/i.test(ua)) return "Linux";
+  return "";
+}
+function detectBrowser(ua){
+  if (/MicroMessenger/i.test(ua)) return "微信";
+  if (/Edg\//i.test(ua)) return "Edge";
+  if (/OPR\/|Opera/i.test(ua)) return "Opera";
+  if (/Chrome\//i.test(ua)) return "Chrome";
+  if (/Firefox\//i.test(ua)) return "Firefox";
+  if (/Safari\//i.test(ua)) return "Safari";
+  return "";
+}
+function setVpLine(id, text){
+  const el = $(id);
+  el.textContent = text || "";
+  el.style.display = text ? "" : "none";
+}
+async function loadVisitor(){
+  let v = null;
+  try { const r = await fetch("/api/visitor"); v = await r.json(); } catch(e) {}
+  const place = v && v.city ? (v.city === v.region ? v.city : v.city + ", " + v.region) : (v && v.country ? v.country : "");
+  $("vpTitle").textContent = place ? "欢迎来自 " + place + " 的朋友！" : "欢迎访问本站！";
+  setVpLine("vpOs", detectOS(navigator.userAgent));
+  const br = detectBrowser(navigator.userAgent);
+  setVpLine("vpBrowser", br ? br + " 浏览器" : "");
+  setVpLine("vpIp", v ? v.ip : "");
+  setVpLine("vpIsp", v ? v.isp : "");
+  const d = new Date();
+  setVpLine("vpDate", d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日");
+  $("visitorPop").style.display = "";
+}
+$("vpClose").addEventListener("click", () => { $("visitorPop").style.display = "none"; });
 function rebuildCountryOptions(){
   if (!countries.length) return;
   const cur = countrySel.value;
@@ -295,6 +344,7 @@ async function applyLang(){
   else if (lsGet(LS_RECENT).length === 0) resultsEl.innerHTML = '<p class="empty">' + esc(t("empty_pick")) + '</p>';
   renderSaved();
   loadStats();
+  loadVisitor();
 }
 
 let toastTimer = null;
