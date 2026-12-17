@@ -134,7 +134,7 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
         </div>
       </div>
       <div>
-        <label for="ageMin">最小年龄</label>
+        <label for="ageMin">最小年龄（最小18岁）</label>
         <input type="number" id="ageMin" value="18" min="18" max="120">
       </div>
       <div>
@@ -242,7 +242,7 @@ function copyTextOf(a){
     "电话：" + a.phone,
     "街道：" + (a.number ? a.number + " " : "") + a.street,
     "城市：" + bi(a.cityCn, a.city),
-    "州/省：" + bi(a.stateCn, a.stateName || a.state),
+    "州/省：" + bi(a.stateCn, a.stateEn || a.stateName || a.state),
     "邮编：" + (a.zip || "—"),
     "完整地址：" + a.fullAddress
   ].join("\n");
@@ -276,7 +276,7 @@ function cardHTML(a, opts){
       fieldRow("电话", a.phone) +
       fieldRow("街道", (a.number ? a.number + " " : "") + a.street) +
       fieldRow("城市", bi(a.cityCn, a.city)) +
-      fieldRow("州/省", bi(a.stateCn, a.stateName || a.state)) +
+      fieldRow("州/省", bi(a.stateCn, a.stateEn || a.stateName || a.state)) +
       fieldRow("邮编", a.zip || "—") +
       fieldRow("完整地址", a.fullAddress, true) +
     '</div>' +
@@ -390,7 +390,7 @@ async function onCountryChange(){
   if (!c) { stateWrap.style.display = "none"; citySel.innerHTML = '<option value="">请先选择国家</option>'; return; }
   if (c.hasStates && c.states && c.states.length) {
     stateWrap.style.display = "";
-    stateSel.innerHTML = '<option value="">全部</option>' + c.states.map(s => '<option value="' + esc(s.name) + '">' + esc(bi(s.nameCn, s.name)) + '</option>').join("");
+    stateSel.innerHTML = '<option value="">全部</option>' + c.states.map(s => '<option value="' + esc(s.name) + '">' + esc(bi(s.nameCn, s.nameEn || s.name)) + '</option>').join("");
   } else {
     stateWrap.style.display = "none";
     stateSel.innerHTML = '<option value="">全部</option>';
