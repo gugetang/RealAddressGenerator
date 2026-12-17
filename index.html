@@ -368,7 +368,6 @@ async function loadCountries(){
   let html = '<option value="">请选择国家 / 地区</option>';
   const regions = Object.keys(groups);
   regions.forEach((region, i) => {
-    if (i > 0) html += '<option disabled>' + "─".repeat(48) + '</option>'; // 洲之间的分隔线
     const regionEn = groups[region][0].regionEn || "";
     html += '<optgroup label="' + esc(bi(region, regionEn)) + '">';
     groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(c.nameCn) + ' · ' + esc(c.nameEn) + '</option>'; });
