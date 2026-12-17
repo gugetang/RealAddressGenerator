@@ -26,6 +26,9 @@ var namesJSON []byte
 //go:embed data/i18n.json
 var i18nJSON []byte
 
+//go:embed data/ui-i18n.json
+var uiI18nJSON []byte
+
 //go:embed data
 var dataFS embed.FS
 
@@ -652,6 +655,15 @@ func handleHealth(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
 }
 
+func handleUiI18n(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Write(uiI18nJSON)
+}
+
 func main() {
 	if err := loadData(); err != nil {
 		log.Fatalf("load data: %v", err)
@@ -665,6 +677,7 @@ func main() {
 	mux.HandleFunc("/api/cities", handleCities)
 	mux.HandleFunc("/api/generate", handleGenerate)
 	mux.HandleFunc("/api/health", handleHealth)
+	mux.HandleFunc("/api/ui-i18n", handleUiI18n)
 
 	port := os.Getenv("PORT")
 	if port == "" {

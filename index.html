@@ -23,6 +23,8 @@ select,input[type=text],input[type=number]{width:100%;padding:11px 12px;font-siz
 select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 select:disabled{color:#9ca3af;background-color:#f3f4f6}
 optgroup{font-weight:700}
+.lang-row{margin-top:10px;font-size:13px;color:var(--muted)}
+.lang-row select{width:auto;display:inline-block;padding:5px 26px 5px 10px;font-size:13px;border-radius:8px;margin-left:6px}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;padding:11px 0;font-size:16px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);cursor:pointer}
 .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -51,7 +53,9 @@ button.ghost{padding:7px 12px;font-size:13px;background:#fff;color:var(--muted);
 .field .k{flex:none;width:74px;color:var(--muted);font-size:13px;padding-top:2px}
 .field .v{flex:1;word-break:break-all}
 .field .v.full{font-weight:600}
-.field .copy{flex:none;align-self:center;padding:3px 8px;font-size:12px;line-height:1.5;color:var(--muted);background:transparent;border:1px solid var(--border);border-radius:6px;cursor:pointer}
+.field .copy{flex:none;align-self:center;display:flex;align-items:center;padding:5px 6px;color:var(--muted);background:transparent;border:1px solid var(--border);border-radius:6px;cursor:pointer}
+.field .copy svg{display:block}
+.field .copy.done{border-color:#16a34a}
 .field .copy:active{color:var(--accent);border-color:var(--accent)}
 .field.nocopy{cursor:default}
 .copy-hint{font-size:12px;color:var(--muted);margin-top:4px}
@@ -88,25 +92,26 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
 </head>
 <body>
 <header>
-  <h1>🌍 真实地址生成器</h1>
-  <p>40 国 · 真实地址随机抽取 · 仅供测试演示</p>
+  <h1>🌍 <span data-i18n="title">真实地址生成器</span></h1>
+  <p data-i18n="subtitle">40 国 · 真实地址随机抽取 · 仅供测试演示</p>
+  <div class="lang-row"><span data-i18n="lang_label">语言</span><select id="uiLang" aria-label="语言"></select></div>
 </header>
 <main>
   <div class="card">
-    <label for="country">国家 / 地区</label>
+    <label for="country" data-i18n="label_country">国家 / 地区</label>
     <select id="country"><option value="">加载中…</option></select>
 
     <div id="stateWrap" style="display:none">
-      <label for="state">州 / 省</label>
+      <label for="state" data-i18n="label_state">州 / 省</label>
       <select id="state"><option value="">全部</option></select>
     </div>
 
-    <label for="city">城市</label>
+    <label for="city" data-i18n="label_city">城市</label>
     <select id="city" disabled><option value="">请先选择国家</option></select>
 
     <div class="row">
       <div>
-        <label for="count">生成数量</label>
+        <label for="count" data-i18n="label_count">生成数量</label>
         <select id="count">
           <option value="1">1 条</option>
           <option value="2">2 条</option>
@@ -118,7 +123,7 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
       <div>
         <label>&nbsp;</label>
         <div class="switch-row" style="margin-top:0">
-          <span style="font-size:14px">必须包含门牌号</span>
+          <span style="font-size:14px" data-i18n="require_number">必须包含门牌号</span>
           <label class="switch"><input type="checkbox" id="requireNumber" checked><span class="slider"></span></label>
         </div>
       </div>
@@ -126,7 +131,7 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
 
     <div class="row">
       <div>
-        <label>性别</label>
+        <label data-i18n="gender_label">性别</label>
         <div class="seg" id="genderSeg">
           <button type="button" data-v="any" class="on">随机</button>
           <button type="button" data-v="male">男</button>
@@ -134,27 +139,27 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 32px;text-align:center;font-
         </div>
       </div>
       <div>
-        <label for="ageMin">最小年龄（最小18岁）</label>
+        <label for="ageMin" data-i18n="label_age_min">最小年龄（最小18岁）</label>
         <input type="number" id="ageMin" value="18" min="18" max="120">
       </div>
       <div>
-        <label for="ageMax">最大年龄</label>
+        <label for="ageMax" data-i18n="label_age_max">最大年龄</label>
         <input type="number" id="ageMax" value="65" min="0" max="120">
       </div>
     </div>
 
-    <button class="gen" id="genBtn">生成地址</button>
+    <button class="gen" id="genBtn" data-i18n="gen_btn">生成地址</button>
   </div>
 
-  <div class="section-head"><h2>生成结果</h2><button class="ghost" id="clearRecent">清空最近记录</button></div>
+  <div class="section-head"><h2 data-i18n="results_title">生成结果</h2><button class="ghost" id="clearRecent" data-i18n="clear_recent">清空最近记录</button></div>
   <div id="results"><p class="empty">选择国家后点击「生成地址」</p></div>
 
-  <div class="section-head"><h2>已保存</h2></div>
+  <div class="section-head"><h2 data-i18n="saved_title">已保存</h2></div>
   <div id="saved"><p class="empty">还没有保存的地址</p></div>
 </main>
 <footer>
-  <p>⚠️ 本站生成的地址仅用于测试、演示等合法用途，不得用于欺诈、冒充、虚假注册等非法行为。</p>
-  <p>真实数据国家：街道 / 城市 / 州 / 邮编 / 经纬度原样取自真实地址记录；模板国家：按当地格式合成，已在卡片上标注来源。</p>
+  <p>⚠️ <span data-i18n="footer_warn">本站生成的地址仅用于测试、演示等合法用途，不得用于欺诈、冒充、虚假注册等非法行为。</span></p>
+  <p><span data-i18n="footer_note">真实数据国家：街道 / 城市 / 州 / 邮编 / 经纬度原样取自真实地址记录；模板国家：按当地格式合成，已在卡片上标注来源。</span></p>
 </footer>
 <div id="toast"></div>
 
@@ -166,6 +171,99 @@ const countrySel = $("country"), stateSel = $("state"), citySel = $("city"),
 
 let countries = [];
 let byCode = {};
+let lastCities = [];
+
+// ---------- UI language ----------
+const LANGS = [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국어"],["ru","Русский"],["fr","Français"],["de","Deutsch"],["es","Español"],["it","Italiano"],["pt","Português"],["ar","العربية"],["nl","Nederlands"],["sv","Svenska"],["vi","Tiếng Việt"],["th","ไทย"],["id","Bahasa Indonesia"],["hi","हिन्दी"],["tr","Türkçe"]];
+const LS_LANG = "rag_ui_lang";
+let ui = {};
+let uiLang = "zh";
+const COPY_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const CHECK_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+function t(key, vars){
+  let s = (ui[uiLang] && ui[uiLang][key]) || (ui.zh && ui.zh[key]) || key;
+  if (vars) Object.keys(vars).forEach(k => { s = s.replace("{" + k + "}", vars[k]); });
+  return s;
+}
+function genderText(g){
+  if (g === "男" || g === "male") return t("gender_male");
+  if (g === "女" || g === "female") return t("gender_female");
+  return g;
+}
+function ageParen(){
+  return (uiLang === "zh" || uiLang === "ja" || uiLang === "ko") ? ["（", "）"] : [" (", ")"];
+}
+function flashCopyIcon(btn){
+  const old = btn.innerHTML;
+  btn.innerHTML = CHECK_ICON;
+  btn.classList.add("done");
+  setTimeout(() => { btn.innerHTML = old; btn.classList.remove("done"); }, 1200);
+}
+async function loadUiI18n(){
+  try {
+    const r = await fetch("/api/ui-i18n");
+    ui = await r.json();
+  } catch(e) { ui = {}; }
+  const saved = localStorage.getItem(LS_LANG);
+  const nav = (navigator.language || "zh").slice(0, 2).toLowerCase();
+  uiLang = LANGS.some(l => l[0] === saved) ? saved : (LANGS.some(l => l[0] === nav) ? nav : "zh");
+  const sel = $("uiLang");
+  sel.innerHTML = LANGS.map(l => '<option value="' + l[0] + '">' + esc(l[1]) + '</option>').join("");
+  sel.value = uiLang;
+  sel.addEventListener("change", () => { uiLang = sel.value; localStorage.setItem(LS_LANG, uiLang); applyLang(); });
+}
+function rebuildCountryOptions(){
+  if (!countries.length) return;
+  const cur = countrySel.value;
+  const groups = {};
+  countries.forEach(c => { (groups[c.region] = groups[c.region] || []).push(c); });
+  let html = '<option value="">' + esc(t("opt_pick_country")) + '</option>';
+  Object.keys(groups).forEach(region => {
+    const regionEn = groups[region][0].regionEn || "";
+    html += '<optgroup label="' + esc(bi(region, regionEn)) + '">';
+    groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(c.nameCn) + ' · ' + esc(c.nameEn) + '</option>'; });
+    html += '</optgroup>';
+  });
+  countrySel.innerHTML = html;
+  if (cur && byCode[cur]) countrySel.value = cur;
+}
+function rebuildStateOptions(){
+  const c = byCode[countrySel.value];
+  if (c && c.hasStates && c.states && c.states.length) {
+    stateWrap.style.display = "";
+    const cur = stateSel.value;
+    stateSel.innerHTML = '<option value="">' + esc(t("opt_all")) + '</option>' + c.states.map(s => '<option value="' + esc(s.name) + '">' + esc(bi(s.nameCn, s.nameEn || s.name)) + '</option>').join("");
+    stateSel.value = cur;
+  } else {
+    stateWrap.style.display = "none";
+    stateSel.innerHTML = '<option value="">' + esc(t("opt_all")) + '</option>';
+  }
+}
+function rebuildCityOptions(){
+  const cur = citySel.value;
+  citySel.innerHTML = '<option value="">' + esc(t("opt_all")) + '</option>' + lastCities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(bi(ct.nameCn, ct.name)) + '</option>').join("");
+  citySel.disabled = false;
+  citySel.value = cur;
+}
+function applyLang(){
+  document.documentElement.lang = uiLang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("#genderSeg button").forEach(b => {
+    b.textContent = t(b.dataset.v === "male" ? "gender_male" : b.dataset.v === "female" ? "gender_female" : "gender_any");
+  });
+  const countSel = $("count");
+  const curCount = countSel.value;
+  countSel.innerHTML = [1,2,3,4,5].map(n => '<option value="' + n + '">' + esc(t("count_item", {n: n})) + '</option>').join("");
+  countSel.value = curCount;
+  rebuildCountryOptions();
+  rebuildStateOptions();
+  if (lastCities.length) rebuildCityOptions();
+  genBtn.textContent = genBtn.disabled ? t("generating") : t("gen_btn");
+  if (currentResults.length) renderResults(currentResults);
+  else if (lsGet(LS_RECENT).length === 0) resultsEl.innerHTML = '<p class="empty">' + esc(t("empty_pick")) + '</p>';
+  renderSaved();
+}
 
 let toastTimer = null;
 function toast(msg){
@@ -176,14 +274,17 @@ function toast(msg){
   toastTimer = setTimeout(()=>t.classList.remove("show"), 1800);
 }
 async function copyText(text){
-  try { await navigator.clipboard.writeText(text); toast("已复制"); }
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
   catch(e){
     const ta = document.createElement("textarea");
     ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); toast("已复制"); } catch(_){ toast("复制失败"); }
+    try { document.execCommand("copy"); ok = true; } catch(_){}
     document.body.removeChild(ta);
   }
+  toast(ok ? t("toast_copied") : t("toast_copy_failed"));
+  return ok;
 }
 
 // ---------- localStorage ----------
@@ -235,23 +336,23 @@ function attachExtra(a){
 function copyTextOf(a){
   const ex = attachExtra(a);
   return [
-    "姓名：" + a.name,
-    "性别：" + a.gender,
-    "年龄：" + ex.age + " 岁",
-    "出生日期：" + ex.birthday,
-    "电话：" + a.phone,
-    "街道：" + (a.number ? a.number + " " : "") + a.street,
-    "城市：" + bi(a.cityCn, a.city),
-    "州/省：" + bi(a.stateCn, a.stateEn || a.stateName || a.state),
-    "邮编：" + (a.zip || "—"),
-    "完整地址：" + a.fullAddress
+    t("copy_name") + a.name,
+    t("copy_gender") + genderText(a.gender),
+    t("copy_age") + t("age_years", {n: ex.age}),
+    t("copy_dob") + ex.birthday,
+    t("copy_phone") + a.phone,
+    t("copy_street") + (a.number ? a.number + " " : "") + a.street,
+    t("copy_city") + bi(a.cityCn, a.city),
+    t("copy_state") + bi(a.stateCn, a.stateEn || a.stateName || a.state),
+    t("copy_zip") + (a.zip || "—"),
+    t("copy_full") + a.fullAddress
   ].join("\n");
 }
 
 // ---------- rendering ----------
 function fieldRow(k, v, full, noCopy){
   if (noCopy) return '<div class="field nocopy"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span></div>';
-  return '<div class="field" data-copy="' + esc(v) + '"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span><button type="button" class="copy" aria-label="复制' + esc(k) + '">复制</button></div>';
+  return '<div class="field" data-copy="' + esc(v) + '"><span class="k">' + k + '</span><span class="v' + (full ? " full" : "") + '">' + esc(v) + '</span><button type="button" class="copy" aria-label="' + esc(t("copy_btn")) + '">' + COPY_ICON + '</button></div>';
 }
 function esc(s){
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -267,47 +368,47 @@ function cardHTML(a, opts){
   const openUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.fullAddress);
   const saved = isSaved(a);
   return '<div class="card result">' +
-    '<span class="src' + (a.source === "real" ? " real" : "") + '">' + (a.source === "real" ? "真实数据" : "模板生成") + '</span>' +
+    '<span class="src' + (a.source === "real" ? " real" : "") + '">' + esc(a.source === "real" ? t("src_real") : t("src_template")) + '</span>' +
     '<div class="fields">' +
-      fieldRow("姓名", a.name) +
-      fieldRow("性别", a.gender, false, true) +
-      fieldRow("年龄", ex.age + " 岁") +
-      fieldRow("出生日期", ex.birthday) +
-      fieldRow("电话", a.phone) +
-      fieldRow("街道", (a.number ? a.number + " " : "") + a.street) +
-      fieldRow("城市", bi(a.cityCn, a.city)) +
-      fieldRow("州/省", bi(a.stateCn, a.stateEn || a.stateName || a.state)) +
-      fieldRow("邮编", a.zip || "—") +
-      fieldRow("完整地址", a.fullAddress, true) +
+      fieldRow(t("field_name"), a.name) +
+      fieldRow(t("field_gender"), genderText(a.gender), false, true) +
+      fieldRow(t("field_age"), t("age_years", {n: ex.age})) +
+      fieldRow(t("field_dob"), ex.birthday) +
+      fieldRow(t("field_phone"), a.phone) +
+      fieldRow(t("field_street"), (a.number ? a.number + " " : "") + a.street) +
+      fieldRow(t("field_city"), bi(a.cityCn, a.city)) +
+      fieldRow(t("field_state"), bi(a.stateCn, a.stateEn || a.stateName || a.state)) +
+      fieldRow(t("field_zip"), a.zip || "—") +
+      fieldRow(t("field_full"), a.fullAddress, true) +
     '</div>' +
-    '<p class="copy-hint">点任意字段复制该字段值</p>' +
-    '<details open><summary>附加资料</summary><div class="extra fields">' +
-      fieldRow("邮箱", ex.email) +
-      fieldRow("生日", ex.birthday + "（" + ex.age + " 岁）") +
+    '<p class="copy-hint">' + esc(t("copy_hint")) + '</p>' +
+    '<details open><summary>' + esc(t("extra_title")) + '</summary><div class="extra fields">' +
+      fieldRow(t("field_email"), ex.email) +
+      fieldRow(t("field_birthday"), ex.birthday + ageParen()[0] + t("age_years", {n: ex.age}) + ageParen()[1]) +
     '</div></details>' +
-    '<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer" src="' + esc(mapsUrl) + '" title="地图预览"></iframe>' +
-    '<a class="map-link" href="' + esc(openUrl) + '" target="_blank" rel="noopener">在 Google 地图打开 ↗</a></div>' +
+    '<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer" src="' + esc(mapsUrl) + '" title="' + esc(t("map_title")) + '"></iframe>' +
+    '<a class="map-link" href="' + esc(openUrl) + '" target="_blank" rel="noopener">' + esc(t("map_open")) + '</a></div>' +
     '<div class="actions">' +
-      '<button class="copy-btn">复制文本</button>' +
+      '<button class="copy-btn">' + esc(t("copy_text_btn")) + '</button>' +
       (opts.savedView
-        ? '<button class="del-saved">删除</button>'
-        : '<button class="save-btn' + (saved ? " saved" : "") + '">' + (saved ? "已保存 ✓" : "保存") + '</button>') +
+        ? '<button class="del-saved">' + esc(t("delete_btn")) + '</button>'
+        : '<button class="save-btn' + (saved ? " saved" : "") + '">' + esc(saved ? t("saved_btn") : t("save_btn")) + '</button>') +
     '</div></div>';
 }
 function renderResults(list){
-  if (!list.length) { resultsEl.innerHTML = '<p class="empty">没有符合条件的结果，换个筛选试试</p>'; return; }
+  if (!list.length) { resultsEl.innerHTML = '<p class="empty">' + esc(t("empty_no_result")) + '</p>'; return; }
   resultsEl.innerHTML = list.map(a => cardHTML(a)).join("");
 }
 function renderSaved(){
   const list = lsGet(LS_SAVED);
-  if (!list.length) { savedEl.innerHTML = '<p class="empty">还没有保存的地址</p>'; return; }
+  if (!list.length) { savedEl.innerHTML = '<p class="empty">' + esc(t("empty_saved")) + '</p>'; return; }
   savedEl.innerHTML = list.map(a => cardHTML(a, { savedView: true })).join("");
 }
 
 // click-to-copy (event delegation)
 document.addEventListener("click", e => {
   const copyFieldBtn = e.target.closest(".copy");
-  if (copyFieldBtn) { const f = copyFieldBtn.closest(".field"); if (f && f.dataset.copy != null) copyText(f.dataset.copy); return; }
+  if (copyFieldBtn) { const f = copyFieldBtn.closest(".field"); if (f && f.dataset.copy != null) copyText(f.dataset.copy).then(ok => { if (ok) flashCopyIcon(copyFieldBtn); }); return; }
   const f = e.target.closest(".field");
   if (f) { if (!f.classList.contains("nocopy")) copyText(f.dataset.copy); return; }
   const copyBtn = e.target.closest(".copy-btn");
@@ -329,11 +430,11 @@ document.addEventListener("click", e => {
     let list = lsGet(LS_SAVED);
     if (list.some(s => s.fullAddress === full && s.name === name)) {
       list = list.filter(s => !(s.fullAddress === full && s.name === name));
-      toast("已取消保存");
+      toast(t("toast_unsaved"));
     } else {
       const a = currentResults.find(x => x.fullAddress === full && x.name === name) ||
                 lsGet(LS_RECENT).find(x => x.fullAddress === full && x.name === name);
-      if (a) { list.unshift(a); toast("已保存"); }
+      if (a) { list.unshift(a); toast(t("toast_saved")); }
     }
     lsSet(LS_SAVED, list);
     renderSaved();
@@ -346,15 +447,15 @@ document.addEventListener("click", e => {
     const full = card.querySelector(".field .v.full").textContent;
     lsSet(LS_SAVED, lsGet(LS_SAVED).filter(s => s.fullAddress !== full));
     renderSaved();
-    toast("已删除");
+    toast(t("toast_deleted"));
   }
 });
 
 $("clearRecent").addEventListener("click", () => {
   lsSet(LS_RECENT, []);
-  resultsEl.innerHTML = '<p class="empty">选择国家后点击「生成地址」</p>';
+  resultsEl.innerHTML = '<p class="empty">' + esc(t("empty_pick")) + '</p>';
   currentResults = [];
-  toast("最近记录已清空");
+  toast(t("toast_cleared"));
 });
 
 // ---------- cascading selects ----------
@@ -363,38 +464,23 @@ async function loadCountries(){
     const r = await fetch("/api/countries");
     countries = await r.json();
   } catch(e) {
-    countrySel.innerHTML = '<option value="">加载失败，请刷新</option>';
+    countrySel.innerHTML = '<option value="">' + esc(t("opt_load_fail")) + '</option>';
     return;
   }
   byCode = {};
-  const groups = {};
-  countries.forEach(c => { byCode[c.code] = c; (groups[c.region] = groups[c.region] || []).push(c); });
-  let html = '<option value="">请选择国家 / 地区</option>';
-  const regions = Object.keys(groups);
-  regions.forEach((region, i) => {
-    const regionEn = groups[region][0].regionEn || "";
-    html += '<optgroup label="' + esc(bi(region, regionEn)) + '">';
-    groups[region].forEach(c => { html += '<option value="' + c.code + '">' + esc(c.nameCn) + ' · ' + esc(c.nameEn) + '</option>'; });
-    html += '</optgroup>';
-  });
-  countrySel.innerHTML = html;
+  countries.forEach(c => { byCode[c.code] = c; });
+  rebuildCountryOptions();
   countrySel.value = "US";
-  onCountryChange();
+  await onCountryChange();
 }
 
 async function onCountryChange(){
   const code = countrySel.value;
   const c = byCode[code];
-  citySel.innerHTML = '<option value="">加载中…</option>';
+  citySel.innerHTML = '<option value="">' + esc(t("opt_loading")) + '</option>';
   citySel.disabled = true;
-  if (!c) { stateWrap.style.display = "none"; citySel.innerHTML = '<option value="">请先选择国家</option>'; return; }
-  if (c.hasStates && c.states && c.states.length) {
-    stateWrap.style.display = "";
-    stateSel.innerHTML = '<option value="">全部</option>' + c.states.map(s => '<option value="' + esc(s.name) + '">' + esc(bi(s.nameCn, s.nameEn || s.name)) + '</option>').join("");
-  } else {
-    stateWrap.style.display = "none";
-    stateSel.innerHTML = '<option value="">全部</option>';
-  }
+  if (!c) { stateWrap.style.display = "none"; citySel.innerHTML = '<option value="">' + esc(t("toast_pick_country")) + '</option>'; return; }
+  rebuildStateOptions();
   await loadCities();
 }
 
@@ -405,11 +491,10 @@ async function loadCities(){
     const r = await fetch("/api/cities?country=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state));
     if (!r.ok) throw new Error(await r.text());
     const data = await r.json();
-    const cities = data.cities || [];
-    citySel.innerHTML = '<option value="">全部</option>' + cities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(bi(ct.nameCn, ct.name)) + '</option>').join("");
-    citySel.disabled = false;
+    lastCities = data.cities || [];
+    rebuildCityOptions();
   } catch(e) {
-    citySel.innerHTML = '<option value="">城市加载失败</option>';
+    citySel.innerHTML = '<option value="">' + esc(t("opt_city_fail")) + '</option>';
   }
 }
 
@@ -421,7 +506,7 @@ document.querySelectorAll("#genderSeg button").forEach(b => b.addEventListener("
 let currentResults = [];
 genBtn.addEventListener("click", async () => {
   const code = countrySel.value;
-  if (!code) { toast("请先选择国家"); return; }
+  if (!code) { toast(t("toast_pick_country")); return; }
   const state = stateWrap.style.display === "none" ? "" : stateSel.value;
   const city = citySel.value;
   const count = $("count").value;
@@ -429,10 +514,10 @@ genBtn.addEventListener("click", async () => {
   const gender = document.querySelector("#genderSeg button.on").dataset.v;
   const ageMin = $("ageMin").value;
   const ageMax = $("ageMax").value;
-  if (ageMin !== "" && +ageMin < 18) { toast("最小年龄不能小于18"); return; }
-  if (ageMin !== "" && ageMax !== "" && +ageMin > +ageMax) { toast("最小年龄不能大于最大年龄"); return; }
+  if (ageMin !== "" && +ageMin < 18) { toast(t("toast_age_min")); return; }
+  if (ageMin !== "" && ageMax !== "" && +ageMin > +ageMax) { toast(t("toast_age_range")); return; }
   genBtn.disabled = true;
-  genBtn.textContent = "生成中…";
+  genBtn.textContent = t("generating");
   try {
     const url = "/api/generate?country=" + encodeURIComponent(code) +
       "&state=" + encodeURIComponent(state) + "&city=" + encodeURIComponent(city) +
@@ -441,23 +526,28 @@ genBtn.addEventListener("click", async () => {
       "&ageMin=" + encodeURIComponent(ageMin) + "&ageMax=" + encodeURIComponent(ageMax);
     const r = await fetch(url);
     const data = await r.json();
-    if (!r.ok) { toast(data.error || ("生成失败（" + r.status + "）")); return; }
+    if (!r.ok) { toast(data.error || t("toast_gen_failed", {status: r.status})); return; }
     currentResults = data.addresses || [];
     pushRecent(currentResults);
     renderResults(currentResults);
   } catch(e) {
-    toast("网络错误，请重试");
+    toast(t("toast_network"));
   } finally {
     genBtn.disabled = false;
-    genBtn.textContent = "生成地址";
+    genBtn.textContent = t("gen_btn");
   }
 });
 
 // ---------- init ----------
-loadCountries();
-renderSaved();
-const recent = lsGet(LS_RECENT);
-if (recent.length) { currentResults = recent; renderResults(recent); }
+async function init(){
+  await loadUiI18n();
+  applyLang();
+  await loadCountries();
+  renderSaved();
+  const recent = lsGet(LS_RECENT);
+  if (recent.length) { currentResults = recent; renderResults(recent); }
+}
+init();
 </script>
 </body>
 </html>
