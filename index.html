@@ -403,7 +403,7 @@ async function loadCities(){
     if (!r.ok) throw new Error(await r.text());
     const data = await r.json();
     const cities = data.cities || [];
-    citySel.innerHTML = '<option value="">全部</option>' + cities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(bi(ct.nameCn, ct.name)) + (ct.zip ? "（" + esc(ct.zip) + "）" : "") + '</option>').join("");
+    citySel.innerHTML = '<option value="">全部</option>' + cities.map(ct => '<option value="' + esc(ct.name) + '">' + esc(bi(ct.nameCn, ct.name)) + '</option>').join("");
     citySel.disabled = false;
   } catch(e) {
     citySel.innerHTML = '<option value="">城市加载失败</option>';
